@@ -1,0 +1,297 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>MinDéWoo — Atelier musique</title>
+<link rel="manifest" href="manifest.webmanifest">
+<meta name="theme-color" content="#171B2E">
+<link rel="icon" type="image/png" href="icones/favicon-48.png">
+<link rel="apple-touch-icon" href="icones/apple-touch-icon.png">
+<meta name="apple-mobile-web-app-title" content="MinDéWoo">
+<script type="module" src="pwa.js?v=7"></script>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,500;9..144,600;9..144,700&family=Noto+Sans:wght@400;500;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../css/tokens.css">
+<link rel="stylesheet" href="../css/patterns.css">
+<link rel="stylesheet" href="../css/components.css?v=7">
+<style>
+  :focus-visible { outline: 3px solid var(--braise); outline-offset: 2px; }
+  .entete { display: flex; align-items: center; gap: var(--espace-3); padding: var(--espace-4) var(--espace-5); max-width: 720px; margin: 0 auto; }
+  .retour { font-size: 1.3rem; color: var(--texte-att); text-decoration: none; line-height: 1; }
+  .titre-page { font-family: var(--police-titres); font-size: var(--taille-lg); font-weight: 600; flex: 1; }
+  .scene { max-width: 720px; margin: 0 auto; padding: 0 var(--espace-5) var(--espace-8); }
+  .scene h1 { font-size: var(--taille-2xl); margin: var(--espace-3) 0 var(--espace-2); }
+  .chapeau { color: var(--texte-att); margin: 0 0 var(--espace-5); }
+
+  .etape { background: var(--surface-elevee); border: 1.5px solid var(--bordure); border-radius: var(--rayon-xl); padding: var(--espace-5); margin-bottom: var(--espace-5); }
+  .etape > h2 { display: flex; align-items: center; gap: var(--espace-3); font-size: var(--taille-xl); margin: 0 0 var(--espace-3); }
+  .etape > h2 .num { width: 36px; height: 36px; border-radius: 50%; background: var(--braise); color: var(--coton); font-size: var(--taille-base); display: inline-flex; align-items: center; justify-content: center; flex-shrink: 0; }
+  .etape .aide { color: var(--texte-att); font-size: var(--taille-sm); margin: 0 0 var(--espace-3); }
+  label { display: block; font-weight: 500; font-size: var(--taille-sm); margin: var(--espace-3) 0 6px; }
+  input, select, textarea { width: 100%; font: inherit; color: var(--texte); background: var(--bg); border: 1.5px solid var(--bordure); border-radius: var(--rayon-sm); padding: 10px 12px; min-height: 44px; }
+  textarea { resize: vertical; }
+  input:focus, select:focus, textarea:focus { outline: none; border-color: var(--braise); }
+  input[type="range"] { padding: 0; min-height: 32px; accent-color: var(--braise); background: transparent; border: none; }
+  .grille-2 { display: grid; gap: 0 var(--espace-4); grid-template-columns: 1fr; }
+  @media (min-width: 560px) { .grille-2 { grid-template-columns: 1fr 1fr; } }
+  .mots { display: flex; flex-wrap: wrap; gap: 6px; margin-top: var(--espace-2); }
+  .mots button { font: inherit; font-size: var(--taille-sm); padding: 6px 12px; border-radius: var(--rayon-full); border: 1.5px solid var(--bordure); background: var(--surface); color: var(--texte); cursor: pointer; }
+  .mots button:hover { border-color: var(--braise); }
+  .note-ia { margin-top: var(--espace-3); font-size: var(--taille-xs); color: var(--texte-att); border-top: 1px dashed var(--bordure); padding-top: var(--espace-3); }
+
+  .choix-rythme { display: grid; grid-template-columns: repeat(auto-fill, minmax(140px, 1fr)); gap: var(--espace-2); }
+  .choix-rythme button { font: inherit; padding: var(--espace-3); border-radius: var(--rayon-md); border: 2px solid var(--bordure); background: var(--surface); color: var(--texte); cursor: pointer; font-weight: 500; }
+  .choix-rythme button[aria-pressed="true"] { border-color: var(--braise); background: var(--surface-elevee); color: var(--braise); }
+  .tempo { display: flex; align-items: center; gap: var(--espace-3); }
+  .tempo output { font-family: var(--police-titres); font-weight: 700; font-size: var(--taille-lg); min-width: 4.5em; text-align: right; }
+  .rangee { display: flex; flex-wrap: wrap; gap: var(--espace-3); margin-top: var(--espace-4); }
+
+  /* Studio d'enregistrement : fond indigo nuit */
+  .studio { background: var(--encre); color: var(--coton); border-radius: var(--rayon-lg); padding: var(--espace-5); margin-top: var(--espace-3); }
+  .studio label { color: var(--ivoire-cauris); }
+  .prompteur { min-height: 120px; max-height: 260px; overflow-y: auto; white-space: pre-line; font-size: var(--taille-lg); line-height: 1.7; padding: var(--espace-4); border-radius: var(--rayon-md); background: var(--indigo-tisse); margin-bottom: var(--espace-4); }
+  .prompteur:empty::before { content: 'Vos paroles s\'afficheront ici pendant que vous chantez.'; color: var(--bleu-delave); font-size: var(--taille-sm); }
+  .commandes-studio { display: flex; align-items: center; gap: var(--espace-4); flex-wrap: wrap; }
+  .bouton-rec { width: 76px; height: 76px; border-radius: 50%; border: 4px solid var(--coton); background: var(--braise); cursor: pointer; display: flex; align-items: center; justify-content: center; flex-shrink: 0; }
+  .bouton-rec span { width: 28px; height: 28px; border-radius: 50%; background: var(--coton); transition: border-radius var(--duree-base) var(--easing); }
+  .bouton-rec.en-cours span { border-radius: 5px; }
+  .bouton-rec.en-cours { animation: pouls 1.4s var(--easing) infinite; }
+  @keyframes pouls { 50% { box-shadow: 0 0 0 12px color-mix(in srgb, var(--braise) 25%, transparent); } }
+  .temps { font-variant-numeric: tabular-nums; font-family: var(--police-titres); font-size: var(--taille-xl); font-weight: 700; }
+  .etat-studio { flex: 1 1 220px; font-size: var(--taille-sm); color: var(--ivoire-cauris); }
+  .volumes { display: grid; grid-template-columns: 1fr 1fr; gap: var(--espace-4); margin-top: var(--espace-4); }
+  .resultat { margin-top: var(--espace-5); padding-top: var(--espace-4); border-top: 1px dashed var(--bleu-delave); }
+  .resultat audio { width: 100%; }
+  .resultat .btn { margin-top: var(--espace-3); }
+  .ecouteurs { display: flex; gap: var(--espace-3); align-items: flex-start; font-size: var(--taille-sm); background: var(--surface); border-radius: var(--rayon-md); padding: var(--espace-3) var(--espace-4); margin-bottom: var(--espace-3); color: var(--texte); }
+  .bientot { background: var(--surface); border-style: dashed; }
+  .bientot p { color: var(--texte-att); margin: 0; }
+</style>
+</head>
+<body>
+<div class="motif-tisse"></div>
+<div class="entete">
+  <a class="retour" id="retour" href="langue.html" aria-label="Retour à la page de la langue">←</a>
+  <span class="titre-page">Atelier musique</span>
+</div>
+
+<main class="scene">
+  <h1 id="titre">Créer une chanson</h1>
+  <p class="chapeau">Écrivez vos paroles, choisissez un rythme, puis chantez : MinDéWoo assemble votre chanson.
+  Tout se passe sur votre téléphone, gratuitement. Rien n'est envoyé.</p>
+
+  <section class="etape" aria-labelledby="t1">
+    <h2 id="t1"><span class="num">1</span> Les paroles</h2>
+    <p class="aide">Écrivez votre chanson dans la langue, avec l'aide d'une personne qui la parle bien. Ajoutez la traduction pour la partager.</p>
+    <label for="titreChanson">Titre de la chanson</label>
+    <input id="titreChanson" maxlength="80">
+    <div class="grille-2">
+      <div><label for="paroles" id="lblParoles">Paroles en langue</label>
+        <textarea id="paroles" rows="9" spellcheck="false" placeholder="Couplet 1…&#10;&#10;Refrain…"></textarea></div>
+      <div><label for="traduction">Traduction en français</label>
+        <textarea id="traduction" rows="9"></textarea></div>
+    </div>
+    <div id="motsValides"></div>
+    <p class="note-ia">Bientôt : une aide de l'IA, en français, pour trouver des idées, construire les couplets et le refrain.
+    La version dans la langue restera toujours celle d'un locuteur.</p>
+  </section>
+
+  <section class="etape" aria-labelledby="t2">
+    <h2 id="t2"><span class="num">2</span> Le rythme</h2>
+    <p class="aide">Un accompagnement créé par MinDéWoo. Choisissez le rythme et la vitesse, puis écoutez.</p>
+    <div class="choix-rythme" id="rythmes" role="group" aria-label="Rythme"></div>
+    <label for="tempo">Vitesse</label>
+    <div class="tempo"><input id="tempo" type="range" min="50" max="170" step="1" value="90"><output id="valTempo">90 / min</output></div>
+    <label for="note">Note tenue pour aider à chanter juste</label>
+    <select id="note"></select>
+    <div class="rangee"><button class="btn btn-secondaire" type="button" id="ecouterRythme">Écouter le rythme</button></div>
+  </section>
+
+  <section class="etape" aria-labelledby="t3">
+    <h2 id="t3"><span class="num">3</span> Le chant</h2>
+    <div class="ecouteurs"><span aria-hidden="true">🎧</span><span><b>Avec des écouteurs, c'est mieux</b> : vous entendez le rythme, et le micro n'enregistre que votre voix.</span></div>
+    <div class="studio">
+      <div class="prompteur" id="prompteur" aria-live="off"></div>
+      <div class="commandes-studio">
+        <button class="bouton-rec" id="rec" type="button" aria-label="Commencer l'enregistrement"><span></span></button>
+        <span class="temps" id="temps">0:00</span>
+        <span class="etat-studio" id="etatStudio">Touchez le bouton : 4 coups de cloche, puis chantez.</span>
+      </div>
+      <div class="volumes">
+        <div><label for="volRythme">Volume du rythme</label><input id="volRythme" type="range" min="0" max="1" step="0.05" value="0.6"></div>
+        <div><label for="volVoix">Volume de la voix</label><input id="volVoix" type="range" min="0" max="2" step="0.05" value="1"></div>
+      </div>
+      <div class="resultat" id="resultat" hidden>
+        <p style="margin:0 0 var(--espace-2)"><b>Votre chanson</b></p>
+        <audio controls id="lecture"></audio>
+        <div class="rangee">
+          <a class="btn btn-primaire" id="telecharger" download>Télécharger la chanson</a>
+          <button class="btn btn-secondaire" type="button" id="recommencer" style="color:var(--coton);border-color:var(--bleu-delave)">Recommencer</button>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="etape bientot" aria-labelledby="t4">
+    <h2 id="t4"><span class="num">4</span> Le clip</h2>
+    <p>Bientôt : des images créées à partir de votre description, et une vidéo avec vos paroles qui défilent sur votre chanson.</p>
+  </section>
+</main>
+
+<script type="module">
+  import { LANGUES, langueChoisie, lexique, esc, noterActivite } from './donnees.js?v=7';
+  import { RYTHMES, NOTES, creerAccompagnement } from './studio-rythme.js?v=7';
+
+  const langue = langueChoisie();
+  const L = LANGUES[langue];
+  const $ = (id) => document.getElementById(id);
+  document.title = `MinDéWoo — Atelier musique (${L.nom.toLowerCase()})`;
+  $('retour').href = `langue.html?langue=${langue}`;
+  $('titre').textContent = langue === 'dan' ? 'Créer une chanson en yacouba' : 'Créer une chanson en toura';
+  $('lblParoles').textContent = `Paroles en ${L.nom.toLowerCase()}`;
+  $('paroles').lang = L.iso;
+
+  // --- Brouillon gardé sur l'appareil ---
+  const CLE = `mindewoo-chanson-${langue}`;
+  const brouillon = (() => { try { return JSON.parse(localStorage.getItem(CLE)) || {}; } catch { return {}; } })();
+  const reglages = { rythme: brouillon.rythme || 'douce', tempo: brouillon.tempo || 90, note: brouillon.note ?? '' };
+  $('titreChanson').value = brouillon.titre || '';
+  $('paroles').value = brouillon.paroles || '';
+  $('traduction').value = brouillon.traduction || '';
+  const sauver = () => {
+    try { localStorage.setItem(CLE, JSON.stringify({ titre: $('titreChanson').value, paroles: $('paroles').value, traduction: $('traduction').value, ...reglages })); } catch { /* navigation privée */ }
+    $('prompteur').textContent = $('paroles').value;
+  };
+  ['titreChanson', 'paroles', 'traduction'].forEach((id) => $(id).addEventListener('input', sauver));
+  $('prompteur').textContent = $('paroles').value;
+
+  // --- Mots validés du lexique, à insérer dans les paroles ---
+  const { entrees } = await lexique(langue);
+  if (entrees.length) {
+    $('motsValides').innerHTML = `<label>Mots validés par le comité (touchez pour les ajouter)</label>
+      <div class="mots">${entrees.slice(0, 40).map((e) => `<button type="button" data-mot="${esc(e.forme)}" title="${esc((e.sens || [])[0]?.glossFr || '')}" lang="${L.iso}">${esc(e.forme)}</button>`).join('')}</div>`;
+    $('motsValides').addEventListener('click', (ev) => {
+      const b = ev.target.closest('[data-mot]'); if (!b) return;
+      const t = $('paroles'); const d = t.selectionStart ?? t.value.length;
+      const ajout = (d && !/\s$/.test(t.value.slice(0, d)) ? ' ' : '') + b.dataset.mot;
+      t.value = t.value.slice(0, d) + ajout + t.value.slice(t.selectionEnd ?? d);
+      t.focus(); t.setSelectionRange(d + ajout.length, d + ajout.length); sauver();
+    });
+  }
+
+  // --- Rythme ---
+  $('rythmes').innerHTML = Object.entries(RYTHMES).map(([k, r]) => `<button type="button" data-rythme="${k}" aria-pressed="${k === reglages.rythme}">${r.nom}</button>`).join('');
+  $('note').innerHTML = Object.entries(NOTES).map(([k, n]) => `<option value="${k}"${k === reglages.note ? ' selected' : ''}>${n}</option>`).join('');
+  $('tempo').value = reglages.tempo; $('valTempo').textContent = `${reglages.tempo} / min`;
+
+  let ctx = null; let accomp = null; let gainRythme = null; let gainVoix = null; let destination = null;
+  function audio() {
+    if (ctx) return;
+    ctx = new (window.AudioContext || window.webkitAudioContext)();
+    destination = ctx.createMediaStreamDestination(); // ce qui est enregistré
+    // Limiteur : la voix et le rythme additionnés ne saturent jamais (pas de grésillement).
+    const limiteur = ctx.createDynamicsCompressor();
+    limiteur.threshold.value = -6; limiteur.knee.value = 6; limiteur.ratio.value = 12;
+    limiteur.attack.value = 0.003; limiteur.release.value = 0.15;
+    // Marge sous le maximum : le limiteur relève un peu le volume, et la compression du fichier peut dépasser.
+    const sortieMix = ctx.createGain(); sortieMix.gain.value = 0.6;
+    limiteur.connect(sortieMix).connect(destination);
+    gainRythme = ctx.createGain(); gainRythme.gain.value = Number($('volRythme').value);
+    gainRythme.connect(ctx.destination); gainRythme.connect(limiteur);
+    gainVoix = ctx.createGain(); gainVoix.gain.value = Number($('volVoix').value);
+    gainVoix.connect(limiteur); // la voix n'est pas renvoyée aux haut-parleurs (pas d'écho)
+    accomp = creerAccompagnement(ctx, gainRythme);
+    accomp.regler(reglages);
+  }
+  const appliquer = () => { if (accomp) accomp.regler(reglages); sauver(); };
+  $('rythmes').addEventListener('click', (ev) => {
+    const b = ev.target.closest('[data-rythme]'); if (!b) return;
+    reglages.rythme = b.dataset.rythme;
+    document.querySelectorAll('[data-rythme]').forEach((x) => x.setAttribute('aria-pressed', String(x === b)));
+    appliquer();
+  });
+  $('tempo').addEventListener('input', () => { reglages.tempo = Number($('tempo').value); $('valTempo').textContent = `${reglages.tempo} / min`; appliquer(); });
+  $('note').addEventListener('change', () => { reglages.note = $('note').value; appliquer(); });
+  $('volRythme').addEventListener('input', () => { if (gainRythme) gainRythme.gain.value = Number($('volRythme').value); });
+  $('volVoix').addEventListener('input', () => { if (gainVoix) gainVoix.gain.value = Number($('volVoix').value); });
+
+  $('ecouterRythme').onclick = async () => {
+    audio(); await ctx.resume();
+    if (accomp.enMarche && !enregistrement) { accomp.arreter(); $('ecouterRythme').textContent = 'Écouter le rythme'; return; }
+    accomp.demarrer(); $('ecouterRythme').textContent = 'Arrêter le rythme';
+  };
+
+  // --- Enregistrement : voix + rythme mixés dans un seul fichier ---
+  const DUREE_MAX = 300;
+  let enregistrement = null; let flux = null; let sourceMicro = null; let morceaux = []; let debut = 0; let horloge = null; let urlChanson = null;
+  const duree = (s) => `${Math.floor(s / 60)}:${String(Math.floor(s % 60)).padStart(2, '0')}`;
+  const formats = ['audio/webm;codecs=opus', 'audio/ogg;codecs=opus', 'audio/mp4', 'audio/webm'];
+  const extension = (mime) => (mime.includes('mp4') ? 'm4a' : mime.includes('ogg') ? 'ogg' : 'webm');
+
+  function terminer() {
+    clearInterval(horloge);
+    if (enregistrement && enregistrement.state === 'recording') enregistrement.stop();
+    accomp.arreter();
+    $('ecouterRythme').textContent = 'Écouter le rythme';
+    if (flux) flux.getTracks().forEach((p) => p.stop());
+    if (sourceMicro) sourceMicro.disconnect();
+    flux = null; sourceMicro = null;
+    $('rec').classList.remove('en-cours'); $('rec').setAttribute('aria-label', "Commencer l'enregistrement");
+  }
+
+  $('rec').onclick = async () => {
+    if (enregistrement && enregistrement.state === 'recording') { terminer(); return; }
+    audio(); await ctx.resume();
+    try {
+      flux = await navigator.mediaDevices.getUserMedia({ audio: { echoCancellation: true, noiseSuppression: false, autoGainControl: true } });
+    } catch {
+      $('etatStudio').textContent = "Le micro est bloqué : autorisez-le dans le navigateur (icône à gauche de l'adresse), puis réessayez.";
+      return;
+    }
+    sourceMicro = ctx.createMediaStreamSource(flux);
+    sourceMicro.connect(gainVoix);
+    const mime = formats.find((t) => window.MediaRecorder && MediaRecorder.isTypeSupported(t)) || '';
+    enregistrement = new MediaRecorder(destination.stream, { ...(mime ? { mimeType: mime } : {}), audioBitsPerSecond: 96000 });
+    morceaux = [];
+    enregistrement.ondataavailable = (e) => { if (e.data.size) morceaux.push(e.data); };
+    enregistrement.onstop = () => {
+      const type = enregistrement.mimeType || mime || 'audio/webm';
+      const blob = new Blob(morceaux, { type });
+      if (urlChanson) URL.revokeObjectURL(urlChanson);
+      urlChanson = URL.createObjectURL(blob);
+      $('lecture').src = urlChanson;
+      const nom = ($('titreChanson').value.trim() || 'ma-chanson').normalize('NFD').replace(/[̀-ͯ]/g, '').replace(/[^\w-]+/g, '-').toLowerCase();
+      $('telecharger').href = urlChanson;
+      $('telecharger').download = `mindewoo-${nom}.${extension(type)}`;
+      $('resultat').hidden = false;
+      $('etatStudio').textContent = `Chanson prête : ${duree((performance.now() - debut) / 1000)}. Écoutez-la, puis téléchargez-la.`;
+      noterActivite();
+    };
+    $('resultat').hidden = true;
+    $('rec').classList.add('en-cours'); $('rec').setAttribute('aria-label', "Arrêter l'enregistrement");
+    accomp.arreter();
+    const attente = accomp.decompte();
+    accomp.demarrer(attente);
+    $('etatStudio').textContent = 'Préparez-vous… 4 coups de cloche';
+    setTimeout(() => {
+      if (!flux) return; // arrêté pendant le décompte
+      enregistrement.start(500);
+      debut = performance.now();
+      $('etatStudio').textContent = 'Chantez ! Touchez de nouveau le bouton pour terminer.';
+      horloge = setInterval(() => {
+        const s = (performance.now() - debut) / 1000;
+        $('temps').textContent = duree(s);
+        if (s >= DUREE_MAX) terminer();
+      }, 250);
+    }, attente * 1000);
+  };
+  $('recommencer').onclick = () => { $('resultat').hidden = true; $('temps').textContent = '0:00'; $('etatStudio').textContent = 'Touchez le bouton : 4 coups de cloche, puis chantez.'; };
+  if (!navigator.mediaDevices || !window.MediaRecorder) {
+    $('rec').disabled = true;
+    $('etatStudio').textContent = "Ce navigateur ne permet pas d'enregistrer. Utilisez Chrome, Firefox ou Safari récents.";
+  }
+</script>
+</body>
+</html>
