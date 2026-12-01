@@ -3,7 +3,7 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>MinWoo — Choisis ta langue</title>
+<title>MinDéWoo — Choisis ta langue</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,500;9..144,600;9..144,700&family=Noto+Sans:wght@400;500;700&display=swap" rel="stylesheet">
@@ -60,13 +60,15 @@
   .texte-programme span { font-size: var(--taille-sm); color: var(--texte-att); }
   .pied-page { text-align: center; margin-top: var(--espace-7); }
   .pied-page a { color: var(--texte-att); font-size: var(--taille-sm); }
+  .lien-programme + .lien-programme { margin-top: var(--espace-3); }
+  .motif-lexique { background: repeating-linear-gradient(0deg, var(--encre) 0 5px, var(--coton) 5px 7px, var(--braise) 7px 10px, var(--coton) 10px 12px); }
 </style>
 </head>
 <body>
 <div class="motif-tisse"></div>
 
 <div class="entete-app">
-  <span class="marque">Min<span class="accent">Woo</span></span>
+  <span class="marque">MinDé<span class="accent">Woo</span></span>
   <span class="badge">🔥 Série de 0 jour</span>
 </div>
 
@@ -77,7 +79,7 @@
   </div>
 
   <div class="tuiles">
-    <a class="tuile-langue" href="#" aria-label="Apprendre le Yacouba">
+    <a class="tuile-langue" href="parcours.html?langue=dan" aria-label="Apprendre le Yacouba">
       <div class="motif-tuile motif-yacouba"></div>
       <div class="contenu">
         <div class="nom-ligne">
@@ -85,11 +87,11 @@
           <span class="fleche">→</span>
         </div>
         <div class="meta">Dan · région du Tonkpi</div>
-        <div class="statut-langue actif" style="margin-top:8px">● Corpus en cours de collecte</div>
+        <div class="statut-langue actif" style="margin-top:8px" data-statut>● Corpus en cours de collecte</div>
       </div>
     </a>
 
-    <a class="tuile-langue" href="#" aria-label="Apprendre le Toura">
+    <a class="tuile-langue" href="parcours.html?langue=toura" aria-label="Apprendre le Toura">
       <div class="motif-tuile motif-toura"></div>
       <div class="contenu">
         <div class="nom-ligne">
@@ -97,7 +99,7 @@
           <span class="fleche">→</span>
         </div>
         <div class="meta">Région de Biankouma</div>
-        <div class="statut-langue actif" style="margin-top:8px">● Corpus en cours de collecte</div>
+        <div class="statut-langue actif" style="margin-top:8px" data-statut>● Corpus en cours de collecte</div>
       </div>
     </a>
 
@@ -119,10 +121,25 @@
     <span aria-hidden="true">→</span>
   </a>
 
+  <a class="lien-programme" href="lexique.html">
+    <span class="motif-programme motif-lexique"></span>
+    <span class="texte-programme"><b>Lexique validé</b><span>Les mots vérifiés par le comité, avec la voix des locuteurs</span></span>
+    <span aria-hidden="true">→</span>
+  </a>
+
   <div class="pied-page">
-    <a href="../index.html">← Retour au site MinWoo</a>
+    <a href="../index.html">← Retour au site MinDéWoo</a>
   </div>
 </main>
 
+<script type="module">
+  import { lexique } from './donnees.js';
+  const tuiles = document.querySelectorAll('.tuile-langue[href*="langue="]');
+  for (const t of tuiles) {
+    const langue = new URL(t.href).searchParams.get('langue');
+    const { entrees } = await lexique(langue);
+    if (entrees.length) t.querySelector('[data-statut]').textContent = `● ${entrees.length} mot${entrees.length > 1 ? 's' : ''} validé${entrees.length > 1 ? 's' : ''} par le comité`;
+  }
+</script>
 </body>
 </html>

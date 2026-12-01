@@ -3,7 +3,7 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>MinWoo — Exercice</title>
+<title>MinDéWoo — Exercice</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,500;9..144,600;9..144,700&family=Noto+Sans:wght@400;500;700&display=swap" rel="stylesheet">
@@ -78,110 +78,160 @@
     background: var(--surface); border-radius: var(--rayon-md); border: 1px dashed var(--bordure);
     font-size: var(--taille-xs); color: var(--texte-att); text-align: center;
   }
+  .choix { font: inherit; color: var(--texte); min-height: 92px; display: flex; align-items: center; justify-content: center; }
+  .choix .legende { font-size: var(--taille-base); color: var(--texte); font-weight: 500; }
+  .choix:disabled { cursor: default; }
+  .mot-revele { display: none; flex-direction: column; align-items: center; gap: 2px; text-align: center; }
+  .mot-revele.visible { display: flex; }
+  .mot-revele .forme { font-size: var(--taille-2xl); font-weight: 700; line-height: 1.2; }
+  .mot-revele .api { color: var(--texte-att); font-size: var(--taille-sm); }
+  .credit-voix { font-size: var(--taille-xs); color: var(--texte-att); text-align: center; margin: 0; }
+  .etat-vide { text-align: center; background: var(--surface); border-radius: var(--rayon-xl); padding: var(--espace-6) var(--espace-5); box-shadow: var(--ombre-sm); }
+  .etat-vide h1 { font-size: var(--taille-xl); margin: 0 0 var(--espace-3); }
+  .etat-vide p { color: var(--texte-att); }
+  .etat-vide .liens { display: flex; flex-direction: column; gap: var(--espace-3); margin-top: var(--espace-5); }
+  .chargement { text-align: center; color: var(--texte-att); }
+  .bouton-audio { color: var(--coton); }
 </style>
 </head>
 <body>
 <div class="motif-tisse"></div>
 
 <div class="entete-exo">
-  <a class="fermer" href="parcours.html" aria-label="Quitter l'exercice">✕</a>
-  <div class="collier">
-    <div class="perle faite"></div><div class="perle faite"></div>
-    <div class="perle a-faire" id="perle3"></div><div class="perle a-faire"></div><div class="perle a-faire"></div>
-  </div>
-  <svg class="cauris" id="cauris-compteur" viewBox="0 0 100 60">
+  <a class="fermer" id="lienQuitter" href="parcours.html" aria-label="Quitter l'exercice">✕</a>
+  <div class="collier" id="collier" aria-label="Progression"></div>
+  <svg class="cauris" id="cauris-compteur" viewBox="0 0 100 60" aria-hidden="true">
     <path class="coquille" d="M8 30 C8 8 28 3 50 3 C72 3 92 8 92 30 C92 52 72 57 50 57 C28 57 8 52 8 30 Z"/>
     <line class="fente" x1="26" y1="30" x2="74" y2="30" stroke-width="3"/>
   </svg>
 </div>
 
-<main class="scene-exo">
-  <p class="consigne">Famille — écoute et associe à la bonne image</p>
+<main class="scene-exo" id="scene">
+  <p class="chargement">Chargement des mots validés…</p>
+</main>
 
+<template id="modeleQuestion">
+  <p class="consigne" id="consigne">Écoute le mot, puis choisis son sens</p>
   <div class="carte-audio">
-    <button class="bouton-audio" id="btnAudio" aria-label="Écouter le mot">🔊</button>
-    <span class="mot-cible" id="motCible">[ mot à intégrer — en attente de validation locuteur ]</span>
+    <button class="bouton-audio" id="btnAudio" type="button" aria-label="Écouter le mot">
+      <svg width="34" height="34" viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M3 9v6h4l5 5V4L7 9H3zm13.5 3A4.5 4.5 0 0 0 14 8v8a4.5 4.5 0 0 0 2.5-4zM14 3.2v2.1a7 7 0 0 1 0 13.4v2.1a9 9 0 0 0 0-17.6z"/></svg>
+    </button>
+    <div class="mot-revele" id="motRevele" aria-live="polite">
+      <span class="forme" id="forme"></span>
+      <span class="api" id="api"></span>
+    </div>
+    <p class="credit-voix" id="creditVoix"></p>
   </div>
-
-  <div class="grille-choix" id="grilleChoix">
-    <div class="choix" data-correct="false">
-      <span class="emoji">👨</span>
-      <span class="legende">Père</span>
-    </div>
-    <div class="choix" data-correct="true">
-      <span class="emoji">👩</span>
-      <span class="legende">Mère</span>
-    </div>
-    <div class="choix" data-correct="false">
-      <span class="emoji">👧</span>
-      <span class="legende">Fille</span>
-    </div>
-    <div class="choix" data-correct="false">
-      <span class="emoji">👦</span>
-      <span class="legende">Garçon</span>
-    </div>
-  </div>
-
-  <div class="banniere-feedback ok" id="banniereOk">
-    <svg class="cauris obtenu" viewBox="0 0 100 60">
+  <div class="grille-choix" id="grilleChoix" role="group" aria-label="Choix du sens"></div>
+  <div class="banniere-feedback ok" id="banniereOk" role="status">
+    <svg class="cauris obtenu" viewBox="0 0 100 60" aria-hidden="true">
       <path class="coquille" d="M8 30 C8 8 28 3 50 3 C72 3 92 8 92 30 C92 52 72 57 50 57 C28 57 8 52 8 30 Z"/>
       <line class="fente" x1="26" y1="30" x2="74" y2="30" stroke-width="3"/>
     </svg>
     <div class="texte"><b>Bien joué !</b><span>Ton cauris brille un peu plus</span></div>
   </div>
-  <div class="banniere-feedback ko" id="banniereKo">
-    <div class="texte"><b>Pas tout à fait</b><span>Réessaie — tu y es presque</span></div>
+  <div class="banniere-feedback ko" id="banniereKo" role="status">
+    <div class="texte"><b>Pas tout à fait</b><span>Écoute encore : la bonne réponse est en or.</span></div>
   </div>
+  <button class="btn btn-primaire bouton-valider" id="btnValider" type="button" disabled>Valider</button>
+</template>
 
-  <button class="btn btn-primaire bouton-valider" id="btnValider" disabled>Valider</button>
+<script type="module">
+  import { LANGUES, langueChoisie, lexique, jouable, sensPrincipal, urlVoix, esc, melanger, noterUniteTerminee } from './donnees.js';
 
-  <p class="note-placeholder">🔧 Écran de démonstration — le mot et l'audio réels seront intégrés dès qu'un locuteur natif aura validé le vocabulaire "Famille".</p>
-</main>
+  const NB_QUESTIONS = 5;
+  const params = new URLSearchParams(location.search);
+  const langue = langueChoisie();
+  const unite = params.get('unite');
+  const L = LANGUES[langue];
+  const scene = document.getElementById('scene');
+  const collier = document.getElementById('collier');
+  document.getElementById('lienQuitter').href = `parcours.html?langue=${langue}`;
 
-<script>
-  const choix = document.querySelectorAll('.choix');
-  const btnValider = document.getElementById('btnValider');
-  const btnAudio = document.getElementById('btnAudio');
-  const banniereOk = document.getElementById('banniereOk');
-  const banniereKo = document.getElementById('banniereKo');
-  const motCible = document.getElementById('motCible');
-  const cauris = document.getElementById('cauris-compteur');
-  let selection = null;
-  let valide = false;
+  const { entrees } = await lexique(langue);
+  const tous = entrees.filter(jouable);
+  const pool = unite ? tous.filter((e) => (e.unites || []).includes(unite)) : tous;
 
-  btnAudio.addEventListener('click', () => {
-    btnAudio.classList.remove('joue');
-    void btnAudio.offsetWidth;
-    btnAudio.classList.add('joue');
-  });
+  if (pool.length < 2) {
+    scene.innerHTML = `
+      <div class="etat-vide">
+        <h1>Bientôt, les premiers mots</h1>
+        <p>Les mots en ${esc(L.nom.toLowerCase())}${unite ? ' de cette unité' : ''} sont en cours de préparation par le
+        <b>comité scientifique de MinDéWoo</b>. Chaque mot est enregistré par un locuteur natif, puis vérifié par
+        un second membre du comité avant d'arriver ici.</p>
+        <div class="liens">
+          <a class="btn btn-primaire" href="parcours.html?langue=${langue}">Retour au parcours</a>
+          <a class="btn btn-secondaire" href="lexique.html?langue=${langue}">Voir le lexique validé</a>
+        </div>
+      </div>`;
+  } else {
+    const questions = melanger(pool).slice(0, NB_QUESTIONS);
+    const glossesAutres = [...new Set(tous.map(sensPrincipal).filter(Boolean))];
+    let index = 0; let bonnes = 0;
+    collier.innerHTML = questions.map(() => '<div class="perle a-faire"></div>').join('');
 
-  choix.forEach(c => {
-    c.addEventListener('click', () => {
-      if (valide) return;
-      choix.forEach(x => x.classList.remove('selectionne'));
-      c.classList.add('selectionne');
-      selection = c;
-      btnValider.disabled = false;
-    });
-  });
-
-  btnValider.addEventListener('click', () => {
-    if (!selection) return;
-    valide = true;
-    const estCorrect = selection.dataset.correct === 'true';
-    motCible.classList.add('visible');
-    if (estCorrect) {
-      selection.classList.add('correct');
-      banniereOk.classList.add('visible');
-      cauris.classList.add('obtenu');
-    } else {
-      selection.classList.add('incorrect');
-      banniereKo.classList.add('visible');
-      choix.forEach(x => { if (x.dataset.correct === 'true') x.classList.add('correct'); });
-    }
-    btnValider.textContent = 'Continuer';
-    btnValider.onclick = () => window.location.href = 'parcours.html';
-  });
+    const poserQuestion = () => {
+      const mot = questions[index];
+      const bonne = sensPrincipal(mot);
+      const leurres = melanger(glossesAutres.filter((g) => g !== bonne)).slice(0, 3);
+      const choix = melanger([bonne, ...leurres]);
+      scene.innerHTML = document.getElementById('modeleQuestion').innerHTML;
+      const $ = (id) => document.getElementById(id);
+      $('grilleChoix').style.gridTemplateColumns = choix.length < 3 ? '1fr' : '1fr 1fr';
+      $('grilleChoix').innerHTML = choix.map((g) => `<button type="button" class="choix" data-correct="${g === bonne}"><span class="legende">${esc(g)}</span></button>`).join('');
+      const voix = melanger(mot.enregistrements)[0];
+      const audio = new Audio(urlVoix(langue, voix));
+      const jouer = () => { audio.currentTime = 0; audio.play().catch(() => {}); };
+      $('btnAudio').onclick = () => {
+        $('btnAudio').classList.remove('joue'); void $('btnAudio').offsetWidth; $('btnAudio').classList.add('joue');
+        jouer();
+      };
+      $('forme').textContent = mot.forme;
+      $('forme').lang = L.iso;
+      $('api').textContent = mot.api ? `[${mot.api}]` : '';
+      let selection = null; let repondu = false;
+      const boutons = [...document.querySelectorAll('.choix')];
+      boutons.forEach((b) => {
+        b.onclick = () => {
+          if (repondu) return;
+          boutons.forEach((x) => x.classList.remove('selectionne'));
+          b.classList.add('selectionne'); selection = b; $('btnValider').disabled = false;
+        };
+      });
+      $('btnValider').onclick = () => {
+        if (!repondu) {
+          if (!selection) return;
+          repondu = true;
+          const correct = selection.dataset.correct === 'true';
+          const perle = collier.children[index];
+          perle.classList.remove('a-faire');
+          if (correct) {
+            bonnes++;
+            selection.classList.add('correct'); $('banniereOk').classList.add('visible');
+            perle.classList.add('faite');
+            document.getElementById('cauris-compteur').classList.add('obtenu');
+          } else {
+            selection.classList.add('incorrect'); $('banniereKo').classList.add('visible');
+            boutons.forEach((x) => { if (x.dataset.correct === 'true') x.classList.add('correct'); });
+          }
+          boutons.forEach((x) => { x.disabled = true; });
+          $('motRevele').classList.add('visible');
+          const credit = voix.attribution || (voix.locuteur && voix.locuteur.id) || '';
+          const variete = voix.locuteur && voix.locuteur.variete ? ` (${voix.locuteur.variete})` : '';
+          $('creditVoix').textContent = [credit && `Voix : ${credit}${variete}`,
+            mot.tracabilite && mot.tracabilite.validePar && `validé par ${mot.tracabilite.validePar}`].filter(Boolean).join(' · ');
+          $('btnValider').textContent = index + 1 < questions.length ? 'Continuer' : 'Terminer';
+          jouer();
+        } else {
+          index++;
+          if (index < questions.length) { poserQuestion(); window.scrollTo(0, 0); return; }
+          if (unite) noterUniteTerminee(langue, unite, bonnes);
+          location.href = `reussite.html?langue=${langue}&bonnes=${bonnes}&total=${questions.length}`;
+        }
+      };
+    };
+    poserQuestion();
+  }
 </script>
 </body>
 </html>

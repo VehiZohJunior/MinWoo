@@ -59,11 +59,16 @@ Photos en fond, mélange de toutes les couleurs kita en même temps hors céléb
 ## Écrans construits
 
 1. **Accueil / choix de langue** (`app/index.html`) — tuiles tissées par langue, lien vers le programme.
-2. **Parcours d'apprentissage** (`app/parcours.html`).
-3. **Exercice** (`app/exercice.html`) — mot cible encore en placeholder, en attente du comité.
+2. **Parcours d'apprentissage** (`app/parcours.html`) — bandes 0 et 1 du programme ; une unité s'ouvre dès que le comité y a validé 2 mots avec voix ; progression et cauris stockés sur l'appareil (localStorage).
+3. **Exercice** (`app/exercice.html`) — écoute un mot validé et choisis son sens (5 questions max, leurres tirés des autres mots validés) ; état « bientôt » honnête s'il y a moins de 2 mots avec voix.
 4. **Écran de réussite** (`app/reussite.html`) — moment signature kita, 1,8 s.
 5. **Profil** (`app/profil.html`).
+7. **Lexique validé** (`app/lexique.html`) — mots publiés avec voix, source, auteur et visa du second lecteur.
 6. **Programme** (`app/programme.html`) — carte des 6 bandes et 54 unités, lue depuis `content/curriculum/programme.json`.
+
+## Contenus publiés
+
+`app/donnees.js` lit `content/<yacouba|toura>/lexique.json` (produit par `outils/integrer-publication.js`, jamais écrit à la main). Langue choisie via `?langue=dan|toura` (mémorisée sur l'appareil). Pour tester sans vraies données : créer un faux `lexique.json` « ESSAI » temporaire puis le SUPPRIMER avant tout commit.
 
 ## Structure pédagogique et linguistique
 

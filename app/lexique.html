@@ -1,0 +1,169 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>MinDéWoo — Lexique validé</title>
+<meta name="description" content="Lexique du yacouba (dan) et du toura validé par le comité scientifique de MinDéWoo : formes, tons, sens, exemples et voix de locuteurs natifs.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,500;9..144,600;9..144,700&family=Noto+Sans:wght@400;500;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../css/tokens.css">
+<link rel="stylesheet" href="../css/patterns.css">
+<link rel="stylesheet" href="../css/components.css">
+<style>
+  .entete-lexique { display: flex; align-items: center; gap: var(--espace-3); padding: var(--espace-4) var(--espace-5); max-width: 760px; margin: 0 auto; }
+  .retour { font-size: 1.3rem; color: var(--texte-att); text-decoration: none; line-height: 1; }
+  .entete-lexique .titre-page { font-family: var(--police-titres); font-size: var(--taille-lg); font-weight: 600; flex: 1; }
+  .scene { max-width: 760px; margin: 0 auto; padding: 0 var(--espace-5) var(--espace-8); }
+  .intro h1 { font-size: var(--taille-2xl); margin: var(--espace-3) 0 var(--espace-2); }
+  .intro p { color: var(--texte-att); margin: 0 0 var(--espace-4); max-width: 60ch; }
+
+  .barre { display: flex; flex-wrap: wrap; gap: var(--espace-3); align-items: center; margin-bottom: var(--espace-5); }
+  .choix-langue { display: flex; gap: var(--espace-2); }
+  .choix-langue a { padding: 8px 16px; border-radius: var(--rayon-full); border: 2px solid var(--bordure); text-decoration: none; color: var(--texte); font-weight: 500; font-size: var(--taille-sm); }
+  .choix-langue a[aria-current="page"] { border-color: var(--primaire); color: var(--primaire); background: var(--surface-elevee); }
+  .recherche { flex: 1 1 220px; }
+  .recherche input { width: 100%; font: inherit; color: var(--texte); background: var(--surface-elevee); border: 1.5px solid var(--bordure); border-radius: var(--rayon-full); padding: 10px 16px; min-height: 44px; }
+  .recherche input:focus { outline: none; border-color: var(--braise); }
+  .compteur { color: var(--texte-att); font-size: var(--taille-sm); margin: 0 0 var(--espace-3); }
+
+  .entree { position: relative; background: var(--surface-elevee); border: 1.5px solid var(--bordure); border-radius: var(--rayon-lg); padding: var(--espace-5) var(--espace-5) var(--espace-4) calc(var(--espace-5) + 6px); margin-bottom: var(--espace-4); overflow: hidden; }
+  .entree::before { content: ''; position: absolute; left: 0; top: 0; bottom: 0; width: 6px; background: var(--braise); }
+  .entree-tete { display: flex; align-items: baseline; gap: var(--espace-3); flex-wrap: wrap; }
+  .forme { font-size: var(--taille-xl); font-weight: 700; margin: 0; }
+  .api { color: var(--texte-att); }
+  .categorie { font-size: var(--taille-xs); font-weight: 700; letter-spacing: 0.06em; text-transform: uppercase; color: var(--texte-att); }
+  .voix { display: flex; flex-wrap: wrap; gap: var(--espace-2); margin: var(--espace-3) 0; }
+  .bouton-voix { display: inline-flex; align-items: center; gap: 8px; padding: 6px 14px 6px 6px; border-radius: var(--rayon-full); border: 1.5px solid var(--bordure); background: var(--surface); color: var(--texte); font: inherit; font-size: var(--taille-sm); cursor: pointer; }
+  .bouton-voix:hover, .bouton-voix.joue { border-color: var(--braise); }
+  .bouton-voix .rond { width: 30px; height: 30px; border-radius: 50%; background: var(--braise); color: var(--coton); display: flex; align-items: center; justify-content: center; }
+  .sens { margin: var(--espace-2) 0 0; padding-left: 1.4em; }
+  .sens li { margin-bottom: var(--espace-2); }
+  .gloss-en { color: var(--texte-att); }
+  .exemple { margin: 6px 0 0; padding-left: var(--espace-3); border-left: 3px solid var(--bordure); font-size: var(--taille-sm); }
+  .exemple p { margin: 2px 0; }
+  .exemple .glose { color: var(--texte-att); }
+  .note { font-size: var(--taille-sm); color: var(--texte-att); margin: var(--espace-3) 0 0; }
+  .trace { margin-top: var(--espace-4); padding-top: var(--espace-3); border-top: 1px dashed var(--bordure); font-size: var(--taille-xs); color: var(--texte-att); display: flex; flex-wrap: wrap; gap: 4px var(--espace-4); }
+  .visa { color: var(--or-parure); font-weight: 700; }
+
+  .vide { text-align: center; background: var(--surface); border-radius: var(--rayon-xl); padding: var(--espace-6) var(--espace-5); }
+  .vide h2 { margin: 0 0 var(--espace-3); }
+  .vide p { color: var(--texte-att); }
+  .methode { margin-top: var(--espace-7); background: var(--surface); border-radius: var(--rayon-lg); padding: var(--espace-5); }
+  .methode h2 { font-size: var(--taille-lg); margin: 0 0 var(--espace-3); }
+  .methode ol { margin: 0; padding-left: 1.2em; color: var(--texte-att); }
+  .methode li { margin-bottom: 6px; }
+  .methode b { color: var(--texte); }
+  :focus-visible { outline: 3px solid var(--braise); outline-offset: 2px; }
+</style>
+</head>
+<body>
+<div class="motif-tisse"></div>
+
+<div class="entete-lexique">
+  <a class="retour" id="retour" href="index.html" aria-label="Retour">←</a>
+  <span class="titre-page">Lexique validé</span>
+</div>
+
+<main class="scene">
+  <div class="intro">
+    <h1 id="titre">Lexique</h1>
+    <p>Chaque mot de cette page a été recueilli auprès d'un locuteur natif, enregistré avec son accord,
+    puis vérifié par un second membre du comité scientifique de MinDéWoo.</p>
+  </div>
+  <div class="barre">
+    <nav class="choix-langue" id="choixLangue" aria-label="Langue"></nav>
+    <label class="recherche">
+      <input id="recherche" type="search" placeholder="Chercher un mot ou un sens" aria-label="Chercher un mot ou un sens"></label>
+  </div>
+  <p class="compteur" id="compteur" aria-live="polite"></p>
+  <div id="liste"></div>
+
+  <section class="methode">
+    <h2>Comment un mot arrive ici</h2>
+    <ol>
+      <li><b>Recueil</b> : un membre du comité note le mot (forme, tons, prononciation, sens) et cite sa source.</li>
+      <li><b>Voix</b> : un locuteur natif l'enregistre, après avoir donné son accord pour une diffusion publique. Il est cité sous le nom qu'il a choisi.</li>
+      <li><b>Visa</b> : un second membre, qui n'est pas l'auteur de la fiche et qui travaille sur cette langue, vérifie tout avant la publication.</li>
+    </ol>
+  </section>
+</main>
+
+<script type="module">
+  import { LANGUES, langueChoisie, lexique, urlVoix, esc } from './donnees.js';
+
+  const CATEGORIES = {
+    nom: 'nom', 'nom-relationnel': 'nom relationnel', 'nom-locatif': 'nom locatif', verbe: 'verbe', adjectif: 'adjectif',
+    adverbe: 'adverbe', numeral: 'numéral', pronom: 'pronom', postposition: 'postposition', determinant: 'déterminant',
+    conjonction: 'conjonction', particule: 'particule', ideophone: 'idéophone', interjection: 'interjection',
+  };
+  const SOURCES = { locuteur: 'locuteur natif', enquete: 'enquête de terrain', ouvrage: 'ouvrage publié', corpus: 'corpus' };
+  const dateFr = (iso) => (iso ? new Date(iso).toLocaleDateString('fr-FR', { day: 'numeric', month: 'long', year: 'numeric' }) : '');
+
+  const langue = langueChoisie();
+  const L = LANGUES[langue];
+  document.getElementById('retour').href = `parcours.html?langue=${langue}`;
+  document.getElementById('titre').textContent = langue === 'dan' ? 'Lexique du yacouba (dan)' : 'Lexique du toura';
+  document.getElementById('choixLangue').innerHTML = Object.entries(LANGUES).map(([cle, l]) =>
+    `<a href="lexique.html?langue=${cle}"${cle === langue ? ' aria-current="page"' : ''}>${esc(l.nom)}</a>`).join('');
+
+  const { entrees } = await lexique(langue);
+  const liste = document.getElementById('liste');
+  const compteur = document.getElementById('compteur');
+  let lecteur = null;
+
+  const carte = (e) => `
+    <article class="entree">
+      <div class="entree-tete">
+        <h2 class="forme" lang="${L.iso}">${esc(e.forme)}</h2>
+        ${e.api ? `<span class="api">[${esc(e.api)}]</span>` : ''}
+        ${e.tons ? `<span class="api">tons ${esc(e.tons)}</span>` : ''}
+        ${e.categorie ? `<span class="categorie">${esc(CATEGORIES[e.categorie] || e.categorie)}</span>` : ''}
+      </div>
+      ${(e.enregistrements || []).length ? `<div class="voix">${e.enregistrements.map((v, i) => `
+        <button class="bouton-voix" type="button" data-src="${esc(urlVoix(langue, v))}" aria-label="Écouter la voix ${i + 1}">
+          <span class="rond" aria-hidden="true">▶</span>${esc(v.attribution || v.locuteur?.id || `Voix ${i + 1}`)}${v.locuteur?.variete ? ` · ${esc(v.locuteur.variete)}` : ''}
+        </button>`).join('')}</div>` : ''}
+      <ol class="sens">${(e.sens || []).map((s) => `
+        <li><b>${esc(s.glossFr)}</b>${s.glossEn ? ` <span class="gloss-en" lang="en">(${esc(s.glossEn)})</span>` : ''}${s.definition ? ` — ${esc(s.definition)}` : ''}
+          ${(s.exemples || []).map((x) => `<div class="exemple"><p lang="${L.iso}">${esc(x.texte)}</p>${x.glose ? `<p class="glose">${esc(x.glose)}</p>` : ''}<p>« ${esc(x.traductionFr)} »</p></div>`).join('')}
+        </li>`).join('')}</ol>
+      ${e.noteCulturelle ? `<p class="note">${esc(e.noteCulturelle)}</p>` : ''}
+      <div class="trace">
+        ${e.variete ? `<span>Variété : ${esc(e.variete)}</span>` : ''}
+        ${e.tracabilite?.source?.type ? `<span>Source : ${esc(SOURCES[e.tracabilite.source.type] || e.tracabilite.source.type)}${e.tracabilite.source.reference ? `, ${esc(e.tracabilite.source.reference)}` : ''}</span>` : ''}
+        ${e.tracabilite?.saisiPar ? `<span>Recueilli par ${esc(e.tracabilite.saisiPar)}</span>` : ''}
+        ${e.tracabilite?.validePar ? `<span class="visa">Visa : ${esc(e.tracabilite.validePar)}${e.tracabilite.dateValidation ? `, ${dateFr(e.tracabilite.dateValidation)}` : ''}</span>` : ''}
+      </div>
+    </article>`;
+
+  const afficher = () => {
+    const t = document.getElementById('recherche').value.normalize('NFC').trim().toLowerCase();
+    const filtres = entrees.filter((e) => !t || JSON.stringify([e.forme, e.api, (e.sens || []).map((s) => [s.glossFr, s.glossEn])]).toLowerCase().includes(t));
+    if (!entrees.length) {
+      compteur.textContent = '';
+      liste.innerHTML = `<div class="vide"><h2>Les premiers mots arrivent</h2>
+        <p>Le comité scientifique de MinDéWoo enregistre et vérifie actuellement les premiers mots en ${esc(L.nom.toLowerCase())}.
+        Ils apparaîtront ici dès leur validation.</p></div>`;
+      return;
+    }
+    compteur.textContent = `${filtres.length} mot${filtres.length > 1 ? 's' : ''}${t ? ` sur ${entrees.length}` : ''}`;
+    liste.innerHTML = filtres.map(carte).join('') || '<p class="compteur">Aucun mot ne correspond à cette recherche.</p>';
+  };
+  document.getElementById('recherche').addEventListener('input', afficher);
+  liste.addEventListener('click', (ev) => {
+    const b = ev.target.closest('.bouton-voix');
+    if (!b) return;
+    if (lecteur) lecteur.pause();
+    document.querySelectorAll('.bouton-voix.joue').forEach((x) => x.classList.remove('joue'));
+    lecteur = new Audio(b.dataset.src);
+    b.classList.add('joue');
+    lecteur.onended = () => b.classList.remove('joue');
+    lecteur.play().catch(() => b.classList.remove('joue'));
+  });
+  afficher();
+</script>
+</body>
+</html>

@@ -3,7 +3,7 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>MinWoo — Leçon terminée</title>
+<title>MinDéWoo — Leçon terminée</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,500;9..144,600;9..144,700&family=Noto+Sans:wght@400;500;700&display=swap" rel="stylesheet">
@@ -113,7 +113,7 @@
 
   <div class="titre-reussite">
     <h1 class="titre">Leçon terminée !</h1>
-    <p>Famille — un cauri de plus dans ta collection</p>
+    <p id="sousTitre">Un cauri de plus dans ta collection</p>
   </div>
 
   <div class="carte-stats">
@@ -128,17 +128,17 @@
     </div>
     <div class="ligne-score">
       <span class="label">Cauris gagnés</span>
-      <span class="valeur">+1</span>
+      <span class="valeur" id="gagnes">+1</span>
     </div>
     <div class="ligne-score">
       <span class="label">Cauris au total</span>
-      <span class="valeur">3</span>
+      <span class="valeur" id="total">—</span>
     </div>
   </div>
 
-  <a class="btn btn-primaire bouton-continuer" href="parcours.html">Continuer</a>
+  <a class="btn btn-primaire bouton-continuer" id="continuer" href="parcours.html">Continuer</a>
 
-  <button class="rejouer" id="btnRejouer">🔁 Rejouer l'animation</button>
+  <button class="rejouer" id="btnRejouer" hidden>Rejouer l'animation</button>
 </main>
 
 <script>
@@ -150,6 +150,24 @@
       el.style.animation = '';
     });
   });
+</script>
+
+<script type="module">
+  import { LANGUES, langueChoisie, lireProgres } from './donnees.js';
+  const p = new URLSearchParams(location.search);
+  const langue = langueChoisie();
+  const bonnes = Math.max(0, parseInt(p.get('bonnes'), 10) || 0);
+  const total = Math.max(bonnes, parseInt(p.get('total'), 10) || 0);
+  document.getElementById('continuer').href = `parcours.html?langue=${langue}`;
+  document.getElementById('gagnes').textContent = `+${bonnes}`;
+  document.getElementById('badgePlusUn').textContent = `+${bonnes}`;
+  document.getElementById('total').textContent = (lireProgres()[langue] || {}).cauris || bonnes;
+  if (total) {
+    document.getElementById('sousTitre').textContent =
+      `${LANGUES[langue].nom} — ${bonnes} bonne${bonnes > 1 ? 's' : ''} réponse${bonnes > 1 ? 's' : ''} sur ${total}`;
+    const collier = document.getElementById('collierFinal');
+    [...collier.children].forEach((perle, i) => { if (i >= total) perle.remove(); else if (i >= bonnes) perle.classList.remove('allume'); });
+  }
 </script>
 </body>
 </html>
