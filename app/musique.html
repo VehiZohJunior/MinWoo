@@ -9,13 +9,13 @@
 <link rel="icon" type="image/png" href="icones/favicon-48.png">
 <link rel="apple-touch-icon" href="icones/apple-touch-icon.png">
 <meta name="apple-mobile-web-app-title" content="MinDéWoo">
-<script type="module" src="pwa.js?v=7"></script>
+<script type="module" src="pwa.js?v=8"></script>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,500;9..144,600;9..144,700&family=Noto+Sans:wght@400;500;700&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="../css/tokens.css">
 <link rel="stylesheet" href="../css/patterns.css">
-<link rel="stylesheet" href="../css/components.css?v=7">
+<link rel="stylesheet" href="../css/components.css?v=8">
 <style>
   :focus-visible { outline: 3px solid var(--braise); outline-offset: 2px; }
   .entete { display: flex; align-items: center; gap: var(--espace-3); padding: var(--espace-4) var(--espace-5); max-width: 720px; margin: 0 auto; }
@@ -66,6 +66,9 @@
   .resultat audio { width: 100%; }
   .resultat .btn { margin-top: var(--espace-3); }
   .ecouteurs { display: flex; gap: var(--espace-3); align-items: flex-start; font-size: var(--taille-sm); background: var(--surface); border-radius: var(--rayon-md); padding: var(--espace-3) var(--espace-4); margin-bottom: var(--espace-3); color: var(--texte); }
+  .apercu-clip { display: block; width: 100%; max-height: 60vh; object-fit: contain; background: var(--encre); border-radius: var(--rayon-md); margin-top: var(--espace-4); }
+  .barre-progres { height: 8px; border-radius: var(--rayon-full); background: var(--surface); margin-top: var(--espace-3); overflow: hidden; }
+  .barre-progres div { height: 100%; width: 0; background: var(--braise); transition: width 0.3s linear; }
   .bientot { background: var(--surface); border-style: dashed; }
   .bientot p { color: var(--texte-att); margin: 0; }
 </style>
@@ -94,7 +97,7 @@
         <textarea id="traduction" rows="9"></textarea></div>
     </div>
     <div id="motsValides"></div>
-    <p class="note-ia">Bientôt : une aide de l'IA, en français, pour trouver des idées, construire les couplets et le refrain.
+    <p class="note-ia">Bientôt : une aide de l'IA, en français, pour trouver des idées, construire les couplets et le refrain, et des images pour le clip.
     La version dans la langue restera toujours celle d'un locuteur.</p>
   </section>
 
@@ -134,15 +137,61 @@
     </div>
   </section>
 
-  <section class="etape bientot" aria-labelledby="t4">
+  <section class="etape" aria-labelledby="t4">
     <h2 id="t4"><span class="num">4</span> Le clip</h2>
-    <p>Bientôt : des images créées à partir de votre description, et une vidéo avec vos paroles qui défilent sur votre chanson.</p>
+    <p class="aide">Une vidéo avec vos paroles qui défilent sur votre chanson. Elle est fabriquée sur votre téléphone : gardez l'écran allumé pendant la fabrication.</p>
+    <div id="clipIndisponible" class="ecouteurs" hidden><span>Ce navigateur ne sait pas fabriquer de vidéo. Utilisez Chrome ou Firefox récents.</span></div>
+    <div id="clipOutils">
+      <label for="sourceSon">La chanson</label>
+      <select id="sourceSon">
+        <option value="enregistree">Celle que je viens d'enregistrer (étape 3)</option>
+        <option value="fichier">Un fichier audio de mon téléphone</option>
+      </select>
+      <input id="fichierSon" type="file" accept="audio/*" hidden>
+
+      <label>Le fond</label>
+      <div class="choix-rythme" role="group" aria-label="Fond du clip">
+        <button type="button" data-fond="pagne" aria-pressed="true">Pagne MinDéWoo animé</button>
+        <button type="button" data-fond="photos" aria-pressed="false">Mes photos</button>
+      </div>
+      <input id="fichiersPhotos" type="file" accept="image/*" multiple hidden>
+      <p class="aide" id="etatPhotos" style="margin-top:var(--espace-2)"></p>
+
+      <label for="formatClip">Format</label>
+      <select id="formatClip"></select>
+
+      <label>Le moment de chaque ligne</label>
+      <p class="aide" id="etatCalage">Les lignes sont réparties régulièrement sur la chanson. Pour plus de précision, calez-les en écoutant.</p>
+      <div class="rangee" style="margin-top:0">
+        <button class="btn btn-secondaire" type="button" id="caler">Caler les paroles en écoutant</button>
+        <button class="btn btn-secondaire" type="button" id="repartir" hidden>Répartir automatiquement</button>
+      </div>
+      <div class="studio" id="zoneCalage" hidden>
+        <p class="etat-studio" style="margin:0 0 var(--espace-2)">Touchez « Ligne suivante » au moment où chaque ligne commence.</p>
+        <div class="prompteur" id="ligneCalage" style="min-height:80px"></div>
+        <button class="btn btn-primaire" type="button" id="ligneSuivante" style="width:100%">Ligne suivante</button>
+      </div>
+
+      <div class="rangee"><button class="btn btn-primaire" type="button" id="fabriquer">Fabriquer le clip</button></div>
+      <div id="fabrication" hidden>
+        <canvas id="toile" class="apercu-clip" aria-label="Aperçu du clip en cours de fabrication"></canvas>
+        <div class="barre-progres"><div id="progres"></div></div>
+        <p class="aide" id="etatClip"></p>
+      </div>
+      <div class="resultat" id="resultatClip" hidden>
+        <video id="video" controls playsinline class="apercu-clip"></video>
+        <div class="rangee">
+          <a class="btn btn-primaire" id="telechargerClip" download>Télécharger le clip</a>
+        </div>
+      </div>
+    </div>
   </section>
 </main>
 
 <script type="module">
-  import { LANGUES, langueChoisie, lexique, esc, noterActivite } from './donnees.js?v=7';
-  import { RYTHMES, NOTES, creerAccompagnement } from './studio-rythme.js?v=7';
+  import { LANGUES, langueChoisie, lexique, esc, noterActivite } from './donnees.js?v=8';
+  import { RYTHMES, NOTES, creerAccompagnement } from './studio-rythme.js?v=8';
+  import { FORMATS, clipPossible, fabriquerClip } from './studio-clip.js?v=8';
 
   const langue = langueChoisie();
   const L = LANGUES[langue];
@@ -225,6 +274,7 @@
 
   // --- Enregistrement : voix + rythme mixés dans un seul fichier ---
   const DUREE_MAX = 300;
+  let blobChanson = null;
   let enregistrement = null; let flux = null; let sourceMicro = null; let morceaux = []; let debut = 0; let horloge = null; let urlChanson = null;
   const duree = (s) => `${Math.floor(s / 60)}:${String(Math.floor(s % 60)).padStart(2, '0')}`;
   const formats = ['audio/webm;codecs=opus', 'audio/ogg;codecs=opus', 'audio/mp4', 'audio/webm'];
@@ -259,6 +309,7 @@
     enregistrement.onstop = () => {
       const type = enregistrement.mimeType || mime || 'audio/webm';
       const blob = new Blob(morceaux, { type });
+      blobChanson = blob; tempsCales = null; majCalage();
       if (urlChanson) URL.revokeObjectURL(urlChanson);
       urlChanson = URL.createObjectURL(blob);
       $('lecture').src = urlChanson;
@@ -288,6 +339,99 @@
     }, attente * 1000);
   };
   $('recommencer').onclick = () => { $('resultat').hidden = true; $('temps').textContent = '0:00'; $('etatStudio').textContent = 'Touchez le bouton : 4 coups de cloche, puis chantez.'; };
+
+  // --- Étape 4 : le clip vidéo (fabriqué sur l'appareil) ---
+  const lignesParoles = () => $('paroles').value.split('\n').map((l) => l.trim()).filter(Boolean);
+  const lignesTraduction = () => $('traduction').value.split('\n').map((l) => l.trim()).filter(Boolean);
+  let fond = 'pagne'; let photos = []; let tempsCales = null; let fichierAudio = null;
+  if (!clipPossible()) { $('clipIndisponible').hidden = false; $('clipOutils').hidden = true; }
+  $('formatClip').innerHTML = Object.entries(FORMATS).map(([k, f]) => `<option value="${k}">${f.nom}</option>`).join('');
+
+  $('sourceSon').onchange = () => { if ($('sourceSon').value === 'fichier') $('fichierSon').click(); };
+  $('fichierSon').onchange = () => { fichierAudio = $('fichierSon').files[0] || null; if (!fichierAudio) $('sourceSon').value = 'enregistree'; tempsCales = null; majCalage(); };
+
+  document.querySelectorAll('[data-fond]').forEach((b) => {
+    b.onclick = () => {
+      fond = b.dataset.fond;
+      document.querySelectorAll('[data-fond]').forEach((x) => x.setAttribute('aria-pressed', String(x === b)));
+      if (fond === 'photos') $('fichiersPhotos').click();
+      else $('etatPhotos').textContent = '';
+    };
+  });
+  $('fichiersPhotos').onchange = async () => {
+    const fichiers = [...$('fichiersPhotos').files].slice(0, 12);
+    photos = [];
+    for (const f of fichiers) { try { photos.push(await createImageBitmap(f)); } catch { /* fichier illisible ignoré */ } }
+    $('etatPhotos').textContent = photos.length
+      ? `${photos.length} photo${photos.length > 1 ? 's' : ''} choisie${photos.length > 1 ? 's' : ''}, affichée${photos.length > 1 ? 's' : ''} l'une après l'autre. Elles restent sur votre téléphone.`
+      : 'Aucune photo lisible : le pagne animé sera utilisé.';
+  };
+
+  const sonDuClip = () => ($('sourceSon').value === 'fichier' ? fichierAudio : blobChanson);
+  function majCalage() {
+    $('etatCalage').textContent = tempsCales
+      ? `Paroles calées : ${tempsCales.length} lignes au bon moment.`
+      : 'Les lignes sont réparties régulièrement sur la chanson. Pour plus de précision, calez-les en écoutant.';
+    $('repartir').hidden = !tempsCales;
+  }
+  $('repartir').onclick = () => { tempsCales = null; majCalage(); };
+
+  // Calage : on écoute la chanson et on touche « Ligne suivante » au début de chaque ligne.
+  $('caler').onclick = async () => {
+    const son = sonDuClip(); const lignes = lignesParoles();
+    if (!son) { $('etatCalage').textContent = "Enregistrez d'abord votre chanson (étape 3), ou choisissez un fichier audio."; return; }
+    if (!lignes.length) { $('etatCalage').textContent = "Écrivez d'abord vos paroles (étape 1)."; return; }
+    const lecteur = new Audio(URL.createObjectURL(son));
+    const temps = []; let i = 0;
+    $('zoneCalage').hidden = false;
+    $('ligneCalage').textContent = `Prêt ? Première ligne :\n${lignes[0]}`;
+    $('ligneSuivante').textContent = 'Démarrer : première ligne';
+    $('ligneSuivante').onclick = async () => {
+      if (i === 0 && lecteur.paused) { await lecteur.play().catch(() => {}); }
+      temps.push(lecteur.currentTime);
+      i++;
+      if (i >= lignes.length) {
+        lecteur.onended = null;
+        setTimeout(() => lecteur.pause(), 1500);
+        tempsCales = temps; $('zoneCalage').hidden = true; majCalage();
+        return;
+      }
+      $('ligneCalage').textContent = `En cours : ${lignes[i - 1]}\n\nSuivante : ${lignes[i]}`;
+      $('ligneSuivante').textContent = 'Ligne suivante';
+    };
+    lecteur.onended = () => { if (i < lignes.length) { $('zoneCalage').hidden = true; tempsCales = null; $('etatCalage').textContent = 'La chanson est finie avant la dernière ligne : recommencez le calage.'; majCalage(); } };
+  };
+
+  let urlClip = null;
+  $('fabriquer').onclick = async () => {
+    const son = sonDuClip(); const lignes = lignesParoles();
+    if (!son) { $('etatCalage').textContent = "Enregistrez d'abord votre chanson (étape 3), ou choisissez un fichier audio."; return; }
+    if (!lignes.length) { $('etatCalage').textContent = "Écrivez d'abord vos paroles (étape 1)."; return; }
+    $('fabriquer').disabled = true;
+    $('fabrication').hidden = false; $('resultatClip').hidden = true;
+    $('etatClip').textContent = 'Fabrication en cours… gardez cet écran ouvert.';
+    try {
+      const { blob, type } = await fabriquerClip({
+        canvas: $('toile'), audioBlob: son, lignes, traductions: lignesTraduction(), temps: tempsCales,
+        titre: $('titreChanson').value.trim(), langueTexte: `En ${L.nom.toLowerCase()}`,
+        images: fond === 'photos' ? photos : [], format: $('formatClip').value,
+        surProgres: (p) => { $('progres').style.width = `${Math.round(p * 100)}%`; },
+      });
+      if (urlClip) URL.revokeObjectURL(urlClip);
+      urlClip = URL.createObjectURL(blob);
+      $('video').src = urlClip;
+      const nom = ($('titreChanson').value.trim() || 'mon-clip').normalize('NFD').replace(/[̀-ͯ]/g, '').replace(/[^\w-]+/g, '-').toLowerCase();
+      $('telechargerClip').href = urlClip;
+      $('telechargerClip').download = `mindewoo-${nom}.${type.includes('mp4') ? 'mp4' : 'webm'}`;
+      $('fabrication').hidden = true; $('resultatClip').hidden = false;
+      noterActivite();
+    } catch (e) {
+      $('etatClip').textContent = "La fabrication n'a pas abouti. Vérifiez que la chanson se lit bien, puis réessayez.";
+    } finally {
+      $('fabriquer').disabled = false;
+    }
+  };
+
   if (!navigator.mediaDevices || !window.MediaRecorder) {
     $('rec').disabled = true;
     $('etatStudio').textContent = "Ce navigateur ne permet pas d'enregistrer. Utilisez Chrome, Firefox ou Safari récents.";
