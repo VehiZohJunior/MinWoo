@@ -1,0 +1,33 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="robots" content="noindex, nofollow">
+<title>MinDéWoo — Comité scientifique</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,500;9..144,600;9..144,700&family=Noto+Sans:wght@400;500;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../css/tokens.css">
+<link rel="stylesheet" href="../css/patterns.css">
+<link rel="stylesheet" href="../css/components.css">
+<link rel="stylesheet" href="comite.css">
+</head>
+<body class="demarrage">
+  <a class="saut" href="#vue">Aller au contenu</a>
+  <header class="entete-comite">
+    <div class="entete-ligne">
+      <a class="marque" href="#/carnet"><span>MinDé<span class="accent">Woo</span></span> <span class="marque-sous">Comité scientifique</span></a>
+      <div class="compte" id="compte"></div>
+    </div>
+    <nav class="navigation" id="navigation" aria-label="Sections de la console" hidden></nav>
+    <div class="motif-tisse" aria-hidden="true"></div>
+  </header>
+  <main id="vue" tabindex="-1">
+    <section class="page"><p class="chargement">Ouverture du carnet…</p></section>
+  </main>
+  <div class="notifications" id="notifications" aria-live="polite"></div>
+  <noscript><p class="vide">La console du comité a besoin de JavaScript.</p></noscript>
+  <script type="module" src="js/app.js"></script>
+</body>
+</html>

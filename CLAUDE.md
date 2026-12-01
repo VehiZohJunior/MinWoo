@@ -72,3 +72,19 @@ Référence complète : `docs/STRUCTURE-PEDAGOGIQUE.md`. À lire avant de créer
 - **Programme** : 6 bandes alignées sur le CECR (Pré-A1 à C1), 54 unités, 8 pistes (Sons et tons, Écriture, Mots, Grammaire, Sens, Usage, Parole et récit, Culture et milieu), unité en 7 étapes équilibrant les 4 volets de Nation. Source unique : `content/curriculum/programme.json`.
 - **Données de langue** : format défini dans `content/schema/modele-de-donnees.schema.json`. Jamais de mot, phrase ou proverbe inventé : tout vient du comité, avec source, consentement du locuteur et validation par un second membre.
 - **Faits linguistiques** cités dans l'interface : uniquement s'ils sont sourcés (Vydrin 2021 pour le dan ; Bearth, Idiatov pour le toura).
+
+## Nom officiel
+
+L'application s'appelle **MinDéWoo** (avec l'accent). Le dépôt et le dossier s'appellent encore « MinWoo » : ne les renommer que sur demande du fondateur. Tout nouveau texte visible utilise « MinDéWoo ».
+
+## Console du comité scientifique (`comite/`)
+
+- Adresse en ligne : `https://vehizohjunior.github.io/MinWoo/comite/` (non indexée).
+- Firebase, forfait gratuit Spark uniquement : projet `mindewoo` (Authentication e-mail/mot de passe, inscription libre désactivée ; Firestore `eur3`). Jamais de forfait Blaze, donc pas de Cloud Storage : les voix sont compressées (Opus 32 kb/s, 2 min max) et stockées dans Firestore (sous-collection `fiches/{id}/audios`).
+- `comite/firebase-config.js` : configuration publique (pas un secret).
+- `comite/firestore.rules` : **la vraie sécurité**. À recoller dans la console Firebase (Firestore > Règles > Publier) après chaque modification.
+- Flux : brouillon → proposée → validée / à revoir / rejetée. Le visa (validation) ne peut venir que d'un membre différent de l'auteur et travaillant sur la langue de la fiche. Une voix exige le consentement du locuteur et un pseudonyme.
+- Premier compte connecté = administrateur (une seule fois, document `config/amorce`). Ajouter un membre : 1) Firebase > Authentication > Ajouter un utilisateur ; 2) console > Membres, même e-mail.
+- Aperçu local sans Firebase : `http://localhost:5220/comite/?apercu` (données fictives « ESSAI-n », jamais de faux mots de langue).
+- Publication vers le site : console > Publication (télécharge un JSON), puis `node outils/integrer-publication.js <fichier>` qui écrit `content/<langue>/lexique.json` et `content/<langue>/audio/` (refuse toute fiche auto-validée, sans consentement ou contenant un e-mail), puis commit + push.
+- Types de fiches construits : entrée lexicale. À venir : point de grammaire, situation pragmatique, texte oral, fiche phonologique (voir `content/schema/modele-de-donnees.schema.json`).

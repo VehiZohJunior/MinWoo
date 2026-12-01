@@ -1,0 +1,173 @@
+rules_version = '2';
+
+// MinDéWoo — Règles de sécurité Firestore (projet Firebase « mindewoo »).
+// À coller dans : console Firebase > Firestore > Règles > Publier.
+//
+// Principes :
+//  1. Rien n'est lisible sans être membre ACTIF du comité (collection « membres », clé = e-mail).
+//  2. Une fiche n'est « valide » que si un membre DIFFÉRENT de son auteur, travaillant sur cette langue,
+//     l'a validée (visa). L'auteur ne peut jamais valider sa propre fiche.
+//  3. Une voix n'est acceptée qu'avec le consentement du locuteur, sous un pseudonyme.
+//  4. Le premier compte connecté devient administrateur, une seule fois (document config/amorce).
+
+service cloud.firestore {
+  match /databases/{database}/documents {
+
+    function connecte() { return request.auth != null && request.auth.token.email is string; }
+    function monEmail() { return request.auth.token.email.lower(); }
+    function cheminMembre(mail) { return /databases/$(database)/documents/membres/$(mail); }
+    function moi() { return get(cheminMembre(monEmail())).data; }
+    function estMembre() { return connecte() && exists(cheminMembre(monEmail())) && moi().actif == true; }
+    function estAdmin() { return estMembre() && moi().role == 'admin'; }
+    function texte(v, max) { return v is string && v.size() <= max; }
+
+    // ---------------------------------------------------------------- Amorce (premier administrateur)
+    match /config/amorce {
+      allow read: if connecte();
+      allow create: if connecte()
+        && request.resource.data.keys().hasOnly(['admin', 'le'])
+        && request.resource.data.admin == monEmail()
+        && request.resource.data.le == request.time
+        && getAfter(cheminMembre(monEmail())).data.role == 'admin';
+      allow update, delete: if false;
+    }
+
+    // ---------------------------------------------------------------- Membres
+    function membreValide() {
+      let d = request.resource.data;
+      return d.keys().hasOnly(['nom', 'role', 'langues', 'actif', 'ajoutePar', 'ajouteLe'])
+        && texte(d.nom, 80) && d.nom.size() > 0
+        && d.role in ['membre', 'admin']
+        && d.langues is list && d.langues.size() > 0 && d.langues.size() <= 3
+        && d.langues.hasOnly(['dan', 'toura', 'gouro'])
+        && d.actif is bool;
+    }
+    function nouveauMembre() {
+      return request.resource.data.ajoutePar == monEmail() && request.resource.data.ajouteLe == request.time;
+    }
+    function amorce(mail) {
+      return connecte() && mail == monEmail()
+        && !exists(/databases/$(database)/documents/config/amorce)
+        && getAfter(/databases/$(database)/documents/config/amorce).data.admin == monEmail()
+        && membreValide() && nouveauMembre()
+        && request.resource.data.role == 'admin' && request.resource.data.actif == true;
+    }
+
+    match /membres/{mail} {
+      allow read: if connecte() && (mail == monEmail() || estMembre());
+      allow create: if (estAdmin() && membreValide() && nouveauMembre()) || amorce(mail);
+      // Un administrateur ne peut ni se suspendre ni se retirer le rôle d'administrateur.
+      allow update: if estAdmin() && membreValide()
+        && request.resource.data.diff(resource.data).affectedKeys().hasOnly(['nom', 'role', 'langues', 'actif'])
+        && (mail != monEmail() || (request.resource.data.role == 'admin' && request.resource.data.actif == true));
+      allow delete: if estAdmin() && mail != monEmail();
+    }
+
+    // ---------------------------------------------------------------- Fiches
+    match /fiches/{id} {
+
+      function contenuValide(d) {
+        return d.type == 'entreeLexicale'
+          && d.langue in ['dan', 'toura']
+          && d.contenu is map
+          && texte(d.contenu.forme, 120) && d.contenu.forme.size() > 0
+          && d.contenu.sens is list && d.contenu.sens.size() <= 20
+          && d.source is map && d.source.keys().hasOnly(['type', 'reference'])
+          && (d.source.type == '' || d.source.type in ['locuteur', 'enquete', 'ouvrage', 'corpus'])
+          && texte(d.source.reference, 300);
+      }
+
+      // L'auteur modifie sa fiche tant qu'elle n'est ni validée ni rejetée.
+      function editionAuteur() {
+        let avant = resource.data;
+        let apres = request.resource.data;
+        return avant.saisiPar == monEmail()
+          && avant.statut in ['brouillon', 'propose', 'a-revoir']
+          && apres.diff(avant).affectedKeys().hasOnly(['langue', 'contenu', 'source', 'statut', 'modifieLe'])
+          && apres.modifieLe == request.time
+          && (apres.statut == avant.statut || apres.statut in ['brouillon', 'propose'])
+          && contenuValide(apres);
+      }
+
+      // Le second lecteur (jamais l'auteur, et travaillant sur cette langue) décide.
+      function decisionSecondLecteur() {
+        let avant = resource.data;
+        let apres = request.resource.data;
+        let avis = apres.dernierAvis;
+        return avant.statut == 'propose'
+          && avant.saisiPar != monEmail()
+          && avant.langue in moi().langues
+          && apres.statut in ['valide', 'a-revoir', 'rejete']
+          && avis is map && avis.keys().hasOnly(['decision', 'par', 'nom', 'le', 'motif'])
+          && avis.decision == apres.statut && avis.par == monEmail() && avis.nom == moi().nom
+          && avis.le == request.time && texte(avis.motif, 2000)
+          && (
+            (apres.statut == 'valide'
+              && apres.diff(avant).affectedKeys().hasOnly(['statut', 'dernierAvis', 'validePar', 'validateurNom', 'valideLe'])
+              && apres.validePar == monEmail() && apres.validateurNom == moi().nom && apres.valideLe == request.time)
+            || (apres.statut != 'valide'
+              && apres.diff(avant).affectedKeys().hasOnly(['statut', 'dernierAvis'])
+              && avis.motif.size() > 0)
+          );
+      }
+
+      // L'administrateur peut retirer une fiche de la publication (retour « à revoir », motif obligatoire).
+      function retraitAdmin() {
+        let avant = resource.data;
+        let apres = request.resource.data;
+        let avis = apres.dernierAvis;
+        return estAdmin()
+          && avant.statut in ['valide', 'rejete']
+          && apres.statut == 'a-revoir'
+          && apres.diff(avant).affectedKeys().hasOnly(['statut', 'dernierAvis'])
+          && avis is map && avis.keys().hasOnly(['decision', 'par', 'nom', 'le', 'motif'])
+          && avis.decision == 'a-revoir' && avis.par == monEmail() && avis.le == request.time
+          && texte(avis.motif, 2000) && avis.motif.size() > 0;
+      }
+
+      allow read: if estMembre();
+      allow create: if estMembre()
+        && request.resource.data.keys().hasOnly(['type', 'langue', 'contenu', 'source', 'statut', 'saisiPar', 'saisiParNom', 'creeLe', 'modifieLe'])
+        && request.resource.data.saisiPar == monEmail()
+        && request.resource.data.saisiParNom == moi().nom
+        && request.resource.data.statut == 'brouillon'
+        && request.resource.data.creeLe == request.time
+        && request.resource.data.modifieLe == request.time
+        && contenuValide(request.resource.data);
+      allow update: if estMembre() && (editionAuteur() || decisionSecondLecteur() || retraitAdmin());
+      allow delete: if estMembre()
+        && ((resource.data.saisiPar == monEmail() && resource.data.statut == 'brouillon') || estAdmin());
+
+      // ---------------------------------------------------------------- Voix (audio compressé, < 900 Ko)
+      match /audios/{audioId} {
+        function fiche() { return get(/databases/$(database)/documents/fiches/$(id)).data; }
+
+        allow read: if estMembre();
+        allow create: if estMembre()
+          && fiche().saisiPar == monEmail()
+          && fiche().statut in ['brouillon', 'propose', 'a-revoir']
+          && request.resource.data.keys().hasOnly(['donnees', 'mime', 'duree', 'locuteur', 'consentement', 'attribution', 'ajoutePar', 'le'])
+          && request.resource.data.donnees is bytes
+          && request.resource.data.donnees.size() > 0 && request.resource.data.donnees.size() < 900000
+          && request.resource.data.mime in ['audio/webm', 'audio/ogg', 'audio/mp4']
+          && request.resource.data.duree is number && request.resource.data.duree <= 125
+          && request.resource.data.consentement == true
+          && request.resource.data.locuteur is map
+          && request.resource.data.locuteur.keys().hasOnly(['id', 'variete', 'sexe', 'trancheAge'])
+          && texte(request.resource.data.locuteur.id, 60) && request.resource.data.locuteur.id.size() > 0
+          && texte(request.resource.data.locuteur.variete, 80) && request.resource.data.locuteur.variete.size() > 0
+          && texte(request.resource.data.attribution, 120)
+          && request.resource.data.ajoutePar == monEmail()
+          && request.resource.data.le == request.time;
+        allow update: if false;
+        allow delete: if estMembre()
+          && ((fiche().saisiPar == monEmail() && fiche().statut != 'valide') || estAdmin());
+      }
+    }
+
+    // Tout le reste est fermé.
+    match /{document=**} {
+      allow read, write: if false;
+    }
+  }
+}

@@ -1,0 +1,146 @@
+// MinDéWoo — Comité scientifique : accès aux données (Firebase Authentication + Firestore).
+// Toutes les protections réelles sont dans les règles Firestore (../firestore.rules) :
+// ce fichier ne fait que les respecter.
+
+import { initializeApp } from 'https://www.gstatic.com/firebasejs/12.6.0/firebase-app.js';
+import {
+  getAuth, onAuthStateChanged, signInWithEmailAndPassword, signOut, sendPasswordResetEmail,
+} from 'https://www.gstatic.com/firebasejs/12.6.0/firebase-auth.js';
+import {
+  getFirestore, doc, getDoc, getDocs, setDoc, updateDoc, deleteDoc, addDoc, collection,
+  query, where, serverTimestamp, writeBatch, Bytes,
+} from 'https://www.gstatic.com/firebasejs/12.6.0/firebase-firestore.js';
+import { firebaseConfig } from '../firebase-config.js';
+
+const app = initializeApp(firebaseConfig);
+const auth = getAuth(app);
+auth.languageCode = 'fr';
+const db = getFirestore(app);
+
+const emailDe = (u) => (u && u.email ? u.email.toLowerCase() : null);
+const enObjet = (snap) => ({ id: snap.id, ...snap.data() });
+const enDate = (t) => (t && typeof t.toDate === 'function' ? t.toDate() : t || null);
+
+// --- Connexion ---
+export function surConnexion(rappel) {
+  return onAuthStateChanged(auth, (u) => rappel(u ? { email: emailDe(u), uid: u.uid } : null));
+}
+export const connecter = (email, mdp) => signInWithEmailAndPassword(auth, email.trim(), mdp);
+export const deconnecter = () => signOut(auth);
+export const reinitialiserMdp = (email) => sendPasswordResetEmail(auth, email.trim());
+
+// --- Membres ---
+export async function lireMembre(email) {
+  const s = await getDoc(doc(db, 'membres', email));
+  return s.exists() ? enObjet(s) : null;
+}
+export async function amorceLibre() {
+  const s = await getDoc(doc(db, 'config', 'amorce'));
+  return !s.exists();
+}
+// Première connexion du fondateur : il devient administrateur. Les règles n'autorisent
+// cette écriture qu'une seule fois, tant que config/amorce n'existe pas.
+export async function devenirAdmin(email, nom) {
+  const lot = writeBatch(db);
+  lot.set(doc(db, 'config', 'amorce'), { admin: email, le: serverTimestamp() });
+  lot.set(doc(db, 'membres', email), {
+    nom, role: 'admin', langues: ['dan', 'toura'], actif: true, ajoutePar: email, ajouteLe: serverTimestamp(),
+  });
+  await lot.commit();
+}
+export async function listerMembres() {
+  const s = await getDocs(collection(db, 'membres'));
+  return s.docs.map(enObjet).sort((a, b) => a.nom.localeCompare(b.nom, 'fr'));
+}
+export async function enregistrerMembre(email, donnees, parEmail, nouveau) {
+  const ref = doc(db, 'membres', email.toLowerCase().trim());
+  if (nouveau) {
+    await setDoc(ref, { ...donnees, ajoutePar: parEmail, ajouteLe: serverTimestamp() });
+  } else {
+    await updateDoc(ref, donnees);
+  }
+}
+
+// --- Fiches ---
+export async function listerFiches(filtre = {}) {
+  let q = collection(db, 'fiches');
+  if (filtre.statut) q = query(q, where('statut', '==', filtre.statut));
+  else if (filtre.saisiPar) q = query(q, where('saisiPar', '==', filtre.saisiPar));
+  const s = await getDocs(q);
+  return s.docs.map(enObjet)
+    .map((f) => ({ ...f, modifieLe: enDate(f.modifieLe), creeLe: enDate(f.creeLe), valideLe: enDate(f.valideLe) }))
+    .sort((a, b) => (b.modifieLe || 0) - (a.modifieLe || 0));
+}
+export async function lireFiche(id) {
+  const s = await getDoc(doc(db, 'fiches', id));
+  if (!s.exists()) return null;
+  const f = enObjet(s);
+  return { ...f, modifieLe: enDate(f.modifieLe), creeLe: enDate(f.creeLe), valideLe: enDate(f.valideLe) };
+}
+export async function creerFiche({ type, langue, contenu, source, statut }, membre) {
+  const ref = await addDoc(collection(db, 'fiches'), {
+    type, langue, contenu, source, statut,
+    saisiPar: membre.email, saisiParNom: membre.nom,
+    creeLe: serverTimestamp(), modifieLe: serverTimestamp(),
+  });
+  return ref.id;
+}
+export async function modifierFiche(id, { langue, contenu, source, statut }) {
+  await updateDoc(doc(db, 'fiches', id), { langue, contenu, source, statut, modifieLe: serverTimestamp() });
+}
+export const changerStatutAuteur = (id, statut) =>
+  updateDoc(doc(db, 'fiches', id), { statut, modifieLe: serverTimestamp() });
+export const supprimerFiche = (id) => deleteDoc(doc(db, 'fiches', id));
+
+// Décision du second membre : 'valide', 'a-revoir' ou 'rejete'.
+export async function decider(id, decision, motif, membre) {
+  const avis = { decision, par: membre.email, nom: membre.nom, le: serverTimestamp(), motif: motif || '' };
+  const maj = { statut: decision, dernierAvis: avis };
+  if (decision === 'valide') {
+    maj.validePar = membre.email;
+    maj.validateurNom = membre.nom;
+    maj.valideLe = serverTimestamp();
+  }
+  await updateDoc(doc(db, 'fiches', id), maj);
+}
+// Administrateur : retirer une fiche validée de la publication pour la faire revoir.
+export async function retirerPublication(id, motif, membre) {
+  await updateDoc(doc(db, 'fiches', id), {
+    statut: 'a-revoir',
+    dernierAvis: { decision: 'a-revoir', par: membre.email, nom: membre.nom, le: serverTimestamp(), motif },
+  });
+}
+
+// --- Enregistrements (stockés dans Firestore : pas de Cloud Storage sur le forfait gratuit) ---
+export async function listerAudios(ficheId) {
+  const s = await getDocs(collection(db, 'fiches', ficheId, 'audios'));
+  return s.docs.map(enObjet).map((a) => ({ ...a, le: enDate(a.le) })).sort((a, b) => (a.le || 0) - (b.le || 0));
+}
+export async function ajouterAudio(ficheId, { blob, mime, duree, locuteur, consentement, attribution }, membre) {
+  const octets = new Uint8Array(await blob.arrayBuffer());
+  await addDoc(collection(db, 'fiches', ficheId, 'audios'), {
+    donnees: Bytes.fromUint8Array(octets), mime, duree, locuteur, consentement, attribution: attribution || '',
+    ajoutePar: membre.email, le: serverTimestamp(),
+  });
+}
+export const supprimerAudio = (ficheId, audioId) => deleteDoc(doc(db, 'fiches', ficheId, 'audios', audioId));
+export const urlAudio = (a) => URL.createObjectURL(new Blob([a.donnees.toUint8Array()], { type: a.mime }));
+export const octetsAudio = (a) => a.donnees.toUint8Array();
+
+// Traduit les erreurs Firebase en phrases claires.
+export function messageErreur(e) {
+  const code = (e && e.code) || '';
+  const table = {
+    'auth/invalid-credential': 'E-mail ou mot de passe incorrect.',
+    'auth/invalid-email': "Cette adresse e-mail n'est pas valide.",
+    'auth/user-disabled': 'Ce compte a été désactivé.',
+    'auth/too-many-requests': 'Trop de tentatives. Patientez quelques minutes puis réessayez.',
+    'auth/network-request-failed': 'Pas de connexion Internet. Vérifiez le réseau puis réessayez.',
+    'auth/missing-email': "Indiquez d'abord votre adresse e-mail.",
+    'permission-denied': "Action refusée : vos droits ne permettent pas cette opération.",
+    'unavailable': 'Serveur injoignable. Vérifiez la connexion Internet.',
+    'resource-exhausted': 'Limite gratuite du jour atteinte. Réessayez demain.',
+    'invalid-argument': 'Donnée refusée (enregistrement peut-être trop long).',
+  };
+  return table[code] || `Une erreur est survenue (${code || (e && e.message) || 'inconnue'}).`;
+}
