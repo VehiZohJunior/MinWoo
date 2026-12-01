@@ -66,6 +66,12 @@ Photos en fond, mélange de toutes les couleurs kita en même temps hors céléb
 7. **Lexique validé** (`app/lexique.html`) — mots publiés avec voix, source, auteur et visa du second lecteur.
 6. **Programme** (`app/programme.html`) — carte des 6 bandes et 54 unités, lue depuis `content/curriculum/programme.json`.
 
+## Application installable (PWA)
+
+- `app/manifest.webmanifest` (nom MinDéWoo, icônes `app/icones/` générées par `outils/generer_icones.py` à partir du motif du pagne) ; `app/pwa.js` (enregistrement + carte « Installer », iOS : consigne Partager > Sur l'écran d'accueil) ; `app/sw.js` (service hors connexion).
+- **À chaque mise en ligne qui modifie `app/` ou `css/`, augmenter `VERSION` dans `app/sw.js`** (sinon les téléphones gardent l'ancienne coquille plus longtemps).
+- Stratégies : écrans et contenus = réseau d'abord, copie si hors connexion ; voix = gardées à la première écoute (réponses partielles 206 pour Safari) ; bouton « Garder les voix sur ce téléphone » dans le parcours.
+
 ## Contenus publiés
 
 `app/donnees.js` lit `content/<yacouba|toura>/lexique.json` (produit par `outils/integrer-publication.js`, jamais écrit à la main). Langue choisie via `?langue=dan|toura` (mémorisée sur l'appareil). Pour tester sans vraies données : créer un faux `lexique.json` « ESSAI » temporaire puis le SUPPRIMER avant tout commit.

@@ -19,6 +19,7 @@ const mime = {
   '.ogg': 'audio/ogg',
   '.m4a': 'audio/mp4',
   '.wav': 'audio/wav',
+  '.webmanifest': 'application/manifest+json',
 };
 
 http.createServer((req, res) => {

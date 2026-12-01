@@ -77,3 +77,15 @@ a { color: inherit; }
 }
 .marque { font-family: var(--police-titres); font-weight: 700; font-size: 1.3rem; color: var(--texte); }
 .marque .accent { color: var(--braise); }
+
+/* --- Carte « Installer MinDéWoo » (application installable) --- */
+.carte-installer {
+  display: flex; align-items: center; gap: var(--espace-4); width: 100%; margin-top: var(--espace-5);
+  padding: var(--espace-4) var(--espace-5); border-radius: var(--rayon-lg); text-align: left;
+  border: 2px solid var(--braise); background: var(--surface-elevee); color: var(--texte); font: inherit;
+}
+button.carte-installer { cursor: pointer; }
+.carte-installer img { border-radius: var(--rayon-sm); flex-shrink: 0; }
+.carte-installer > span { display: flex; flex-direction: column; }
+.carte-installer b { font-family: var(--police-titres); }
+.carte-installer span span { font-size: var(--taille-sm); color: var(--texte-att); }

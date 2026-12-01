@@ -1,0 +1,25 @@
+{
+  "name": "MinDéWoo — yacouba et toura",
+  "short_name": "MinDéWoo",
+  "description": "Apprendre le yacouba (dan) et le toura avec la voix de locuteurs natifs, mots validés par un comité scientifique.",
+  "lang": "fr",
+  "dir": "ltr",
+  "id": "./",
+  "start_url": "./index.html",
+  "scope": "./",
+  "display": "standalone",
+  "orientation": "portrait",
+  "background_color": "#F2EDE2",
+  "theme_color": "#171B2E",
+  "categories": ["education"],
+  "icons": [
+    { "src": "icones/icone-192.png", "sizes": "192x192", "type": "image/png", "purpose": "any" },
+    { "src": "icones/icone-512.png", "sizes": "512x512", "type": "image/png", "purpose": "any" },
+    { "src": "icones/icone-maskable-512.png", "sizes": "512x512", "type": "image/png", "purpose": "maskable" }
+  ],
+  "shortcuts": [
+    { "name": "Parcours yacouba", "url": "./parcours.html?langue=dan", "icons": [{ "src": "icones/icone-192.png", "sizes": "192x192" }] },
+    { "name": "Parcours toura", "url": "./parcours.html?langue=toura", "icons": [{ "src": "icones/icone-192.png", "sizes": "192x192" }] },
+    { "name": "Lexique validé", "url": "./lexique.html", "icons": [{ "src": "icones/icone-192.png", "sizes": "192x192" }] }
+  ]
+}

@@ -4,6 +4,12 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>MinDéWoo — Parcours</title>
+<link rel="manifest" href="manifest.webmanifest">
+<meta name="theme-color" content="#171B2E">
+<link rel="icon" type="image/png" href="icones/favicon-48.png">
+<link rel="apple-touch-icon" href="icones/apple-touch-icon.png">
+<meta name="apple-mobile-web-app-title" content="MinDéWoo">
+<script type="module" src="pwa.js"></script>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,500;9..144,600;9..144,700&family=Noto+Sans:wght@400;500;700&display=swap" rel="stylesheet">
@@ -73,6 +79,8 @@
   .raccourci b { font-family: var(--police-titres); }
   .raccourci span { font-size: var(--taille-sm); color: var(--texte-att); }
   .raccourci-principal { border-color: var(--braise); }
+  button.raccourci { font: inherit; text-align: left; cursor: pointer; }
+  button.raccourci:disabled { cursor: default; opacity: 0.85; }
   .suite { text-align: center; }
   .suite a { color: var(--texte-att); font-size: var(--taille-sm); }
 </style>
@@ -99,7 +107,8 @@
 <main class="parcours-scene" id="scene"></main>
 
 <script type="module">
-  import { LANGUES, langueChoisie, lexique, jouable, lireProgres, programme, esc } from './donnees.js';
+  import { LANGUES, langueChoisie, lexique, jouable, lireProgres, programme, esc, urlVoix } from './donnees.js';
+  import { garderVoix } from './pwa.js';
 
   const langue = langueChoisie();
   const L = LANGUES[langue];
@@ -120,6 +129,20 @@
   document.getElementById('raccourcis').innerHTML = `
     ${jouables.length >= 2 ? `<a class="raccourci raccourci-principal" href="exercice.html?langue=${langue}"><b>Révision libre</b><span>Les ${jouables.length} mots validés avec voix</span></a>` : ''}
     <a class="raccourci" href="lexique.html?langue=${langue}"><b>Lexique validé</b><span>${entrees.length} mot${entrees.length > 1 ? 's' : ''}, avec les voix et leurs sources</span></a>`;
+
+  // Garder toutes les voix sur le téléphone, pour apprendre sans connexion (à faire une fois, en wifi).
+  const toutesVoix = entrees.flatMap((e) => (e.enregistrements || []).map((v) => urlVoix(langue, v)));
+  if (toutesVoix.length && 'serviceWorker' in navigator) {
+    const r = document.getElementById('raccourcis');
+    r.insertAdjacentHTML('beforeend', `<button class="raccourci" type="button" id="garderVoix"><b>Garder les voix sur ce téléphone</b><span>${toutesVoix.length} voix, pour apprendre sans connexion. À faire de préférence en wifi.</span></button>`);
+    const b = document.getElementById('garderVoix');
+    b.onclick = async () => {
+      b.disabled = true;
+      await garderVoix(toutesVoix, (n, t) => { b.querySelector('span').textContent = `Téléchargement : ${n} / ${t} voix…`; });
+      b.querySelector('b').textContent = 'Voix gardées sur ce téléphone';
+      b.querySelector('span').textContent = 'Vous pouvez maintenant pratiquer sans connexion.';
+    };
+  }
 
   // Les deux premières bandes du programme (les suivantes s'afficheront quand leur contenu existera).
   const bandes = (prog.bandes || []).slice(0, 2);
