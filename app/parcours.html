@@ -9,13 +9,13 @@
 <link rel="icon" type="image/png" href="icones/favicon-48.png">
 <link rel="apple-touch-icon" href="icones/apple-touch-icon.png">
 <meta name="apple-mobile-web-app-title" content="MinDéWoo">
-<script type="module" src="pwa.js?v=4"></script>
+<script type="module" src="pwa.js?v=5"></script>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,500;9..144,600;9..144,700&family=Noto+Sans:wght@400;500;700&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="../css/tokens.css">
 <link rel="stylesheet" href="../css/patterns.css">
-<link rel="stylesheet" href="../css/components.css?v=4">
+<link rel="stylesheet" href="../css/components.css?v=5">
 <style>
   .entete-langue {
     display: flex; align-items: center; gap: var(--espace-3);
@@ -89,7 +89,7 @@
 <div class="motif-tisse"></div>
 
 <div class="entete-langue">
-  <a class="retour" href="index.html" aria-label="Retour au choix de la langue">←</a>
+  <a class="retour" id="retourLangue" href="index.html" aria-label="Retour à la page de la langue">←</a>
   <span class="titre-langue" id="titreLangue">Parcours</span>
   <span class="compteur-cauris" title="Cauris gagnés sur cet appareil">
     <svg class="cauris obtenu" viewBox="0 0 100 60" aria-hidden="true">
@@ -107,13 +107,14 @@
 <main class="parcours-scene" id="scene"></main>
 
 <script type="module">
-  import { LANGUES, langueChoisie, lexique, jouable, lireProgres, programme, esc, urlVoix } from './donnees.js?v=4';
-  import { garderVoix } from './pwa.js?v=4';
+  import { LANGUES, langueChoisie, lexique, jouable, lireProgres, programme, esc, urlVoix } from './donnees.js?v=5';
+  import { garderVoix } from './pwa.js?v=5';
 
   const langue = langueChoisie();
   const L = LANGUES[langue];
   document.title = `MinDéWoo — Parcours ${L.nom}`;
   document.getElementById('titreLangue').textContent = L.nom;
+  document.getElementById('retourLangue').href = `langue.html?langue=${langue}`;
 
   const [{ entrees }, prog] = await Promise.all([lexique(langue), programme()]);
   const progres = lireProgres()[langue] || { unites: {}, cauris: 0 };

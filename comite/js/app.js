@@ -630,6 +630,8 @@ async function vueEditeur(id, typeNouveau) {
     </div>
   </section>`;
 
+  if (t.monter) t.monter($('#corps-type'));
+
   const majVarietes = () => {
     $('#e-varietes').innerHTML = (VARIETES[$('#e-langue').value] || []).map((v) => `<option value="${esc(v)}">`).join('');
   };

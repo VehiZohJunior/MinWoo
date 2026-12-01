@@ -1,0 +1,133 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>MinDéWoo — Langue</title>
+<link rel="manifest" href="manifest.webmanifest">
+<meta name="theme-color" content="#171B2E">
+<link rel="icon" type="image/png" href="icones/favicon-48.png">
+<link rel="apple-touch-icon" href="icones/apple-touch-icon.png">
+<meta name="apple-mobile-web-app-title" content="MinDéWoo">
+<script type="module" src="pwa.js?v=5"></script>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,500;9..144,600;9..144,700&family=Noto+Sans:wght@400;500;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../css/tokens.css">
+<link rel="stylesheet" href="../css/patterns.css">
+<link rel="stylesheet" href="../css/components.css?v=5">
+<style>
+  :focus-visible { outline: 3px solid var(--braise); outline-offset: 2px; }
+  .entete { display: flex; align-items: center; gap: var(--espace-3); padding: var(--espace-4) var(--espace-5); max-width: 760px; margin: 0 auto; }
+  .retour { font-size: 1.3rem; color: var(--texte-att); text-decoration: none; line-height: 1; }
+  .entete .marque { flex: 1; text-decoration: none; }
+  .scene { max-width: 760px; margin: 0 auto; padding: 0 var(--espace-5) var(--espace-8); }
+
+  .banniere { border-radius: var(--rayon-xl); overflow: hidden; background: var(--surface-elevee); border: 1.5px solid var(--bordure); margin-bottom: var(--espace-6); }
+  .banniere .motif { height: 72px; }
+  .motif-dan { background: repeating-linear-gradient(115deg, var(--encre) 0 16px, var(--coton) 16px 20px, var(--braise) 20px 30px, var(--coton) 30px 34px, var(--encre) 34px 54px, var(--coton) 54px 58px); }
+  .motif-toura { background: repeating-linear-gradient(115deg, var(--encre) 0 20px, var(--coton) 20px 24px, var(--or-parure) 24px 30px, var(--coton) 30px 34px, var(--indigo-tisse) 34px 50px, var(--coton) 50px 54px); }
+  .banniere .corps { padding: var(--espace-5); }
+  .banniere h1 { font-size: var(--taille-3xl); line-height: 1; margin: 0 0 var(--espace-2); }
+  .banniere h1 small { font-size: var(--taille-lg); color: var(--texte-att); font-weight: 500; }
+  .banniere p { margin: 4px 0 0; color: var(--texte-att); font-size: var(--taille-sm); }
+  .chiffres { display: flex; flex-wrap: wrap; gap: var(--espace-5); margin-top: var(--espace-4); }
+  .chiffres div b { display: block; font-family: var(--police-titres); font-size: var(--taille-xl); color: var(--texte); }
+  .chiffres div span { font-size: var(--taille-xs); color: var(--texte-att); }
+
+  h2.titre-groupe { font-size: var(--taille-xs); font-family: var(--police-texte); font-weight: 700; letter-spacing: 0.1em; text-transform: uppercase; color: var(--texte-att); margin: var(--espace-6) 0 var(--espace-3); }
+  .modules { display: grid; gap: var(--espace-3); grid-template-columns: repeat(auto-fill, minmax(210px, 1fr)); }
+  .module { position: relative; display: flex; flex-direction: column; gap: 4px; padding: var(--espace-5) var(--espace-5) var(--espace-4) calc(var(--espace-5) + 6px); border-radius: var(--rayon-lg); background: var(--surface-elevee); border: 1.5px solid var(--bordure); text-decoration: none; color: var(--texte); overflow: hidden; transition: transform var(--duree-rapide) var(--easing), border-color var(--duree-rapide) var(--easing); }
+  .module::before { content: ''; position: absolute; left: 0; top: 0; bottom: 0; width: 6px; background: var(--braise); }
+  a.module:hover { transform: translateY(-2px); border-color: var(--braise); }
+  .module b { font-family: var(--police-titres); font-size: var(--taille-lg); }
+  .module span { font-size: var(--taille-sm); color: var(--texte-att); }
+  .module .etat { margin-top: auto; padding-top: var(--espace-3); font-size: var(--taille-xs); font-weight: 700; letter-spacing: 0.05em; text-transform: uppercase; color: var(--braise); }
+  .module.prepa { background: var(--surface); border-style: dashed; }
+  .module.prepa::before { background: var(--bordure); }
+  .module.prepa .etat { color: var(--texte-att); }
+  .note { margin-top: var(--espace-6); font-size: var(--taille-xs); color: var(--texte-att); text-align: center; }
+  .note a { color: var(--texte-att); }
+</style>
+</head>
+<body>
+<div class="motif-tisse"></div>
+<div class="entete">
+  <a class="retour" href="index.html" aria-label="Choisir une autre langue">←</a>
+  <a class="marque" href="index.html">MinDé<span class="accent">Woo</span></a>
+</div>
+
+<main class="scene">
+  <section class="banniere" aria-labelledby="nom-langue">
+    <div class="motif" id="motif" aria-hidden="true"></div>
+    <div class="corps">
+      <h1 id="nom-langue">…</h1>
+      <p id="region"></p>
+      <p id="locuteurs"></p>
+      <div class="chiffres" id="chiffres"></div>
+    </div>
+  </section>
+
+  <h2 class="titre-groupe">Apprendre</h2>
+  <div class="modules" id="apprendre"></div>
+
+  <h2 class="titre-groupe">Découvrir</h2>
+  <div class="modules" id="decouvrir"></div>
+
+  <h2 class="titre-groupe">Créer et pratiquer</h2>
+  <div class="modules" id="creer"></div>
+
+  <p class="note">Tout ce qui est en langue sur MinDéWoo vient de locuteurs natifs et a été validé par le comité scientifique.
+  <a href="programme.html">Voir le programme</a></p>
+</main>
+
+<script type="module">
+  import { LANGUES, langueChoisie, lexique, contenu, jouable, lireProgres, programme, esc } from './donnees.js?v=5';
+
+  const langue = langueChoisie();
+  const L = LANGUES[langue];
+  document.title = `MinDéWoo — ${L.nom}`;
+  document.getElementById('motif').className = `motif motif-${langue}`;
+  document.getElementById('nom-langue').innerHTML = langue === 'dan' ? 'Yacouba <small>(dan)</small>' : 'Toura <small>(wan)</small>';
+
+  const [{ entrees }, histoire, lieux, prog] = await Promise.all([
+    lexique(langue), contenu(langue, 'histoire.json'), contenu(langue, 'lieux.json'), programme(),
+  ]);
+  const faits = (prog.specificites || {})[langue] || {};
+  document.getElementById('region').textContent = faits.region || '';
+  document.getElementById('locuteurs').textContent = faits.locuteurs ? `Locuteurs : ${faits.locuteurs}` : '';
+
+  const progres = (lireProgres()[langue] || { unites: {}, cauris: 0 });
+  const jouables = entrees.filter(jouable);
+  const unitesOuvertes = (prog.bandes || []).slice(0, 2).flatMap((b) => b.unites)
+    .filter((u) => jouables.filter((e) => (e.unites || []).includes(u.id)).length >= 2).length;
+  document.getElementById('chiffres').innerHTML = [
+    [entrees.length, `mot${entrees.length > 1 ? 's' : ''} validé${entrees.length > 1 ? 's' : ''}`],
+    [Object.keys(progres.unites || {}).length, 'unités terminées'],
+    [progres.cauris || 0, 'cauris'],
+  ].map(([n, t]) => `<div><b>${n}</b><span>${t}</span></div>`).join('');
+
+  const module = ({ href, titre, texte, etat, prepa }) => (prepa
+    ? `<div class="module prepa"><b>${titre}</b><span>${texte}</span><span class="etat">${etat}</span></div>`
+    : `<a class="module" href="${href}"><b>${titre}</b><span>${texte}</span><span class="etat">${etat}</span></a>`);
+  const q = `?langue=${langue}`;
+
+  document.getElementById('apprendre').innerHTML = [
+    { href: `parcours.html${q}`, titre: 'Parcours', texte: 'Les unités du programme, de la première écoute aux premières phrases.', etat: unitesOuvertes ? `${unitesOuvertes} unité${unitesOuvertes > 1 ? 's' : ''} ouverte${unitesOuvertes > 1 ? 's' : ''}` : 'En préparation par le comité' },
+    { href: `lexique.html${q}`, titre: 'Lexique', texte: 'Les mots validés, avec la voix des locuteurs et leurs sources.', etat: `${entrees.length} mot${entrees.length > 1 ? 's' : ''}` },
+    { href: `exercice.html${q}`, titre: 'Révision libre', texte: 'Écouter un mot et retrouver son sens, sur tous les mots validés.', etat: jouables.length >= 2 ? `${jouables.length} mots avec voix` : 'Dès 2 mots avec voix' },
+  ].map(module).join('');
+
+  document.getElementById('decouvrir').innerHTML = [
+    { href: `histoire.html${q}`, titre: 'Histoire', texte: `La langue, son peuple et ses grandes villes, avec les sources.`, etat: histoire.entrees.length ? `${histoire.entrees.length} récit${histoire.entrees.length > 1 ? 's' : ''}` : 'Fiche de la langue' },
+    { href: `carte.html${q}`, titre: 'Carte linguistique', texte: 'Régions, départements, villes et villages où l\'on parle la langue.', etat: lieux.entrees.length ? `${lieux.entrees.length} lieu${lieux.entrees.length > 1 ? 'x' : ''} validé${lieux.entrees.length > 1 ? 's' : ''}` : 'Repères administratifs' },
+  ].map(module).join('');
+
+  document.getElementById('creer').innerHTML = [
+    { prepa: true, titre: 'Conversation', texte: 'Dialoguer pas à pas avec les phrases validées et les vraies voix des locuteurs.', etat: 'En préparation' },
+    { prepa: true, titre: 'Atelier musique', texte: 'Écrire une chanson avec l\'aide de l\'IA, la faire chanter par un locuteur.', etat: 'En préparation' },
+    { prepa: true, titre: 'Atelier cinéma', texte: 'Créer un court drama : images par l\'IA, dialogues par les locuteurs.', etat: 'En préparation' },
+  ].map(module).join('');
+</script>
+</body>
+</html>

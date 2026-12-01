@@ -27,8 +27,9 @@ const LANGUES_DOSSIERS = { dan: 'yacouba', toura: 'toura', gouro: 'gouro' };
 const FICHIERS = {
   entreeLexicale: 'lexique.json', pointDeGrammaire: 'grammaire.json', situationPragmatique: 'pragmatique.json',
   texteOral: 'textes-oraux.json', fichePhonologique: 'phonologie.json',
+  lieu: 'lieux.json', histoire: 'histoire.json',
 };
-const TITRES = { entreeLexicale: 'forme', pointDeGrammaire: 'titre', situationPragmatique: 'situation', texteOral: 'titre', fichePhonologique: 'unite' };
+const TITRES = { entreeLexicale: 'forme', pointDeGrammaire: 'titre', situationPragmatique: 'situation', texteOral: 'titre', fichePhonologique: 'unite', lieu: 'nom', histoire: 'titre' };
 for (const f of paquet.fiches) f.type = f.type || 'entreeLexicale'; // version 1 : entrées lexicales seulement
 const sur = (nom) => /^[A-Za-z0-9_-]+-\d+\.(webm|ogg|m4a)$/.test(nom);
 
@@ -77,7 +78,7 @@ for (const [langue, dossier] of Object.entries(LANGUES_DOSSIERS)) {
     const duType = fiches.filter((f) => f.type === type);
     const chemin = path.join(dir, nomFichier);
     // Le lexique existe toujours (éventuellement vide) : l'application le lit sans erreur.
-    if (!duType.length && type !== 'entreeLexicale') { if (fs.existsSync(chemin)) fs.unlinkSync(chemin); continue; }
+    if (!duType.length && !['entreeLexicale', 'lieu', 'histoire'].includes(type)) { if (fs.existsSync(chemin)) fs.unlinkSync(chemin); continue; }
     const cle = TITRES[type];
     const contenu = {
       langue, type, misAJour: paquet.exporteLe,

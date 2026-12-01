@@ -20,6 +20,7 @@ const mime = {
   '.m4a': 'audio/mp4',
   '.wav': 'audio/wav',
   '.webmanifest': 'application/manifest+json',
+  '.geojson': 'application/geo+json',
 };
 
 http.createServer((req, res) => {

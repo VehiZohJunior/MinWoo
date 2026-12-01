@@ -319,5 +319,111 @@ const fichePhonologique = {
   fichier: 'phonologie.json',
 };
 
-export const TYPES = { entreeLexicale, pointDeGrammaire, situationPragmatique, texteOral, fichePhonologique };
+
+// ---------------------------------------------------------------- 6. Lieu (carte linguistique)
+const NATURES = {
+  village: 'Village', ville: 'Ville', 'chef-lieu': 'Chef-lieu', 'sous-prefecture': 'Sous-préfecture',
+  departement: 'Département', region: 'Région', quartier: 'Quartier (diaspora)',
+};
+const nombre = (v) => { const n = Number(String(v).replace(',', '.')); return String(v).trim() === '' || !Number.isFinite(n) ? null : Math.round(n * 1e6) / 1e6; };
+
+const lieu = {
+  nom: 'Lieu (carte)',
+  aide: 'Un village, une ville ou une zone où l\'on parle la langue, placé sur la carte, avec sa source.',
+  titre: (c) => c.nom,
+  resume: (c) => [NATURES[c.nature], c.variete].filter(Boolean).join(' · '),
+  formulaire: (c) => `
+    <fieldset>
+      <legend>Le lieu</legend>
+      <div class="grille-2">
+        <div><label for="e-nom">Nom du lieu ${OBL}</label>
+          <input id="e-nom" data-c="nom" data-principal maxlength="120" value="${esc(c.nom)}" placeholder="ex. : nom du village"></div>
+        <div><label>Nature<select data-c="nature">${options(NATURES, c.nature || 'village')}</select></label></div>
+      </div>
+      <label>Remarque (facultatif)<textarea data-c="remarque" rows="2" maxlength="600" placeholder="ex. : variété parlée, langue majoritaire ou minoritaire, quartier de la diaspora…">${esc(c.remarque)}</textarea></label>
+    </fieldset>
+    <fieldset>
+      <legend>Position sur la carte ${OBL}</legend>
+      <p class="aide-champ">Touchez la carte à l'endroit exact du lieu : le point se place tout seul. Vous pouvez aussi taper les coordonnées.</p>
+      <div class="choix-carte" data-carte aria-label="Carte pour placer le lieu"></div>
+      <div class="grille-2">
+        <div><label>Latitude<input data-c="lat" inputmode="decimal" value="${c.lat ?? ''}" placeholder="ex. : 7.4102"></label></div>
+        <div><label>Longitude<input data-c="lon" inputmode="decimal" value="${c.lon ?? ''}" placeholder="ex. : -7.5504"></label></div>
+      </div>
+    </fieldset>`,
+  // Petite carte pour choisir le point (Leaflet + OpenStreetMap, gratuits).
+  monter: (el) => {
+    const zone = el.querySelector('[data-carte]');
+    if (!zone || !window.L) { if (zone) zone.innerHTML = '<p class="aide-champ">Carte indisponible sans connexion : tapez les coordonnées.</p>'; return; }
+    const champLat = el.querySelector('[data-c="lat"]');
+    const champLon = el.querySelector('[data-c="lon"]');
+    const depart = [nombre(champLat.value) ?? 7.6, nombre(champLon.value) ?? -7.7];
+    const carte = window.L.map(zone, { scrollWheelZoom: false }).setView(depart, nombre(champLat.value) !== null ? 12 : 8);
+    window.L.tileLayer('https://tile.openstreetmap.org/{z}/{x}/{y}.png', { maxZoom: 18, attribution: '© contributeurs OpenStreetMap' }).addTo(carte);
+    let point = nombre(champLat.value) !== null ? window.L.marker(depart).addTo(carte) : null;
+    const placer = (lat, lon) => {
+      champLat.value = Math.round(lat * 1e6) / 1e6; champLon.value = Math.round(lon * 1e6) / 1e6;
+      if (point) point.setLatLng([lat, lon]); else point = window.L.marker([lat, lon]).addTo(carte);
+    };
+    carte.on('click', (e) => placer(e.latlng.lat, e.latlng.lng));
+    const suivre = () => { const la = nombre(champLat.value); const lo = nombre(champLon.value); if (la !== null && lo !== null) { placer(la, lo); carte.setView([la, lo], Math.max(carte.getZoom(), 11)); } };
+    champLat.addEventListener('change', suivre); champLon.addEventListener('change', suivre);
+    setTimeout(() => carte.invalidateSize(), 200);
+  },
+  lire: (f) => ({ nom: champ(f, 'nom'), nature: champ(f, 'nature'), remarque: champ(f, 'remarque'), lat: nombre(champ(f, 'lat')), lon: nombre(champ(f, 'lon')) }),
+  incomplet: (c) => (!c.nom ? 'Le nom du lieu est obligatoire.'
+    : (c.lat === null || c.lon === null) ? 'Placez le lieu sur la carte (ou tapez sa latitude et sa longitude).'
+      : (Math.abs(c.lat) > 90 || Math.abs(c.lon) > 180) ? 'Les coordonnées ne sont pas valides.' : ''),
+  manques: () => [],
+  affichage: (c) => `
+    <h1 class="fiche-forme fiche-titre">${esc(c.nom)}</h1>
+    <dl class="fiche-phon">${ligne('Nature', NATURES[c.nature])}${ligne('Latitude', String(c.lat ?? ''))}${ligne('Longitude', String(c.lon ?? ''))}</dl>
+    ${paragraphe('Remarque', c.remarque)}
+    <p><a href="https://www.openstreetmap.org/?mlat=${c.lat}&mlon=${c.lon}#map=14/${c.lat}/${c.lon}" target="_blank" rel="noopener">Voir sur OpenStreetMap</a></p>`,
+  controles: [
+    'Le lieu existe, son nom est bien écrit, et la langue (ou la variété indiquée) y est réellement parlée.',
+    'Le point est placé au bon endroit sur la carte.',
+  ],
+  exporter: (c) => ({ nom: c.nom, nature: c.nature, remarque: c.remarque, lat: c.lat, lon: c.lon }),
+  fichier: 'lieux.json',
+};
+
+// ---------------------------------------------------------------- 7. Récit historique
+const THEMES = { langue: 'La langue', peuple: 'Le peuple', ville: 'Une ville', tradition: 'Traditions', personnage: 'Un personnage' };
+
+const histoire = {
+  nom: 'Récit historique',
+  aide: 'L\'histoire de la langue, du peuple, d\'une ville ou d\'une tradition, en français, avec ses sources.',
+  titre: (c) => c.titre,
+  resume: (c) => [THEMES[c.theme], c.ville].filter(Boolean).join(' · '),
+  formulaire: (c) => `
+    <fieldset>
+      <legend>Le récit</legend>
+      <label for="e-titre">Titre ${OBL}</label>
+      <input id="e-titre" data-c="titre" data-principal maxlength="160" value="${esc(c.titre)}">
+      <div class="grille-2">
+        <div><label>Thème<select data-c="theme">${options(THEMES, c.theme || 'langue')}</select></label></div>
+        <div><label>Ville concernée (facultatif)<input data-c="ville" maxlength="80" value="${esc(c.ville)}"></label></div>
+      </div>
+      <label>Texte, en français ${OBL}<textarea data-c="texte" rows="10" maxlength="15000">${esc(c.texte)}</textarea></label>
+      <label>Sources ${OBL}<textarea data-c="sources" rows="3" maxlength="3000" placeholder="Ouvrages (auteur, année, titre, pages), témoignages recueillis (personne, lieu, date)…">${esc(c.sources)}</textarea></label>
+      <p class="aide-champ">Un fait sans source ne peut pas être validé. Distinguez ce qui est établi par les travaux de ce qui relève de la tradition orale.</p>
+    </fieldset>`,
+  lire: (f) => ({ titre: champ(f, 'titre'), theme: champ(f, 'theme'), ville: champ(f, 'ville'), texte: champ(f, 'texte'), sources: champ(f, 'sources') }),
+  incomplet: (c) => (!c.titre ? 'Le titre est obligatoire.' : !c.texte ? 'Le texte est obligatoire.' : !c.sources ? 'Indiquez les sources du récit.' : ''),
+  manques: () => [],
+  affichage: (c) => `
+    <h1 class="fiche-forme fiche-titre">${esc(c.titre)}</h1>
+    <dl class="fiche-phon">${ligne('Thème', THEMES[c.theme])}${ligne('Ville', c.ville)}</dl>
+    ${paragraphe('Texte', c.texte)}
+    ${paragraphe('Sources', c.sources)}`,
+  controles: [
+    'Chaque fait est exact et appuyé sur une source précise ; la tradition orale est présentée comme telle.',
+    'Le texte est respectueux des communautés et ne contient rien de réservé ou de confidentiel.',
+  ],
+  exporter: (c) => ({ titre: c.titre, theme: c.theme, ville: c.ville, texte: c.texte, sources: c.sources }),
+  fichier: 'histoire.json',
+};
+
+export const TYPES = { entreeLexicale, pointDeGrammaire, situationPragmatique, texteOral, fichePhonologique, lieu, histoire };
 export const MODELES = { sens: () => blocSens(), exemple: () => blocExemple(), role: () => blocRole(), paire: () => blocPaire() };

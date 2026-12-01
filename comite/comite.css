@@ -289,3 +289,6 @@ body.mode-apercu::before {
 .ligne-edition [data-retirer] { grid-column: 1 / -1; justify-self: start; }
 .sens-edition [data-ajouter], .exemples + [data-ajouter], [data-liste] + [data-ajouter] { margin-top: var(--espace-3); }
 .palette[hidden], [hidden] { display: none !important; }
+
+/* ---------- Carte pour placer un lieu ---------- */
+.choix-carte { height: 300px; border-radius: var(--rayon-md); border: 1.5px solid var(--bordure); margin: var(--espace-3) 0; background: var(--surface-elevee); }

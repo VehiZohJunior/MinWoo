@@ -75,7 +75,11 @@ service cloud.firestore {
           || (d.type == 'texteOral'
               && c.genre in ['conte', 'proverbe', 'devinette', 'chant', 'recit', 'dialogue', 'parole-ceremonielle']
               && texte(c.transcription, 20000) && c.transcription.size() > 0)
-          || (d.type == 'fichePhonologique' && texte(c.unite, 120) && c.unite.size() > 0);
+          || (d.type == 'fichePhonologique' && texte(c.unite, 120) && c.unite.size() > 0)
+          || (d.type == 'lieu' && texte(c.nom, 120) && c.nom.size() > 0
+              && c.lat is number && c.lon is number && c.lat >= -90 && c.lat <= 90 && c.lon >= -180 && c.lon <= 180)
+          || (d.type == 'histoire' && texte(c.titre, 160) && c.titre.size() > 0
+              && texte(c.texte, 15000) && c.texte.size() > 0 && texte(c.sources, 3000) && c.sources.size() > 0);
       }
 
       function contenuValide(d) {

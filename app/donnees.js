@@ -77,3 +77,6 @@ export function serieJours() {
   while (jours.has(jourLocal(d))) { n++; d.setDate(d.getDate() - 1); }
   return n;
 }
+
+// Autres contenus validés publiés par langue : histoire.json (récits historiques), lieux.json (carte).
+export const contenu = (langue, fichier) => charger(langue, fichier);

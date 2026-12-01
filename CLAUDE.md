@@ -63,6 +63,9 @@ Photos en fond, mélange de toutes les couleurs kita en même temps hors céléb
 3. **Exercice** (`app/exercice.html`) — écoute un mot validé et choisis son sens (5 questions max, leurres tirés des autres mots validés) ; état « bientôt » honnête s'il y a moins de 2 mots avec voix.
 4. **Écran de réussite** (`app/reussite.html`) — moment signature kita, 1,8 s.
 5. **Profil** (`app/profil.html`).
+8. **Page de la langue** (`app/langue.html?langue=dan|toura`) — point d'entrée de chaque langue : Apprendre (parcours, lexique, révision), Découvrir (histoire, carte), Créer et pratiquer (conversation, musique, cinéma : « en préparation », voir ci-dessous).
+9. **Histoire** (`app/histoire.html`) — fiche de la langue tirée de `programme.json > specificites` (sourcée), villes, récits validés (`histoire.json`).
+10. **Carte linguistique** (`app/carte.html`) — Leaflet 1.9.4 (cdnjs) + tuiles OpenStreetMap ; contour du Tonkpi et chefs-lieux dans `content/geo/tonkpi.geojson` (OSM, ODbL, attribution obligatoire) ; lieux validés (`lieux.json`).
 7. **Lexique validé** (`app/lexique.html`) — mots publiés avec voix, source, auteur et visa du second lecteur.
 6. **Programme** (`app/programme.html`) — carte des 6 bandes et 54 unités, lue depuis `content/curriculum/programme.json`.
 
@@ -98,6 +101,7 @@ L'application s'appelle **MinDéWoo** (avec l'accent). Le dépôt et le dossier 
 - Premier compte connecté = administrateur (une seule fois, document `config/amorce`). Ajouter un membre : 1) Firebase > Authentication > Ajouter un utilisateur ; 2) console > Membres, même e-mail.
 - Aperçu local sans Firebase : `http://localhost:5220/comite/?apercu` (données fictives « ESSAI-n », jamais de faux mots de langue).
 - Publication vers le site : console > Publication (télécharge un JSON), puis `node outils/integrer-publication.js <fichier>` qui écrit `content/<langue>/lexique.json` et `content/<langue>/audio/` (refuse toute fiche auto-validée, sans consentement ou contenant un e-mail), puis commit + push.
-- 5 types de fiches (`comite/js/types.js`, conformes au schéma) : entrée lexicale, point de grammaire, situation de communication, texte oral, fiche phonologique. Ajouter un type = un objet dans `types.js` + une branche dans `champPrincipal()` des règles + une entrée dans `FICHIERS` de l'outil de publication.
+- 7 types de fiches (`comite/js/types.js`) : entrée lexicale, point de grammaire, situation de communication, texte oral, fiche phonologique, **lieu** (point placé sur une carte Leaflet), **récit historique** (sources obligatoires). Ajouter un type = un objet dans `types.js` + une branche dans `champPrincipal()` des règles + une entrée dans `FICHIERS` de l'outil de publication.
 - Voix : 2 min à 32 kb/s (mot, phrase) ; 6 min à 16 kb/s pour un texte oral. Un texte oral marqué « Ne pas diffuser publiquement » n'est jamais exporté.
-- Fichiers publiés par langue : `lexique.json`, `grammaire.json`, `pragmatique.json`, `textes-oraux.json`, `phonologie.json` + `audio/`.
+- Fichiers publiés par langue : `lexique.json`, `grammaire.json`, `pragmatique.json`, `textes-oraux.json`, `phonologie.json`, `lieux.json`, `histoire.json` + `audio/`. `lexique.json`, `lieux.json` et `histoire.json` existent toujours (éventuellement vides).
+- Modules IA (conversation, musique, cinéma) : aucun modèle ne parle fiablement le dan ni le toura → ne JAMAIS faire générer de la langue par une IA ; s'appuyer sur le corpus validé et les voix humaines ; vérifier toute promesse de gratuité dans la documentation officielle.
