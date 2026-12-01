@@ -1,0 +1,264 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>MinDéWoo — Fondements scientifiques</title>
+<meta name="description" content="Les fondements scientifiques de MinDéWoo : aménagement linguistique, multilinguisme, alphabétisation, niveaux d'analyse de la phonétique au discours, anthropologie, écolinguistique, normes de données et éthique.">
+<link rel="icon" type="image/png" href="app/icones/favicon-48.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,500;9..144,600;9..144,700&family=Noto+Sans:wght@400;500;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="css/tokens.css">
+<link rel="stylesheet" href="css/patterns.css">
+<link rel="stylesheet" href="css/components.css?v=11">
+<link rel="stylesheet" href="css/pages.css">
+<style>
+  .sommaire { background: var(--surface); border-radius: var(--rayon-lg); padding: var(--espace-4) var(--espace-5); margin: var(--espace-5) 0; }
+  .sommaire p { margin: 0 0 var(--espace-2); font-weight: 700; font-size: var(--taille-sm); }
+  .sommaire ol { margin: 0; padding-left: 1.3em; columns: 2 260px; column-gap: var(--espace-6); font-size: var(--taille-sm); }
+  .sommaire li { margin-bottom: 4px; break-inside: avoid; }
+  .deux-regards { display: grid; gap: var(--espace-4); grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); margin: var(--espace-4) 0; }
+  .regard { background: var(--surface-elevee); border: 1.5px solid var(--bordure); border-radius: var(--rayon-lg); padding: var(--espace-5); position: relative; overflow: hidden; }
+  .regard::before { content: ''; position: absolute; left: 0; top: 0; bottom: 0; width: 6px; background: var(--braise); }
+  .regard h3 { margin-top: 0; }
+  .regard p { font-size: var(--taille-sm); }
+  .regard .dans { color: var(--texte); border-top: 1px dashed var(--bordure); padding-top: var(--espace-3); margin-bottom: 0; }
+  table.tableau td:first-child { white-space: nowrap; font-weight: 700; }
+  table.tableau .ref { display: block; color: var(--texte-att); font-weight: 400; font-size: var(--taille-xs); white-space: normal; }
+  .facteurs { columns: 2 260px; column-gap: var(--espace-6); font-size: var(--taille-sm); }
+  .facteurs li { break-inside: avoid; }
+  .biblio li { margin-bottom: 6px; font-size: var(--taille-sm); }
+  .codes { font-family: var(--police-texte); font-variant-numeric: tabular-nums; }
+  @media (max-width: 620px) { table.tableau td:first-child { white-space: normal; } }
+</style>
+</head>
+<body>
+<header>
+  <div class="entete-page">
+    <a class="marque" href="./">MinDé<span class="accent">Woo</span></a>
+    <nav aria-label="Navigation"><a href="./">Accueil</a><a href="app/">Application</a><a href="fondements.html" aria-current="page">Fondements</a><a href="chercheurs.html">Chercheurs</a><a href="a-propos.html">À propos</a></nav>
+  </div>
+  <div class="motif-tisse" aria-hidden="true"></div>
+</header>
+
+<main class="prose">
+  <p class="surtitre">Fondements scientifiques</p>
+  <h1>Les fondements scientifiques de MinDéWoo</h1>
+  <p class="chapeau">MinDéWoo est un instrument d'aménagement linguistique au service du yacouba (dan) et du toura.
+  Cette page montre, discipline par discipline, comment la théorie se traduit en choix concrets dans la plateforme,
+  et ce qui reste à établir.</p>
+
+  <div class="encadre"><p><b>Principe directeur.</b> La langue vient des locuteurs ; la méthode vient de la linguistique.
+  MinDéWoo ne produit aucune donnée en langue : la plateforme organise, vérifie et transmet des données attestées,
+  recueillies auprès de locuteurs ou tirées de sources publiées, et validées par un comité scientifique.</p></div>
+
+  <nav class="sommaire" aria-label="Sommaire">
+    <p>Sommaire</p>
+    <ol>
+      <li><a href="#amenagement">L'aménagement linguistique</a></li>
+      <li><a href="#multilinguisme">Multilinguisme et alphabétisation</a></li>
+      <li><a href="#regards">Immanence et sujet parlant</a></li>
+      <li><a href="#niveaux">Les niveaux d'analyse</a></li>
+      <li><a href="#culture">Culture et territoire</a></li>
+      <li><a href="#ecologie">Écolinguistique et vitalité</a></li>
+      <li><a href="#donnees">Normes de données et éthique</a></li>
+      <li><a href="#ia">L'intelligence artificielle à sa place</a></li>
+      <li><a href="#a-etablir">Ce qui reste à établir</a></li>
+      <li><a href="#references">Références</a></li>
+    </ol>
+  </nav>
+
+  <h2 id="amenagement">1. Le cadre : l'aménagement linguistique</h2>
+  <p>Le terme d'aménagement linguistique, forgé au Québec (Corbeil 1980), désigne l'intervention réfléchie et durable sur une langue
+  et sur sa place dans la société. On y distingue l'aménagement du <b>corpus</b> et celui du <b>statut</b> (Kloss 1969),
+  auxquels s'ajoute l'aménagement de l'<b>acquisition</b>, c'est-à-dire les moyens de faire apprendre la langue (Cooper 1989).
+  MinDéWoo agit sur les trois.</p>
+  <table class="tableau">
+    <thead><tr><th>Dimension</th><th>Ce qu'elle vise</th><th>Dans MinDéWoo</th></tr></thead>
+    <tbody>
+      <tr><td>Corpus<span class="ref">Kloss 1969</span></td><td>Fixer une écriture et des normes, décrire et enrichir le lexique.</td>
+        <td>Normes de référence citées (dialecte gouèta pour le nord-est et dialecte de Blo pour le sud-ouest, pour le dan : Vydrin 2021) ;
+        tons notés explicitement ; règles de découpage des mots discutées pour le toura (Idiatov 2005) ; décisions consignées par le comité.</td></tr>
+      <tr><td>Statut<span class="ref">Kloss 1969</span></td><td>Élargir les fonctions de la langue et son prestige.</td>
+        <td>Une présence numérique soignée ; des usages contemporains (chanson, clip, court-métrage) ; des contenus pensés pour la ville et la diaspora.</td></tr>
+      <tr><td>Acquisition<span class="ref">Cooper 1989</span></td><td>Faire apprendre la langue, aux enfants comme aux adultes.</td>
+        <td>Un programme de 6 bandes et 54 unités aligné sur le Cadre européen commun de référence pour les langues ; l'oreille et la voix d'abord ;
+        un parcours qui fait de l'apprenant un transmetteur. <a href="app/programme.html">Voir le programme</a>.</td></tr>
+    </tbody>
+  </table>
+
+  <h2 id="multilinguisme">2. Multilinguisme et alphabétisation</h2>
+  <p>En Côte d'Ivoire, le yacouba et le toura vivent aux côtés du français, langue officielle, et de langues véhiculaires comme le dioula.
+  MinDéWoo part de ce multilinguisme au lieu de l'ignorer :</p>
+  <ul>
+    <li>l'interface, les explications et les traductions sont en français ; chaque sens peut recevoir un équivalent anglais pour la recherche internationale ;</li>
+    <li>le contact de langues est documenté : un mot emprunté est signalé avec sa langue d'origine (français, dioula ou autre) et sa forme d'origine ;</li>
+    <li>la variation et le contact avec le français et le dioula sont enseignés, pas gommés.</li>
+  </ul>
+  <p>L'enseignement dans la langue première est recommandé depuis longtemps (UNESCO 1953). Pour l'<b>alphabétisation</b>, la piste « Écriture »
+  accompagne l'apprenant dès le début : correspondance entre sons et lettres, tons écrits, palette de saisie des caractères spéciaux,
+  et un encodage Unicode normalisé (NFC) qui garantit qu'un même mot s'écrit de la même façon sur tous les appareils.</p>
+
+  <h2 id="regards">3. Deux regards sur la langue : l'immanence et le sujet parlant</h2>
+  <p>La linguistique étudie la langue de deux points de vue complémentaires. MinDéWoo les tient ensemble.</p>
+  <div class="deux-regards">
+    <div class="regard">
+      <h3>La langue comme système</h3>
+      <p>La linguistique de l'immanence décrit la langue en elle-même, comme un système d'unités et de relations
+      (Saussure 1916 ; Hjelmslev 1943, trad. 1968).</p>
+      <p class="dans"><b>Dans MinDéWoo :</b> les fiches phonologiques, les points de grammaire et les entrées lexicales décrivent le système :
+      oppositions de sons et de tons, règles, catégories, formation des mots.</p>
+    </div>
+    <div class="regard">
+      <h3>La langue d'un sujet qui parle</h3>
+      <p>La linguistique du sujet parlant étudie la langue mise en œuvre par une personne, dans une situation, avec sa variété
+      (Benveniste 1966 ; Culioli 1990 ; Labov 1972).</p>
+      <p class="dans"><b>Dans MinDéWoo :</b> chaque voix est rattachée à un locuteur (pseudonyme, variété, tranche d'âge) ; chaque énoncé
+      à la personne qui le dit et à sa situation. La variation est enregistrée, pas effacée.</p>
+    </div>
+  </div>
+  <p>Le système est ainsi décrit à partir de paroles réellement prononcées, et chaque parole renvoie au système.</p>
+
+  <h2 id="niveaux">4. Les niveaux d'analyse</h2>
+  <table class="tableau">
+    <thead><tr><th>Domaine</th><th>Ce qu'il étudie</th><th>Dans MinDéWoo</th></tr></thead>
+    <tbody>
+      <tr><td>Phonétique</td><td>La réalisation concrète des sons.</td>
+        <td>Transcription dans l'alphabet phonétique international (API) ; plusieurs voix par mot (trois visées) ; réalisations selon le contexte.</td></tr>
+      <tr><td>Phonologie<span class="ref">Trubetzkoy 1939</span></td><td>Les oppositions qui distinguent les mots, dont les tons.</td>
+        <td>Fiches phonologiques avec paires minimales enregistrées ; schéma tonal explicite pour chaque mot. Le dan de l'Est a cinq tons simples et trois tons modulés
+        (Vydrin 2021) ; le toura a quatre tons ponctuels et des clitiques tonals (Bearth 1968 ; Idiatov 2005).</td></tr>
+      <tr><td>Morphologie</td><td>La structure interne des mots.</td>
+        <td>Procédé de formation (dérivation, composition, redoublement, emprunt, idéophone), base, découpage en morphèmes, pluriel.</td></tr>
+      <tr><td>Morphosyntaxe<span class="ref">Vydrin 2016</span></td><td>Les marques grammaticales dans la phrase, y compris celles portées par le ton.</td>
+        <td>Exemples glosés morphème par morphème selon les règles de Leipzig (Comrie, Haspelmath &amp; Bickel 2008) ; ton grammatical traité dans les points de grammaire.</td></tr>
+      <tr><td>Syntaxe</td><td>L'ordre et l'organisation de la phrase.</td>
+        <td>Points de grammaire illustrés d'au moins deux exemples glosés ; ordre des constituants du mandé-sud décrit d'après les sources (Vydrin 2021 ; Khachaturyan 2021).</td></tr>
+      <tr><td>Lexicologie<span class="ref">Polguère 2003</span></td><td>L'organisation du lexique.</td>
+        <td>Entrées à plusieurs sens, catégories propres au mandé-sud (noms relationnels, noms locatifs, idéophones), registres. Pour orienter la collecte,
+        le comité peut s'appuyer sur la liste comparative africaine de 1 700 mots SILCAWL (Snider &amp; Roberts 2004).</td></tr>
+      <tr><td>Sémantique</td><td>Le sens des mots et des phrases.</td>
+        <td>Équivalents français et anglais, définition, champ sémantique, exemples en contexte.</td></tr>
+      <tr><td>Morphosémantique<span class="ref">Corbin 1987</span></td><td>Le sens construit par la formation des mots.</td>
+        <td>La glose des morphèmes relie chaque élément formel à sa valeur de sens.</td></tr>
+      <tr><td>Pragmatique<span class="ref">Austin 1962</span></td><td>L'usage de la langue en situation.</td>
+        <td>Fiches « situation de communication » : personnes en présence (rôle, âge, relation), cadre, but de l'échange, et ce qu'il faut éviter.</td></tr>
+      <tr><td>Énonciation<span class="ref">Benveniste 1966 ; Kerbrat-Orecchioni 1980</span></td><td>Les traces du sujet et de la situation dans l'énoncé.</td>
+        <td>Chaque énoncé attribué à son énonciateur ; registres (respectueux, familier, cérémoniel…) ; conversation guidée où l'apprenant prend un rôle.</td></tr>
+      <tr><td>Analyse du discours<span class="ref">Charaudeau &amp; Maingueneau 2002</span></td><td>Les textes et les genres de parole.</td>
+        <td>Textes oraux complets classés par genre (conte, proverbe, devinette, chant, récit, dialogue, parole cérémonielle), avec transcription, glose,
+        traduction et contexte d'emploi. Pour le toura, l'organisation du discours a été étudiée par Bearth (1969, 1971, 1986).</td></tr>
+    </tbody>
+  </table>
+
+  <h2 id="culture">5. La langue dans sa culture et son territoire</h2>
+  <h3>Anthropologie linguistique et culturelle</h3>
+  <p>Parler est une pratique culturelle : qui parle, à qui, où, quand, dans quel but et sous quelle forme (Hymes 1972 ; Duranti 1997).
+  Les fiches de situation reprennent ces composantes, et les textes oraux sont toujours présentés avec leur contexte d'emploi.</p>
+  <p>Certaines paroles et certains savoirs ne se disent pas en public. Ce sont les communautés qui en décident :
+  une fiche peut être marquée « ne pas diffuser publiquement » et reste alors dans les archives du comité. Cette règle suit les principes CARE
+  pour la gouvernance des données des peuples autochtones et des communautés : bénéfice collectif, autorité de contrôle, responsabilité et éthique
+  (Carroll et al. 2020).</p>
+  <h3>Le territoire</h3>
+  <p>Le dan de l'Est est parlé dans les départements de Biankouma, Sipilou et Man, dans la région du Tonkpi (Vydrin 2021) ;
+  le toura, dans une région montagneuse au nord-est de Man (Idiatov 2005). La <a href="app/carte.html">carte linguistique</a> situe chaque village, ville
+  et quartier de la diaspora à partir d'une fiche validée et sourcée. Chaque mot et chaque voix sont rattachés à leur variété.</p>
+
+  <h2 id="ecologie">6. Écolinguistique et vitalité des langues</h2>
+  <p>L'écolinguistique étudie la langue dans son environnement : les autres langues, la ville, les migrations, le milieu naturel
+  (Haugen 1972 ; Calvet 1999 ; Mufwene 2001). Dans MinDéWoo, cela se traduit par la documentation des emprunts, la cartographie de la diaspora,
+  et le champ sémantique noté pour chaque sens, qui permet de suivre le vocabulaire du milieu (agriculture, flore, faune…).</p>
+  <p>La vitalité d'une langue s'évalue avec des grilles reconnues : les neuf facteurs de l'UNESCO (2003) et l'échelle EGIDS (Lewis &amp; Simons 2010).</p>
+  <ol class="facteurs">
+    <li>Transmission entre générations</li>
+    <li>Nombre absolu de locuteurs</li>
+    <li>Proportion de locuteurs dans la population</li>
+    <li>Évolution des domaines d'usage</li>
+    <li>Usage dans les nouveaux domaines et les médias</li>
+    <li>Matériel d'enseignement et d'alphabétisation</li>
+    <li>Attitudes et politiques des institutions</li>
+    <li>Attitude des locuteurs envers leur langue</li>
+    <li>Quantité et qualité de la documentation</li>
+  </ol>
+  <p>MinDéWoo n'attribue aucun niveau de vitalité sans enquête : cette évaluation fait partie du travail du comité.</p>
+
+  <h2 id="donnees">7. Normes de données et éthique</h2>
+  <ul>
+    <li><b>Identifiants des langues</b> : <span class="codes">ISO 639-3 dnj</span> et <span class="codes">Glottolog dann1241</span> pour le dan ;
+      <span class="codes">ISO 639-3 neb</span> et <span class="codes">Glottolog tour1242</span> pour le toura.</li>
+    <li><b>Notation</b> : alphabet phonétique international (International Phonetic Association 1999), règles de glose de Leipzig, Unicode NFC.</li>
+    <li><b>Documentation</b> : données primaires enregistrées, accompagnées de leurs métadonnées (Himmelmann 1998), dans des formats ouverts et durables
+      (Bird &amp; Simons 2003).</li>
+    <li><b>Données réutilisables</b> : JSON et tableur téléchargeables, modèle de données publié, citation proposée, conformément aux principes FAIR
+      (Wilkinson et al. 2016). <a href="chercheurs.html">Espace chercheurs</a>.</li>
+    <li><b>Validation</b> : aucune fiche n'est publiée sans le visa d'un second membre du comité, différent de l'auteur. La base de données elle-même l'impose.</li>
+    <li><b>Traçabilité</b> : chaque fiche garde sa source ; une fiche préparée à partir d'un document (tableur, PDF, photo) garde la trace de la page ou de la ligne d'origine.</li>
+    <li><b>Consentement</b> : chaque voix est enregistrée avec l'accord éclairé du locuteur, sous pseudonyme, avec un droit de retrait.</li>
+  </ul>
+
+  <h2 id="ia">8. L'intelligence artificielle à sa place</h2>
+  <p>Aucun système d'intelligence artificielle ne parle aujourd'hui le dan ou le toura de façon fiable, et aucun n'est exempt d'erreurs.
+  MinDéWoo en tire une règle simple : <b>l'IA n'écrit jamais dans les langues documentées</b> et ne sert jamais de source.
+  Elle aide seulement en français (idées de paroles, de scénario, images d'illustration), et ce qu'elle produit est présenté comme une proposition.
+  Toute donnée en langue publiée sur MinDéWoo vient d'une personne et a été validée.</p>
+
+  <h2 id="a-etablir">9. Ce qui reste à établir</h2>
+  <p>Par honnêteté scientifique, voici ce qui n'est pas encore fait :</p>
+  <ul>
+    <li>le corpus est en cours de constitution : les premières fiches sont en préparation ;</li>
+    <li>le comité doit adopter formellement la norme de référence, l'orthographe et la notation des tons du toura ;</li>
+    <li>la vitalité de chaque langue doit être évaluée par enquête (UNESCO 2003 ; EGIDS) ;</li>
+    <li>une première liste de fréquence et le calibrage des niveaux seront établis avec les premiers apprenants ;</li>
+    <li>le gouro sera ouvert selon la même architecture, dès que le comité réunira des contributeurs gouro.</li>
+  </ul>
+  <p class="maj">État au 1er décembre 2026.</p>
+
+  <h2 id="references">Références</h2>
+  <ul class="biblio">
+    <li>Austin, John L. 1962. <i>How to Do Things with Words</i>. Oxford : Clarendon Press.</li>
+    <li>Bearth, Thomas. 1968. Étude instrumentale des tons du toura (Côte d'Ivoire). <i>Cahiers Ferdinand de Saussure</i> 24, 45-58.</li>
+    <li>Bearth, Thomas. 1969. Phrase et discours en toura. <i>Cahiers Ferdinand de Saussure</i> 25, 29-45.</li>
+    <li>Bearth, Thomas. 1971. <i>L'énoncé toura (Côte d'Ivoire)</i>. Summer Institute of Linguistics Publications in Linguistics 30. Norman : SIL / University of Oklahoma.</li>
+    <li>Bearth, Thomas. 1986. <i>L'articulation du temps et de l'aspect dans le discours toura</i>. Berne : Peter Lang.</li>
+    <li>Benveniste, Émile. 1966. <i>Problèmes de linguistique générale</i>, tome 1. Paris : Gallimard.</li>
+    <li>Bird, Steven &amp; Simons, Gary. 2003. Seven dimensions of portability for language documentation and description. <i>Language</i> 79(3), 557-582.</li>
+    <li>Calvet, Louis-Jean. 1999. <i>Pour une écologie des langues du monde</i>. Paris : Plon.</li>
+    <li>Carroll, Stephanie Russo et al. 2020. The CARE Principles for Indigenous Data Governance. <i>Data Science Journal</i> 19, 43. DOI 10.5334/dsj-2020-043.</li>
+    <li>Charaudeau, Patrick &amp; Maingueneau, Dominique (dir.). 2002. <i>Dictionnaire d'analyse du discours</i>. Paris : Seuil.</li>
+    <li>Comrie, Bernard, Haspelmath, Martin &amp; Bickel, Balthasar. 2008. <i>The Leipzig Glossing Rules</i>. Leipzig : Max Planck Institute for Evolutionary Anthropology.</li>
+    <li>Cooper, Robert L. 1989. <i>Language Planning and Social Change</i>. Cambridge : Cambridge University Press.</li>
+    <li>Corbeil, Jean-Claude. 1980. <i>L'aménagement linguistique du Québec</i>. Montréal : Guérin.</li>
+    <li>Corbin, Danielle. 1987. <i>Morphologie dérivationnelle et structuration du lexique</i>. Tübingen : Niemeyer.</li>
+    <li>Culioli, Antoine. 1990. <i>Pour une linguistique de l'énonciation</i>, tome 1. Paris : Ophrys.</li>
+    <li>Duranti, Alessandro. 1997. <i>Linguistic Anthropology</i>. Cambridge : Cambridge University Press.</li>
+    <li>Haugen, Einar. 1972. <i>The Ecology of Language</i>. Stanford : Stanford University Press.</li>
+    <li>Himmelmann, Nikolaus P. 1998. Documentary and descriptive linguistics. <i>Linguistics</i> 36(1), 161-195.</li>
+    <li>Hjelmslev, Louis. 1943. <i>Omkring sprogteoriens grundlæggelse</i>. Copenhague. Trad. fr. 1968, <i>Prolégomènes à une théorie du langage</i>. Paris : Minuit.</li>
+    <li>Hymes, Dell. 1972. Models of the interaction of language and social life. In John J. Gumperz &amp; Dell Hymes (dir.), <i>Directions in Sociolinguistics</i>, 35-71. New York : Holt, Rinehart &amp; Winston.</li>
+    <li>Idiatov, Dmitry. 2005. La détermination des limites de mots : l'exemple de l'orthographe toura. <i>Mandenkan</i> 41, 29-39.</li>
+    <li>International Phonetic Association. 1999. <i>Handbook of the International Phonetic Association</i>. Cambridge : Cambridge University Press.</li>
+    <li>Kerbrat-Orecchioni, Catherine. 1980. <i>L'énonciation. De la subjectivité dans le langage</i>. Paris : Armand Colin.</li>
+    <li>Khachaturyan, Maria. 2021. A typological portrait of Mano, Southern Mande. <i>Linguistic Typology</i>. DOI 10.1515/lingty-2020-2050.</li>
+    <li>Kloss, Heinz. 1969. <i>Research Possibilities on Group Bilingualism: A Report</i>. Québec : Centre international de recherche sur le bilinguisme.</li>
+    <li>Labov, William. 1972. <i>Sociolinguistic Patterns</i>. Philadelphie : University of Pennsylvania Press.</li>
+    <li>Lewis, M. Paul &amp; Simons, Gary F. 2010. Assessing endangerment: Expanding Fishman's GIDS. <i>Revue roumaine de linguistique</i> 55(2), 103-120.</li>
+    <li>Mufwene, Salikoko S. 2001. <i>The Ecology of Language Evolution</i>. Cambridge : Cambridge University Press.</li>
+    <li>Polguère, Alain. 2003. <i>Lexicologie et sémantique lexicale</i>. Montréal : Presses de l'Université de Montréal.</li>
+    <li>Saussure, Ferdinand de. 1916. <i>Cours de linguistique générale</i>. Paris : Payot.</li>
+    <li>Snider, Keith &amp; Roberts, James. 2004. SIL Comparative African Wordlist (SILCAWL). <i>Journal of West African Languages</i> 31(2), 73-122.</li>
+    <li>Trubetzkoy, Nikolaï S. 1939. <i>Grundzüge der Phonologie</i>. Prague. Trad. fr. 1949, <i>Principes de phonologie</i>. Paris : Klincksieck.</li>
+    <li>UNESCO. 1953. <i>The Use of Vernacular Languages in Education</i>. Paris : UNESCO.</li>
+    <li>UNESCO, groupe d'experts ad hoc sur les langues en danger. 2003. <i>Language Vitality and Endangerment</i>. Paris : UNESCO.</li>
+    <li>Vydrin, Valentin. 2016. Tonal inflection in Mande languages: The cases of Bamana and Dan-Gwɛɛtaa. In Enrique L. Palancar &amp; Jean Léo Léonard (dir.), <i>Tone and Inflection</i>, 83-106. Berlin : De Gruyter Mouton.</li>
+    <li>Vydrin, Valentin. 2021. Esquisse de grammaire du dan de l'Est (dialecte de Gouèta). <i>Mandenkan</i> 64, 3-80.</li>
+    <li>Wilkinson, Mark D. et al. 2016. The FAIR Guiding Principles for scientific data management and stewardship. <i>Scientific Data</i> 3, 160018.</li>
+  </ul>
+</main>
+
+<footer class="pied-page"><div>
+  <span>MinDéWoo — langues mandé-sud de Côte d'Ivoire</span>
+  <nav aria-label="Liens légaux"><a href="fondements.html" aria-current="page">Fondements</a><a href="chercheurs.html">Chercheurs</a><a href="a-propos.html">À propos</a><a href="confidentialite.html">Confidentialité</a><a href="mentions-legales.html">Mentions légales</a></nav>
+</div></footer>
+</body>
+</html>

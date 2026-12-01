@@ -102,6 +102,8 @@ Référence complète : `docs/STRUCTURE-PEDAGOGIQUE.md`. À lire avant de créer
 
 L'application s'appelle **MinDéWoo** (avec l'accent). Le dépôt et le dossier s'appellent encore « MinWoo » : ne les renommer que sur demande du fondateur. Tout nouveau texte visible utilise « MinDéWoo ».
 
+- `fondements.html` : fondements scientifiques (aménagement linguistique, multilinguisme, alphabétisation, immanence / sujet parlant, niveaux d'analyse, anthropologie, territoire, écolinguistique et vitalité, normes FAIR/CARE, IA, ce qui reste à établir). **N'y écrire que ce qui existe réellement dans la plateforme**, et uniquement des références vérifiées en ligne.
+
 ## Console du comité scientifique (`comite/`)
 
 - Adresse en ligne : `https://vehizohjunior.github.io/MinWoo/comite/` (non indexée).

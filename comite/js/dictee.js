@@ -10,7 +10,7 @@ export const dicteePossible = () => !!Reconnaissance;
 const CHAMPS_FR = [
   'glossFr', 'definition', 'champSemantique', 'traductionFr', 'explication', 'regle', 'prerequis', 'situation',
   'aEviter', 'contexteDEmploi', 'restrictions', 'description', 'noteCulturelle', 'titre', 'texte', 'sources',
-  'remarque', 'sensA', 'sensB', 'role', 'relation', 'ville',
+  'remarque', 'sensA', 'sensB', 'role', 'relation', 'ville', 'cadre', 'finalite', 'motOrigine',
 ].map((c) => `[data-c="${c}"]`).join(',');
 const IDS_FR = '#v-motif, #r-motif, #e-reference, #e-variete, #a-nom, #m-nom, #imp-texte, #imp-reference, #imp-variete';
 const estChampFr = (el) => el && (el.tagName === 'TEXTAREA' || (el.tagName === 'INPUT' && (el.type === 'text' || el.type === 'search' || !el.type)))

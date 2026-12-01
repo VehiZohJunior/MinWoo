@@ -1,4 +1,4 @@
-// MinDéWoo — Les 5 types de fiches du comité, conformes à content/schema/modele-de-donnees.schema.json.
+// MinDéWoo — Les 7 types de fiches du comité, conformes à content/schema/modele-de-donnees.schema.json.
 // Chaque type fournit : son formulaire, la lecture du formulaire, l'affichage, les champs à remplir
 // avant de proposer, les points de contrôle du second lecteur et la forme exportée vers le site.
 
@@ -15,6 +15,14 @@ export const CATEGORIES = {
 export const REGISTRES = {
   courant: 'Courant', respectueux: 'Respectueux', familier: 'Familier', ceremoniel: 'Cérémoniel',
   enfantin: 'Enfantin', vieilli: 'Vieilli',
+};
+// Morphologie lexicale : comment le mot est formé, et s'il vient d'une autre langue (contact de langues).
+export const PROCEDES = {
+  simple: 'Mot simple', derive: 'Dérivé (base + affixe ou ton)', compose: 'Composé', redouble: 'Redoublé',
+  emprunt: 'Emprunt', ideophone: 'Idéophone',
+};
+export const LANGUES_EMPRUNT = {
+  francais: 'Français', dioula: 'Dioula (malinké)', anglais: 'Anglais', 'langue-voisine': 'Autre langue de la région', autre: 'Autre',
 };
 const PISTES = { sons: 'Sons et tons', ecriture: 'Écriture', grammaire: 'Grammaire', sens: 'Sens' };
 const GENRES = {
@@ -67,6 +75,19 @@ const entreeLexicale = {
     <div data-liste="sens">${(c.sens && c.sens.length ? c.sens : [{}]).map(blocSens).join('')}</div>
     <button class="btn btn-petit btn-secondaire" type="button" data-ajouter="sens">+ Autre sens</button>
     <fieldset>
+      <legend>Formation du mot (morphologie)</legend>
+      <div class="grille-2">
+        <div><label>Procédé<select data-c="procede">${options(PROCEDES, c.procede, 'Non précisé')}</select></label></div>
+        <div><label>Base ou racine<input data-c="base" class="champ-langue" maxlength="120" value="${esc(c.base)}" spellcheck="false" placeholder="facultatif"></label></div>
+      </div>
+      <label>Découpage en morphèmes<input data-c="morphemes" class="champ-langue" maxlength="200" value="${esc(c.morphemes)}" spellcheck="false" placeholder="facultatif, ex. : base-suffixe"></label>
+      <label>Glose des morphèmes (règles de Leipzig)<input data-c="gloseMorphemes" maxlength="200" value="${esc(c.gloseMorphemes)}" spellcheck="false" placeholder="facultatif, ex. : enfant-DIM"></label>
+      <div class="grille-2">
+        <div><label>Si emprunt : langue d'origine<select data-c="langueEmprunt">${options(LANGUES_EMPRUNT, c.langueEmprunt, '—')}</select></label></div>
+        <div><label>Si emprunt : mot d'origine<input data-c="motOrigine" maxlength="120" value="${esc(c.motOrigine)}" placeholder="ex. : le mot français repris"></label></div>
+      </div>
+    </fieldset>
+    <fieldset>
       <legend>Culture</legend>
       <label>Note culturelle (facultatif)<textarea data-c="noteCulturelle" rows="3" maxlength="2000">${esc(c.noteCulturelle)}</textarea></label>
     </fieldset>`,
@@ -77,6 +98,8 @@ const entreeLexicale = {
       champSemantique: champ(el, 'champSemantique'), registre: champ(el, 'registre'), exemples: lireExemples(el),
     })).filter((s) => s.glossFr || s.glossEn || s.definition || s.exemples.length),
     noteCulturelle: champ(f, 'noteCulturelle'),
+    procede: champ(f, 'procede'), base: champ(f, 'base'), morphemes: champ(f, 'morphemes'),
+    gloseMorphemes: champ(f, 'gloseMorphemes'), langueEmprunt: champ(f, 'langueEmprunt'), motOrigine: champ(f, 'motOrigine'),
   }),
   incomplet: (c) => (!c.forme ? 'La forme écrite est obligatoire.'
     : (c.sens || []).some((s) => exemplesIncomplets(s.exemples)) ? 'Chaque exemple doit avoir sa phrase en langue et sa traduction.' : ''),
@@ -100,6 +123,8 @@ const entreeLexicale = {
         <p class="meta-ligne">${s.champSemantique ? `Champ : ${esc(s.champSemantique)} · ` : ''}Registre : ${esc(REGISTRES[s.registre] || '—')}</p>
         ${afficherExemples(s.exemples, lang)}
       </li>`).join('')}</ol>
+    ${c.procede || c.base || c.morphemes || c.langueEmprunt ? `<h2 class="titre-section">Formation du mot</h2>
+    <dl class="fiche-phon">${ligne('Procédé', PROCEDES[c.procede])}${c.base ? `<div><dt>Base</dt><dd class="forme-langue" lang="${lang}">${esc(c.base)}</dd></div>` : ''}${c.morphemes ? `<div><dt>Morphèmes</dt><dd class="forme-langue" lang="${lang}">${esc(c.morphemes)}</dd></div>` : ''}${ligne('Glose', c.gloseMorphemes)}${ligne('Emprunté au', LANGUES_EMPRUNT[c.langueEmprunt])}${ligne("Mot d'origine", c.motOrigine)}</dl>` : ''}
     ${paragraphe('Note culturelle', c.noteCulturelle)}`,
   controles: [
     "L'orthographe et les tons de la forme sont exacts ; la transcription API est juste.",
@@ -108,6 +133,8 @@ const entreeLexicale = {
   exporter: (c) => ({
     forme: c.forme, api: c.api, tons: c.tons, categorie: c.categorie, pluriel: c.pluriel,
     sens: c.sens, noteCulturelle: c.noteCulturelle,
+    procede: c.procede, base: c.base, morphemes: c.morphemes, gloseMorphemes: c.gloseMorphemes,
+    langueEmprunt: c.langueEmprunt, motOrigine: c.motOrigine,
   }),
   fichier: 'lexique.json',
 };
@@ -189,6 +216,10 @@ const situationPragmatique = {
       <p class="etiquette">Personnes en présence</p>
       <div data-liste="role">${(c.roles && c.roles.length ? c.roles : [{}, {}]).map(blocRole).join('')}</div>
       <button class="btn btn-petit btn-secondaire" type="button" data-ajouter="role">+ Personne</button>
+      <div class="grille-2">
+        <div><label>Cadre : lieu et moment (facultatif)<input data-c="cadre" maxlength="200" value="${esc(c.cadre)}" placeholder="ex. : dans la cour familiale, le matin"></label></div>
+        <div><label>But de l'échange (facultatif)<input data-c="finalite" maxlength="200" value="${esc(c.finalite)}" placeholder="ex. : montrer son respect, demander une permission"></label></div>
+      </div>
     </fieldset>
     <fieldset>
       <legend>Ce qui se dit <span class="requis">au moins 1 énoncé pour proposer</span></legend>
@@ -207,6 +238,7 @@ const situationPragmatique = {
       .filter((r) => r.role || r.age || r.relation),
     enonces: lireEnonces(f),
     aEviter: champ(f, 'aEviter'),
+    cadre: champ(f, 'cadre'), finalite: champ(f, 'finalite'),
   }),
   incomplet: (c) => (!c.situation ? 'La situation est obligatoire.'
     : exemplesIncomplets(c.enonces) ? 'Chaque énoncé doit avoir sa phrase en langue et sa traduction.' : ''),
@@ -215,6 +247,7 @@ const situationPragmatique = {
     <h1 class="fiche-forme fiche-titre">${esc(c.situation)}</h1>
     ${(c.roles || []).length ? `<h2 class="titre-section">Personnes en présence</h2>
       <ul class="liste-roles">${c.roles.map((r) => `<li><b>${esc(r.role || '—')}</b>${r.age ? ` · ${esc(r.age)}` : ''}${r.relation ? ` · ${esc(r.relation)}` : ''}</li>`).join('')}</ul>` : ''}
+    ${c.cadre || c.finalite ? `<dl class="fiche-phon">${ligne('Cadre', c.cadre)}${ligne('But', c.finalite)}</dl>` : ''}
     <h2 class="titre-section">Ce qui se dit</h2>
     ${(c.enonces || []).map((x, i) => {
       const p = Number.isInteger(x.parle) ? x.parle : i % 2;
@@ -226,7 +259,7 @@ const situationPragmatique = {
     'Les énoncés sont exacts (orthographe, tons) et réellement employés dans cette situation.',
     'Les rôles, les traductions et la mise en garde « à éviter » sont justes et respectueux.',
   ],
-  exporter: (c) => ({ situation: c.situation, roles: c.roles, enonces: c.enonces, aEviter: c.aEviter }),
+  exporter: (c) => ({ situation: c.situation, roles: c.roles, enonces: c.enonces, aEviter: c.aEviter, cadre: c.cadre, finalite: c.finalite }),
   fichier: 'pragmatique.json',
 };
 
