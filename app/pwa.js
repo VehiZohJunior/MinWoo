@@ -45,37 +45,34 @@ function consignes() {
 
 const icone = '<img src="icones/icone-192.png" alt="" width="44" height="44">';
 
-function dessiner(zone, etat) {
-  const methodeInstantanee = `
-    <details class="installer-secours"${etat === 'bloque' || !invitation ? ' open' : ''}>
-      <summary>Méthode instantanée, avec toute connexion</summary>
-      ${consignes()}
-      <p class="installer-note">L'icône MinDéWoo apparaît aussitôt. L'application fonctionne ensuite même sans connexion.</p>
-    </details>`;
-  if (etat === 'en-cours') {
-    zone.innerHTML = `
-      <div class="carte-installer">${icone}
-        <span><b>Installation demandée</b><span>Si l'icône n'apparaît pas d'ici une minute, utilisez la méthode instantanée ci-dessous.</span></span>
-      </div>${methodeInstantanee}`;
-    setTimeout(() => { if (!dejaInstallee() && zone.isConnected) dessiner(zone, 'bloque'); }, 45000);
-    return;
-  }
+// Les consignes de la méthode instantanée sont TOUJOURS affichées (rien à déplier).
+// Le bouton « Installation automatique » de Chrome n'est qu'un bonus : s'il ne répond pas
+// (par exemple après une installation restée bloquée), les consignes restent là.
+function dessiner(zone) {
   zone.innerHTML = `
-    ${invitation && etat !== 'bloque' ? `<button class="carte-installer" type="button">${icone}
-      <span><b>Installer MinDéWoo</b><span>Sur l'écran d'accueil, utilisable même sans connexion</span></span></button>`
-      : `<div class="carte-installer">${icone}<span><b>Installer MinDéWoo</b><span>Ajoutez l'icône sur l'écran d'accueil : c'est instantané.</span></span></div>`}
-    ${methodeInstantanee}`;
-  const bouton = zone.querySelector('button.carte-installer');
-  if (bouton) {
-    bouton.onclick = async () => {
-      const inv = invitation;
-      if (!inv) return dessiner(zone, 'bloque');
-      inv.prompt();
-      const { outcome } = await inv.userChoice;
+    <div class="carte-installer carte-installer-ouverte">
+      <div class="installer-tete">${icone}
+        <span><b>Installer MinDéWoo sur ce téléphone</b><span>Instantané, avec toute connexion. Ensuite, l'application marche même sans réseau.</span></span>
+      </div>
+      ${consignes()}
+      ${invitation ? '<button class="btn btn-secondaire installer-auto" type="button">Ou : installation automatique par Chrome</button><p class="installer-note" hidden></p>' : ''}
+    </div>`;
+  const bouton = zone.querySelector('.installer-auto');
+  if (!bouton) return;
+  bouton.onclick = () => {
+    const note = zone.querySelector('.installer-note');
+    const inv = invitation;
+    bouton.disabled = true;
+    note.hidden = false;
+    note.textContent = "Demande envoyée à Chrome. Si rien ne se passe, suivez simplement les étapes ci-dessus : c'est le même résultat.";
+    if (!inv) return;
+    try { inv.prompt(); } catch { /* Chrome a refusé : les étapes ci-dessus suffisent */ }
+    inv.userChoice.then(({ outcome }) => {
       invitation = null;
-      dessiner(zone, outcome === 'accepted' ? 'en-cours' : 'bloque');
-    };
-  }
+      if (outcome === 'accepted') note.textContent = "Chrome prépare l'application. Si l'icône n'apparaît pas d'ici une minute, suivez les étapes ci-dessus.";
+      else { bouton.disabled = false; note.textContent = "Installation annulée. Les étapes ci-dessus fonctionnent aussi."; }
+    }).catch(() => {});
+  };
 }
 
 function montrer() {
@@ -83,7 +80,7 @@ function montrer() {
   if (!zone || dejaInstallee()) return;
   // Sur ordinateur sans écran tactile, on ne propose l'installation que si le navigateur la permet.
   if (!invitation && !estIOS() && !('ontouchstart' in window)) return;
-  dessiner(zone, 'normal');
+  dessiner(zone);
 }
 
 window.addEventListener('beforeinstallprompt', (e) => { e.preventDefault(); invitation = e; montrer(); });

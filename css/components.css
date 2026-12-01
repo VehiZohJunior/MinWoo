@@ -94,3 +94,9 @@ button.carte-installer { cursor: pointer; }
 .installer-secours ol { margin: var(--espace-2) 0; padding-left: 1.3em; color: var(--texte); }
 .installer-secours li { margin-bottom: 6px; }
 .installer-note { margin: 0; color: var(--texte-att); font-size: var(--taille-xs); }
+.carte-installer-ouverte { flex-direction: column; align-items: stretch; gap: var(--espace-3); }
+.carte-installer-ouverte .installer-tete { display: flex; align-items: center; gap: var(--espace-4); }
+.carte-installer-ouverte .installer-tete > span { display: flex; flex-direction: column; }
+.carte-installer-ouverte ol { margin: 0; padding-left: 1.3em; font-size: var(--taille-sm); }
+.carte-installer-ouverte li { margin-bottom: 6px; }
+.installer-auto { width: 100%; font-size: var(--taille-sm); padding: 10px 16px; }
