@@ -6,13 +6,13 @@ import {
   esc, options, champ, $$, blocExemple, lireExemples, exemplesIncomplets, afficherExemples, listeExemples,
 } from './outils.js';
 
-const CATEGORIES = {
+export const CATEGORIES = {
   nom: 'Nom', 'nom-relationnel': 'Nom relationnel (inaliénable)', 'nom-locatif': 'Nom locatif', verbe: 'Verbe',
   adjectif: 'Adjectif', adverbe: 'Adverbe', numeral: 'Numéral', pronom: 'Pronom', postposition: 'Postposition',
   determinant: 'Déterminant', conjonction: 'Conjonction', particule: 'Particule', ideophone: 'Idéophone',
   interjection: 'Interjection',
 };
-const REGISTRES = {
+export const REGISTRES = {
   courant: 'Courant', respectueux: 'Respectueux', familier: 'Familier', ceremoniel: 'Cérémoniel',
   enfantin: 'Enfantin', vieilli: 'Vieilli',
 };
@@ -339,7 +339,7 @@ const fichePhonologique = {
 
 
 // ---------------------------------------------------------------- 6. Lieu (carte linguistique)
-const NATURES = {
+export const NATURES = {
   village: 'Village', ville: 'Ville', 'chef-lieu': 'Chef-lieu', 'sous-prefecture': 'Sous-préfecture',
   departement: 'Département', region: 'Région', quartier: 'Quartier (diaspora)',
 };

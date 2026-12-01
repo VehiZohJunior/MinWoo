@@ -1,8 +1,10 @@
 // MinDéWoo — Console du comité scientifique.
 // Écrans : connexion, carnet, à valider, toutes les fiches, fiche (lecture + voix + validation),
-// choix du type puis éditeur (5 types, voir types.js), membres (admin), publication (admin).
+// choix du type puis éditeur (7 types, voir types.js), remplissage intelligent (import.js),
+// membres (admin), publication (admin).
 
 import { creerEnregistreur, enregistrementPossible, REGLAGES } from './enregistreur.js';
+import { vueImport, lirePreremplissage, descriptionImportation, lectureAutomatique } from './import.js';
 import {
   LANGUES, CODES_ISO, VARIETES, SOURCES, STATUTS, TRANCHES, PALETTE_LETTRES, PALETTE_TONS,
   esc, nfc, $, $$, options, dateFr, duree, sansVides,
@@ -70,6 +72,7 @@ function dessinerEntete() {
     lien('carnet', 'Mon carnet') +
     lien('a-valider', 'À valider', etat.nbAValider ? ` <span class="pastille">${etat.nbAValider}</span>` : '') +
     lien('fiches', 'Toutes les fiches') +
+    lien('importer', 'Remplissage intelligent') +
     (estAdmin() ? lien('membres', 'Membres') + lien('export', 'Publication') : '');
   compte.innerHTML = `
     <span class="compte-nom">${esc(etat.membre.nom)}${estAdmin() ? ' <small>administrateur</small>' : ''}</span>
@@ -96,6 +99,7 @@ async function router() {
   try {
     if (route === 'a-valider') return await vueAValider();
     if (route === 'fiches') return await vueToutes();
+    if (route === 'importer') return await vueImport({ vue, S, etat, notifier, erreur, occupe, aller });
     if (route === 'fiche' && id === 'nouvelle' && TYPES[action]) return await vueEditeur(null, action);
     if (route === 'fiche' && id === 'nouvelle') return vueChoixType();
     if (route === 'fiche' && id && action === 'modifier') return await vueEditeur(id);
@@ -232,7 +236,10 @@ async function vueCarnet() {
   <section class="page">
     <div class="tete-page">
       <div><p class="surtitre">Bonjour ${esc(etat.membre.nom)}</p><h1>Mon carnet</h1></div>
-      <a class="btn btn-primaire" href="#/fiche/nouvelle">+ Nouvelle fiche</a>
+      <div class="rangee-boutons rangee-serree">
+        <a class="btn btn-secondaire" href="#/importer">Remplissage intelligent</a>
+        <a class="btn btn-primaire" href="#/fiche/nouvelle">+ Nouvelle fiche</a>
+      </div>
     </div>
     ${aRevoir.length ? `<h2 class="titre-section alerte">À revoir (${aRevoir.length})</h2>${grille(aRevoir, '')}` : ''}
     <h2 class="titre-section">Brouillons (${par('brouillon').length})</h2>
@@ -316,12 +323,17 @@ async function vueFiche(id) {
         <dl class="fiche-trace">
           <div><dt>Source</dt><dd>${esc(SOURCES[f.source?.type] || '—')}${f.source?.reference ? ` — ${esc(f.source.reference)}` : ''}</dd></div>
           <div><dt>Unités du programme</dt><dd>${esc((c.unites || []).join(', ') || '—')}</dd></div>
+          ${c.importation ? `<div><dt>Remplissage</dt><dd>${esc(descriptionImportation(c.importation))}</dd></div>` : ''}
           <div><dt>Saisie</dt><dd>${esc(f.saisiParNom)} · ${dateFr(f.creeLe)}</dd></div>
           ${f.statut === 'valide' ? `<div><dt>Validation</dt><dd>${esc(f.validateurNom)} · ${dateFr(f.valideLe)}</dd></div>` : ''}
         </dl>
         ${f.statut === 'valide' ? `<div class="sceau" aria-label="Fiche validée par ${esc(f.validateurNom)}"><span>Visa</span><b>${esc(f.validateurNom)}</b><span>${dateFr(f.valideLe)}</span></div>` : ''}
       </div>
     </article>
+
+    ${lectureAutomatique(c.importation) && f.statut !== 'valide' ? `
+      <div class="avis avis-a-revoir"><p class="avis-titre">Texte lu automatiquement</p>
+      <p>Cette fiche vient d'une photo ou d'un PDF scanné. Avant de la proposer ou de la valider, comparez chaque lettre et chaque ton au document d'origine.</p></div>` : ''}
 
     ${f.dernierAvis && f.dernierAvis.motif && f.statut !== 'valide' ? `
       <div class="avis avis-${esc(f.dernierAvis.decision)}">
@@ -579,6 +591,9 @@ function vueChoixType() {
         <span class="carte-type-nom">${esc(t.nom)}</span>
         <span class="carte-type-aide">${esc(t.aide)}</span>
       </a>`).join('')}</div>
+    <div class="avis avis-info"><p class="avis-titre">Beaucoup de données à saisir ?</p>
+      <p>Le <a href="#/importer">remplissage intelligent</a> prépare les fiches à partir d'un tableur, d'un document Word,
+      d'un PDF, d'une photo ou de votre voix.</p></div>
   </section>`;
 }
 
@@ -591,9 +606,12 @@ async function vueEditeur(id, typeNouveau) {
   }
   const type = f ? f.type : typeNouveau;
   const t = TYPES[type];
-  const c = f?.contenu || {};
+  const pre = f ? null : lirePreremplissage(type); // texte venu du remplissage intelligent
+  const c = f?.contenu || pre?.contenu || {};
+  const sourceInitiale = f?.source || pre?.source;
+  const importation = c.importation || null;
   const langues = estAdmin() ? ['dan', 'toura'] : (etat.membre.langues || []).filter((l) => l !== 'gouro');
-  const langue = f?.langue || langues[0] || 'dan';
+  const langue = f?.langue || (langues.includes(pre?.langue) ? pre.langue : langues[0]) || 'dan';
   const unitesChoisies = new Set(c.unites || []);
   const resumeUnites = (n) => `Unités du programme concernées (${n} choisie${n > 1 ? 's' : ''})`;
   vue.innerHTML = `
@@ -603,6 +621,9 @@ async function vueEditeur(id, typeNouveau) {
     <h1>${id ? 'Modifier la fiche' : 'Nouvelle fiche'}</h1>
     <p class="aide">Ne saisissez que des données attestées : recueillies auprès d'un locuteur, ou tirées d'une source citée.
     Les voix s'ajoutent après l'enregistrement de la fiche.</p>
+    ${importation ? `<div class="avis ${lectureAutomatique(importation) ? 'avis-a-revoir' : 'avis-info'}">
+      <p class="avis-titre">Fiche préparée par le remplissage intelligent</p>
+      <p>Origine : ${esc(descriptionImportation(importation))}. Relisez chaque champ contre le document d'origine${lectureAutomatique(importation) ? ', lettre par lettre et ton par ton : il a été lu automatiquement' : ''}.</p></div>` : ''}
     <form id="form-fiche" novalidate>
       <fieldset>
         <legend>Langue</legend>
@@ -629,9 +650,9 @@ async function vueEditeur(id, typeNouveau) {
         </details>
         <div class="grille-2">
           <div><label for="e-source">Type de source <span class="requis">pour proposer</span></label>
-            <select id="e-source">${options(SOURCES, f?.source?.type, 'Choisir…')}</select></div>
+            <select id="e-source">${options(SOURCES, sourceInitiale?.type, 'Choisir…')}</select></div>
           <div><label for="e-reference">Référence</label>
-            <input id="e-reference" maxlength="300" value="${esc(f?.source?.reference)}" placeholder="ouvrage et page, ou lieu et date d'enquête"></div>
+            <input id="e-reference" maxlength="300" value="${esc(sourceInitiale?.reference)}" placeholder="ouvrage et page, ou lieu et date d'enquête"></div>
         </div>
       </fieldset>
 
@@ -701,6 +722,7 @@ async function vueEditeur(id, typeNouveau) {
       ...t.lire($('#corps-type')),
       variete: nfc($('#e-variete').value),
       unites: $$('.case-unite input:checked').map((cb) => cb.value),
+      ...(importation ? { importation } : {}), // trace d'origine conservée (jamais publiée)
     };
     const source = { type: $('#e-source').value, reference: nfc($('#e-reference').value) };
     const probleme = t.incomplet(contenu);

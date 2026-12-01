@@ -308,3 +308,58 @@ body.mode-apercu::before {
 .dictee-etat { font-size: var(--taille-xs); color: var(--texte-att); flex: 1 1 200px; }
 
 .qui-parle { margin: var(--espace-3) 0 0; font-size: var(--taille-sm); font-weight: 700; color: var(--texte-att); }
+
+/* ---------- Remplissage intelligent ---------- */
+.page-import fieldset { min-width: 0; } /* un fieldset ne rétrécit pas par défaut : le tableau doit défiler dans son cadre */
+.table-defilante { max-width: 100%; }
+.rangee-serree { margin-top: 0; gap: var(--espace-2); }
+.cache-visuel { position: absolute; width: 1px; height: 1px; padding: 0; margin: -1px; overflow: hidden; clip: rect(0 0 0 0); border: 0; }
+.choix-resultat { display: grid; gap: var(--espace-3); grid-template-columns: repeat(auto-fit, minmax(210px, 1fr)); margin-bottom: var(--espace-2); }
+.option-carte {
+  display: flex; gap: 10px; align-items: flex-start; margin: 0; padding: var(--espace-3);
+  border: 1.5px solid var(--bordure); border-radius: var(--rayon-md); background: var(--surface-elevee); cursor: pointer; font-weight: 400;
+}
+.option-carte:has(input:checked) { border-color: var(--braise); box-shadow: 0 0 0 3px color-mix(in srgb, var(--braise) 18%, transparent); }
+.option-carte input[type="radio"] { width: 20px; height: 20px; min-height: 0; accent-color: var(--braise); margin: 2px 0 0; flex-shrink: 0; }
+.option-carte b { display: block; }
+.option-carte small { display: block; color: var(--texte-att); font-size: var(--taille-xs); margin-top: 2px; }
+.sources-import { display: grid; gap: var(--espace-3); grid-template-columns: repeat(auto-fill, minmax(150px, 1fr)); }
+.tuile-import {
+  position: relative; display: flex; flex-direction: column; gap: 4px; align-items: flex-start; justify-content: flex-end;
+  margin: 0; padding: var(--espace-4) var(--espace-4) var(--espace-3) calc(var(--espace-4) + 6px); min-height: 104px; overflow: hidden;
+  border: 1.5px solid var(--bordure); border-radius: var(--rayon-md); background: var(--surface-elevee);
+  color: var(--texte); font: inherit; text-align: left; cursor: pointer;
+  transition: transform var(--duree-rapide) var(--easing), border-color var(--duree-rapide) var(--easing);
+}
+.tuile-import::before { content: ''; position: absolute; left: 0; top: 0; bottom: 0; width: 6px; background: var(--braise); opacity: 0.85; }
+.tuile-import:hover, .tuile-import:focus-within, .tuile-import:focus-visible { transform: translateY(-2px); border-color: var(--braise); }
+.tuile-import:focus-within { outline: 3px solid var(--braise); outline-offset: 2px; }
+.tuile-import-nom { font-family: var(--police-titres); font-weight: 600; font-size: var(--taille-lg); }
+.tuile-import-aide { font-size: var(--taille-xs); color: var(--texte-att); font-weight: 400; }
+.etat-import { margin: var(--espace-3) 0 0; font-size: var(--taille-sm); color: var(--texte-att); min-height: 1.4em; }
+.barre-progression { height: 8px; border-radius: var(--rayon-full); background: var(--bordure); overflow: hidden; margin-top: 8px; }
+.barre-progression span { display: block; height: 100%; width: 0; background: var(--braise); transition: width 0.2s linear; }
+.zone-texte-import { min-height: 260px; white-space: pre; overflow-wrap: normal; overflow-x: auto; tab-size: 6; line-height: 1.5; }
+.vignettes { display: flex; gap: 8px; flex-wrap: wrap; }
+.vignettes:not(:empty) { margin: var(--espace-3) 0; }
+.vignettes img { height: 96px; border-radius: var(--rayon-sm); border: 1.5px solid var(--bordure); }
+.resume-import { display: flex; flex-wrap: wrap; gap: var(--espace-2) var(--espace-4); font-size: var(--taille-sm); margin: var(--espace-3) 0 0; }
+.table-defilante { overflow: auto; max-height: 70vh; border: 1.5px solid var(--bordure); border-radius: var(--rayon-md); background: var(--surface-elevee); margin-top: var(--espace-3); }
+.table-import { border-collapse: separate; border-spacing: 0; font-size: var(--taille-sm); min-width: 100%; }
+.table-import th {
+  position: sticky; top: 0; z-index: 1; background: var(--surface); text-align: left; vertical-align: bottom;
+  padding: 8px 6px; border-bottom: 1.5px solid var(--bordure); min-width: 160px; font-weight: 500;
+}
+.table-import th select { min-height: 36px; padding: 6px 8px; font-size: var(--taille-xs); margin: 0; }
+.table-import .titre-col { display: block; font-size: var(--taille-xs); color: var(--texte-att); margin-bottom: 4px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; max-width: 200px; }
+.table-import th.col-etroite, .table-import td.col-etroite { min-width: 0; width: 1%; white-space: nowrap; }
+.table-import td { padding: 8px; border-bottom: 1px dashed var(--bordure); vertical-align: top; }
+.table-import td[contenteditable] { min-width: 120px; cursor: text; }
+.table-import td[contenteditable]:focus { outline: 2px solid var(--braise); outline-offset: -2px; background: var(--surface); }
+.table-import td.forme-langue { font-weight: 600; }
+.table-import td.col-ignoree { color: var(--texte-att); opacity: 0.55; }
+.table-import tr.ligne-erreur td { background: color-mix(in srgb, var(--corail-alerte) 8%, transparent); }
+.table-import tr.ligne-doublon td:not(.statut-ligne) { opacity: 0.6; }
+.statut-ligne { font-size: var(--taille-xs); color: var(--texte-att); min-width: 160px; }
+.statut-ligne.erreur { color: var(--corail-alerte); }
+.statut-ok { color: var(--texte); font-weight: 700; }

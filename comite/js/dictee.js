@@ -12,7 +12,7 @@ const CHAMPS_FR = [
   'aEviter', 'contexteDEmploi', 'restrictions', 'description', 'noteCulturelle', 'titre', 'texte', 'sources',
   'remarque', 'sensA', 'sensB', 'role', 'relation', 'ville',
 ].map((c) => `[data-c="${c}"]`).join(',');
-const IDS_FR = '#v-motif, #r-motif, #e-reference, #e-variete, #a-nom, #m-nom';
+const IDS_FR = '#v-motif, #r-motif, #e-reference, #e-variete, #a-nom, #m-nom, #imp-texte, #imp-reference, #imp-variete';
 const estChampFr = (el) => el && (el.tagName === 'TEXTAREA' || (el.tagName === 'INPUT' && (el.type === 'text' || el.type === 'search' || !el.type)))
   && !el.classList.contains('champ-langue') && (el.matches(CHAMPS_FR) || el.matches(IDS_FR));
 

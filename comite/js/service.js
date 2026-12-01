@@ -85,6 +85,29 @@ export async function creerFiche({ type, langue, contenu, source, statut }, memb
   });
   return ref.id;
 }
+// Remplissage intelligent : création de nombreux brouillons, par lots de 10 (mêmes règles que creerFiche).
+// Si un lot est refusé, ses fiches sont reprises une à une pour ne rien perdre de ce qui est valable.
+export async function creerFichesEnLot(liste, membre, progression = () => {}) {
+  let faites = 0;
+  const donnees = (f) => ({
+    type: f.type, langue: f.langue, contenu: f.contenu, source: f.source, statut: 'brouillon',
+    saisiPar: membre.email, saisiParNom: membre.nom, creeLe: serverTimestamp(), modifieLe: serverTimestamp(),
+  });
+  for (let i = 0; i < liste.length; i += 10) {
+    const morceau = liste.slice(i, i + 10);
+    try {
+      const lot = writeBatch(db);
+      morceau.forEach((f) => lot.set(doc(collection(db, 'fiches')), donnees(f)));
+      await lot.commit();
+      faites += morceau.length;
+    } catch (e) {
+      if (e.code !== 'permission-denied' && e.code !== 'invalid-argument') throw e;
+      for (const f of morceau) { await addDoc(collection(db, 'fiches'), donnees(f)); faites += 1; progression(faites); }
+    }
+    progression(faites);
+  }
+  return faites;
+}
 export async function modifierFiche(id, { langue, contenu, source, statut }) {
   await updateDoc(doc(db, 'fiches', id), { langue, contenu, source, statut, modifieLe: serverTimestamp() });
 }

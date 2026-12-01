@@ -110,6 +110,11 @@ export async function creerFiche({ type, langue, contenu, source, statut }, memb
   memoire.audios[id] = [];
   return id;
 }
+export async function creerFichesEnLot(liste, membre, progression = () => {}) {
+  let n = 0;
+  for (const f of liste) { await creerFiche(f, membre); n += 1; progression(n); }
+  return n;
+}
 export async function modifierFiche(id, { langue, contenu, source, statut }) {
   Object.assign(memoire.fiches[id], { langue, contenu, source, statut, modifieLe: maintenant() });
 }
