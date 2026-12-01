@@ -35,7 +35,7 @@ Source principale : Vydrin (2021), esquisse de grammaire du dan de l'Est, dialec
 | Normes | Gouèta (Santa) pour le nord-est ; Blo pour le sud-ouest | Le comité choisit une norme de référence par cours et signale les variantes |
 | Voyelles | 12 orales, 9 nasales ; nasalité écrite par *-n* | Unité dédiée aux voyelles dès la bande 0 |
 | Consonnes | Labio-vélaires *kp*, *gb* ; labialisées *kw*, *gw* ; implosives écrites *bh*, *dh* | Unité dédiée aux consonnes de la région |
-| Tons | 5 tons ponctuels (extra-haut, haut, moyen, bas, extra-bas) et 3 tons modulés ; Vydrin illustre l'échelle par *ka̋a, káa, kāa, kàa, kȁa* | Entraînement perceptif progressif : deux tons très éloignés d'abord, puis les tons voisins |
+| Tons | 5 tons ponctuels (extra-haut, haut, moyen, bas, extra-bas) et 3 tons modulés ; Vydrin illustre l'échelle par *kaa̋, káa, kāa, kàa, kȁa* | Entraînement perceptif progressif : deux tons très éloignés d'abord, puis les tons voisins |
 | Ton grammatical | Le ton extra-bas marque l'aspect neutre du verbe et la tête d'une construction génitivale ; le pluriel et l'intensité des adjectifs passent par le ton | La piste « Sons et tons » rejoint la grammaire dès la bande 2 |
 | Ordre des mots | Sujet – marque prédicative pronominale – objet – verbe – oblique | Exercices « Remets dans l'ordre » systématiques en bandes 1 et 2 |
 | Pronoms | 10 séries de pronoms personnels ; marques prédicatives qui fusionnent la personne du sujet avec l'aspect, le mode et la polarité | Les marques prédicatives sont enseignées par paradigmes, en contexte |
@@ -45,11 +45,11 @@ Source principale : Vydrin (2021), esquisse de grammaire du dan de l'Est, dialec
 
 ### 2.2 Toura (wan)
 
-Sources : Bearth (1968, 1971, 1983), Idiatov (2008, et son étude de l'orthographe toura dans *Mandenkan* 41).
+Sources : Bearth (1968, 1969, 1971, 1986), Idiatov (2005, étude de l'orthographe toura dans *Mandenkan* 41).
 
-- Environ 50 000 à 67 000 locuteurs selon les sources ; département de Biankouma, au nord-est de Man ; forte présence à Abidjan et Yamoussoukro.
+- Environ 60 000 locuteurs (Idiatov 2005), 67 000 selon Ethnologue (estimation 2017) ; département de Biankouma, au nord-est de Man ; forte présence à Abidjan et Yamoussoukro.
 - Dialectes : naò, boo, yiligele, gwéò, wáádú, guse.
-- Quatre tons ponctuels (Bearth 1968). Orthographe pratique due à Thomas Bearth : haut ‹á›, mi-haut ‹â›, mi-bas non marqué, bas ‹à› ; enclitiques tonals notés après le mot ; nasalité par *-n*.
+- Quatre tons ponctuels (haut, mi-haut, mi-bas, bas) et des clitiques tonals (Bearth 1968 ; Idiatov 2005). Dans l'orthographe pratique, le ton mi-haut n'est le plus souvent pas noté sur les mots courts (Idiatov 2005) ; la notation de chaque ton est à fixer formellement par le comité.
 - La séparation ou la liaison des mots composés est une vraie difficulté orthographique ; Idiatov propose des critères explicites, à adopter ou adapter par le comité.
 - Le toura partage l'architecture mandé-sud (ordre S–Aux–O–V–X, possession aliénable/inaliénable, postpositions) ; les détails propres au toura doivent être établis à partir de Bearth et Idiatov avant la rédaction des unités de grammaire.
 
@@ -183,28 +183,31 @@ Règles du circuit :
 
 ## 10. Bibliographie
 
-- Bearth, Thomas. 1968. *Étude instrumentale des tons du toura (Côte d'Ivoire)*.
-- Bearth, Thomas. 1971. *L'énoncé toura (Côte d'Ivoire)*. Norman : Summer Institute of Linguistics.
-- Bearth, Thomas. 1983. *Le toura : esquisse grammaticale*. Abidjan : SIL.
+- Bearth, Thomas & Zemp, Hugo. 1967. The phonology of Dan (Santa). *Journal of African Languages* 6(1), 9-29.
+- Bearth, Thomas. 1968. Étude instrumentale des tons du toura (Côte d'Ivoire). *Cahiers Ferdinand de Saussure* 24, 45-58.
+- Bearth, Thomas. 1969. Phrase et discours en toura. *Cahiers Ferdinand de Saussure* 25, 29-45.
+- Bearth, Thomas. 1971. *L'énoncé toura (Côte d'Ivoire)*. Summer Institute of Linguistics Publications in Linguistics 30. Norman : SIL / University of Oklahoma.
+- Bearth, Thomas. 1986. *L'articulation du temps et de l'aspect dans le discours toura*. Berne : Peter Lang.
 - Cepeda, N. J., et al. 2006. Distributed practice in verbal recall tasks: A review and quantitative synthesis. *Psychological Bulletin* 132(3).
 - Comrie, B., Haspelmath, M. & Bickel, B. 2008. *The Leipzig Glossing Rules*. Max Planck Institute for Evolutionary Anthropology.
 - Conseil de l'Europe. 2001. *Cadre européen commun de référence pour les langues*.
 - Conseil de l'Europe. 2020. *CECR — Volume complémentaire*.
 - Cooper, Robert L. 1989. *Language Planning and Social Change*. Cambridge University Press.
-- Halaoui, N., et al. 1983. *Atlas des langues mandé-sud de Côte d'Ivoire*. Abidjan : ILA / ACCT.
+- Halaoui, Nazam, Tera, Kalilou & Trabi, Monique. 1983. *Atlas des langues mandé-sud de Côte d'Ivoire*. Paris : Agence de coopération culturelle et technique.
 - Haugen, Einar. 1972. *The Ecology of Language*. Stanford University Press.
-- Himmelmann, Nikolaus P. 1998. Documentary and descriptive linguistics. *Linguistics* 36.
+- Himmelmann, Nikolaus P. 1998. Documentary and descriptive linguistics. *Linguistics* 36(1), 161-195.
 - Hinton, Leanne. 2002. *How to Keep Your Language Alive: A Commonsense Approach to One-on-One Language Learning*. Heyday.
-- Idiatov, Dmitry. 2008. *Dictionnaire toura-français*.
-- Idiatov, Dmitry. La détermination des limites des mots : l'exemple de l'orthographe toura. *Mandenkan* 41.
-- Idiatov, Dmitry. 2017. Mande languages. Introduction (prépublication HAL halshs-01481642).
-- Khachaturyan, Maria. 2021. A typological portrait of Mano, Southern Mande. *Linguistic Typology*.
+- Idiatov, Dmitry. 2005. La détermination des limites de mots : l'exemple de l'orthographe toura. *Mandenkan* 41, 29-39.
+- Idiatov, Dmitry. s. d. *Dictionnaire toura-français*. Manuscrit.
+- Idiatov, Dmitry. 2017. Mande languages. In Mark Aronoff (dir.), *Oxford Bibliographies in Linguistics*. Oxford University Press.
+- Khachaturyan, Maria. 2021. A typological portrait of Mano, Southern Mande. *Linguistic Typology*. DOI 10.1515/lingty-2020-2050.
 - Nation, Paul. 2007. The Four Strands. *Innovation in Language Learning and Teaching* 1(1), 2-13.
 - Pimsleur, Paul. 1967. A memory schedule. *The Modern Language Journal* 51(2).
 - Roediger, H. L. & Karpicke, J. D. 2006. Test-enhanced learning. *Psychological Science* 17(3).
 - Sakai, M. & Moorman, C. 2018. Can perception training improve the production of second language phonemes? A meta-analytic review of 25 years of perception training research. *Applied Psycholinguistics* 39(1).
 - UNESCO, groupe d'experts ad hoc. 2003. *Language Vitality and Endangerment*.
-- Vydrin, Valentin. 2016. Tonal inflection in Mande languages: The cases of Bamana and Dan-Gwɛɛtaa. In *Tone and Inflection*.
+- Vydrin, Valentin. 2016. Tonal inflection in Mande languages: The cases of Bamana and Dan-Gwɛɛtaa. In Enrique L. Palancar & Jean Léo Léonard (dir.), *Tone and Inflection*, 83-106. Berlin : De Gruyter Mouton.
 - Vydrin, Valentin. 2021. Esquisse de grammaire du dan de l'Est (dialecte de Gouèta). *Mandenkan* 64, 3-80.
-- Vydrin, Valentin & Mongnan, Alphonse. 2008. Dictionnaire dan-français (dan de l'Est), avec une esquisse de grammaire.
+- Vydrin, Valentin. 2021. Dictionnaire dan de l'Est-français, suivi d'un index français-dan (2e édition). *Mandenkan* 65.
+- Vydrine, Valentin & Mongnan Alphonse Kességbeu. 2008. *Dictionnaire dan-français (dan de l'Est), avec une esquisse de grammaire du dan de l'Est et un index français-dan*. Saint-Pétersbourg : Nestor-Istoria.
 - Wang, Y., Spence, M. M., Jongman, A. & Sereno, J. A. 1999. Training American listeners to perceive Mandarin tones. *Journal of the Acoustical Society of America* 106(6).

@@ -201,13 +201,13 @@
     },
     "toura": {
       "nom": "Toura (wan)",
-      "locuteurs": "environ 50 000 à 67 000 (selon les sources, 2005-2017)",
+      "locuteurs": "environ 60 000 (Idiatov 2005) ; 67 000 selon Ethnologue (estimation 2017)",
       "region": "Département de Biankouma, zone montagneuse au nord-est de Man ; diaspora à Abidjan et Yamoussoukro",
       "dialectes": "Naò, Boo, Yiligele, Gwéò, Wáádú, Guse",
-      "tons": "4 tons ponctuels (Bearth 1968) ; orthographe : haut ‹á›, mi-haut ‹â›, mi-bas non marqué, bas ‹à› ; enclitiques tonals notés après le mot",
-      "ecriture": "Orthographe pratique élaborée par Thomas Bearth ; nasalité notée par -n ; question du découpage des mots composés traitée par Idiatov",
-      "grammaire": "Même architecture mandé-sud (ordre S–Aux–O–V–X, possession aliénable/inaliénable, postpositions) ; les détails propres au toura sont à établir à partir de Bearth (1971, 1983) et Idiatov (2008)",
-      "source": "Bearth, T. (1971). L'énoncé toura. SIL ; Idiatov, D. (2008). Dictionnaire toura-français ; Idiatov, D. La détermination des limites des mots : l'exemple de l'orthographe toura. Mandenkan 41."
+      "tons": "4 tons ponctuels : haut, mi-haut, mi-bas, bas, et des clitiques tonals (Bearth 1968 ; Idiatov 2005) ; dans l'orthographe pratique, le ton mi-haut n'est le plus souvent pas noté sur les mots courts (Idiatov 2005) ; la notation de chaque ton est à fixer formellement par le comité",
+      "ecriture": "Orthographe pratique en usage ; les règles de découpage des mots (mots composés, clitiques) sont discutées par Idiatov (2005)",
+      "grammaire": "Même architecture mandé-sud (ordre S–Aux–O–V–X, possession aliénable/inaliénable, postpositions) ; les détails propres au toura sont à établir à partir de Bearth (1969, 1971, 1986) et Idiatov (2005)",
+      "source": "Bearth, T. (1968). Étude instrumentale des tons du toura (Côte d'Ivoire). Cahiers Ferdinand de Saussure 24, 45-58 ; Bearth, T. (1971). L'énoncé toura (Côte d'Ivoire). SIL ; Idiatov, D. (2005). La détermination des limites de mots : l'exemple de l'orthographe toura. Mandenkan 41, 29-39."
     }
   }
 }

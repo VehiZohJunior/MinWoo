@@ -23,7 +23,7 @@ dan_rows = [
     ("Normes", "Gouèta (Santa) pour le nord-est ; Blo pour le sud-ouest", "Une norme de référence par cours, variantes signalées"),
     ("Voyelles", "12 orales, 9 nasales ; nasalité écrite par -n", "Unité dédiée dès la bande 0"),
     ("Consonnes", "Labio-vélaires kp, gb ; labialisées kw, gw ; implosives bh, dh", "Unité dédiée aux consonnes de la région"),
-    ("Tons", "5 tons ponctuels et 3 tons modulés ; échelle illustrée par Vydrin : ka̋a, káa, kāa, kàa, kȁa", "Perception progressive : tons éloignés d'abord, puis tons voisins"),
+    ("Tons", "5 tons ponctuels et 3 tons modulés ; échelle illustrée par Vydrin : kaa̋, káa, kāa, kàa, kȁa", "Perception progressive : tons éloignés d'abord, puis tons voisins"),
     ("Ton grammatical", "Extra-bas : aspect neutre du verbe, tête de construction génitivale ; pluriel et intensité des adjectifs par le ton", "Les tons rejoignent la grammaire dès la bande 2"),
     ("Ordre des mots", "Sujet – marque prédicative pronominale – objet – verbe – oblique", "Exercices « Remets dans l'ordre » en bandes 1 et 2"),
     ("Pronoms", "10 séries ; marques prédicatives fusionnant personne, aspect, mode et polarité", "Enseignées par paradigmes, en contexte"),
@@ -33,11 +33,11 @@ dan_rows = [
 ]
 
 toura_points = [
-    "Environ 50 000 à 67 000 locuteurs selon les sources ; département de Biankouma, au nord-est de Man ; forte présence à Abidjan et Yamoussoukro.",
+    "Environ 60 000 locuteurs (Idiatov 2005), 67 000 selon Ethnologue (estimation 2017) ; département de Biankouma, au nord-est de Man ; forte présence à Abidjan et Yamoussoukro.",
     "Dialectes : naò, boo, yiligele, gwéò, wáádú, guse.",
-    "Quatre tons ponctuels (Bearth 1968). Orthographe pratique de Thomas Bearth : haut ‹á›, mi-haut ‹â›, mi-bas non marqué, bas ‹à› ; enclitiques tonals notés après le mot ; nasalité par -n.",
+    "Quatre tons ponctuels (haut, mi-haut, mi-bas, bas) et des clitiques tonals (Bearth 1968 ; Idiatov 2005). Dans l'orthographe pratique, le ton mi-haut n'est le plus souvent pas noté sur les mots courts (Idiatov 2005) ; la notation de chaque ton est à fixer formellement par le comité.",
     "Séparer ou lier les mots composés est une vraie difficulté orthographique ; Idiatov propose des critères explicites, à adopter ou adapter par le comité.",
-    "Même architecture mandé-sud que le dan ; les détails propres au toura sont à établir à partir de Bearth (1971, 1983) et Idiatov (2008) avant la rédaction des unités de grammaire.",
+    "Même architecture mandé-sud que le dan ; les détails propres au toura sont à établir à partir de Bearth (1969, 1971, 1986) et Idiatov (2005) avant la rédaction des unités de grammaire.",
 ]
 
 contenus = [
@@ -67,29 +67,32 @@ methodes = [
 ]
 
 biblio = [
-    "Bearth, Thomas. 1968. <i>Étude instrumentale des tons du toura (Côte d'Ivoire)</i>.",
-    "Bearth, Thomas. 1971. <i>L'énoncé toura (Côte d'Ivoire)</i>. Norman : Summer Institute of Linguistics.",
-    "Bearth, Thomas. 1983. <i>Le toura : esquisse grammaticale</i>. Abidjan : SIL.",
+    "Bearth, Thomas &amp; Zemp, Hugo. 1967. The phonology of Dan (Santa). <i>Journal of African Languages</i> 6(1), 9-29.",
+    "Bearth, Thomas. 1968. Étude instrumentale des tons du toura (Côte d'Ivoire). <i>Cahiers Ferdinand de Saussure</i> 24, 45-58.",
+    "Bearth, Thomas. 1969. Phrase et discours en toura. <i>Cahiers Ferdinand de Saussure</i> 25, 29-45.",
+    "Bearth, Thomas. 1971. <i>L'énoncé toura (Côte d'Ivoire)</i>. Summer Institute of Linguistics Publications in Linguistics 30. Norman : SIL / University of Oklahoma.",
+    "Bearth, Thomas. 1986. <i>L'articulation du temps et de l'aspect dans le discours toura</i>. Berne : Peter Lang.",
     "Cepeda, N. J., et al. 2006. Distributed practice in verbal recall tasks. <i>Psychological Bulletin</i> 132(3).",
     "Comrie, B., Haspelmath, M. &amp; Bickel, B. 2008. <i>The Leipzig Glossing Rules</i>.",
     "Conseil de l'Europe. 2001. <i>Cadre européen commun de référence pour les langues</i> ; 2020. <i>Volume complémentaire</i>.",
     "Cooper, Robert L. 1989. <i>Language Planning and Social Change</i>. Cambridge University Press.",
-    "Halaoui, N., et al. 1983. <i>Atlas des langues mandé-sud de Côte d'Ivoire</i>. Abidjan : ILA / ACCT.",
+    "Halaoui, Nazam, Tera, Kalilou &amp; Trabi, Monique. 1983. <i>Atlas des langues mandé-sud de Côte d'Ivoire</i>. Paris : Agence de coopération culturelle et technique.",
     "Haugen, Einar. 1972. <i>The Ecology of Language</i>. Stanford University Press.",
-    "Himmelmann, Nikolaus P. 1998. Documentary and descriptive linguistics. <i>Linguistics</i> 36.",
+    "Himmelmann, Nikolaus P. 1998. Documentary and descriptive linguistics. <i>Linguistics</i> 36(1), 161-195.",
     "Hinton, Leanne. 2002. <i>How to Keep Your Language Alive</i>. Heyday.",
-    "Idiatov, Dmitry. 2008. <i>Dictionnaire toura-français</i>.",
-    "Idiatov, Dmitry. La détermination des limites des mots : l'exemple de l'orthographe toura. <i>Mandenkan</i> 41.",
-    "Idiatov, Dmitry. 2017. Mande languages. Introduction (HAL halshs-01481642).",
-    "Khachaturyan, Maria. 2021. A typological portrait of Mano, Southern Mande. <i>Linguistic Typology</i>.",
+    "Idiatov, Dmitry. 2005. La détermination des limites de mots : l'exemple de l'orthographe toura. <i>Mandenkan</i> 41, 29-39.",
+    "Idiatov, Dmitry. s. d. <i>Dictionnaire toura-français</i>. Manuscrit.",
+    "Idiatov, Dmitry. 2017. Mande languages. In Mark Aronoff (dir.), <i>Oxford Bibliographies in Linguistics</i>. Oxford University Press.",
+    "Khachaturyan, Maria. 2021. A typological portrait of Mano, Southern Mande. <i>Linguistic Typology</i>. DOI 10.1515/lingty-2020-2050.",
     "Nation, Paul. 2007. The Four Strands. <i>Innovation in Language Learning and Teaching</i> 1(1), 2-13.",
     "Pimsleur, Paul. 1967. A memory schedule. <i>The Modern Language Journal</i> 51(2).",
     "Roediger, H. L. &amp; Karpicke, J. D. 2006. Test-enhanced learning. <i>Psychological Science</i> 17(3).",
     "Sakai, M. &amp; Moorman, C. 2018. Can perception training improve the production of second language phonemes? <i>Applied Psycholinguistics</i> 39(1).",
     "UNESCO, groupe d'experts ad hoc. 2003. <i>Language Vitality and Endangerment</i>.",
-    "Vydrin, Valentin. 2016. Tonal inflection in Mande languages: The cases of Bamana and Dan-Gwɛɛtaa. <i>Tone and Inflection</i>.",
+    "Vydrin, Valentin. 2016. Tonal inflection in Mande languages: The cases of Bamana and Dan-Gwɛɛtaa. In Enrique L. Palancar &amp; Jean Léo Léonard (dir.), <i>Tone and Inflection</i>, 83-106. Berlin : De Gruyter Mouton.",
     "Vydrin, Valentin. 2021. Esquisse de grammaire du dan de l'Est (dialecte de Gouèta). <i>Mandenkan</i> 64, 3-80.",
-    "Vydrin, Valentin &amp; Mongnan, Alphonse. 2008. Dictionnaire dan-français (dan de l'Est), avec une esquisse de grammaire.",
+    "Vydrin, Valentin. 2021. Dictionnaire dan de l'Est-français, suivi d'un index français-dan (2<sup>e</sup> édition). <i>Mandenkan</i> 65.",
+    "Vydrine, Valentin &amp; Mongnan Alphonse Kességbeu. 2008. <i>Dictionnaire dan-français (dan de l'Est), avec une esquisse de grammaire du dan de l'Est et un index français-dan</i>. Saint-Pétersbourg : Nestor-Istoria.",
     "Wang, Y., Spence, M. M., Jongman, A. &amp; Sereno, J. A. 1999. Training American listeners to perceive Mandarin tones. <i>JASA</i> 106(6).",
 ]
 
@@ -307,7 +310,7 @@ footer {{ font-size: 0.85rem; color: var(--texte-att); border-top: 1px solid var
     <tbody>{dan_html}</tbody>
   </table></div>
   <h3>Toura (wan)</h3>
-  <p class="source">Bearth (1968, 1971, 1983) ; Idiatov (2008 ; <i>Mandenkan</i> 41).</p>
+  <p class="source">Bearth (1968, 1969, 1971, 1986) ; Idiatov (2005, <i>Mandenkan</i> 41).</p>
   <ul class="points">{toura_html}</ul>
   <h3>Ce que les deux langues ont en commun</h3>
   <p>Le mandé-sud partage un ordre des constituants rigide S–Aux–O–V–X, des pronoms qui fusionnent la personne et l'aspect, une distinction aliénable/inaliénable, des postpositions, des idéophones, des constructions en chaîne et des marques de focalisation (Khachaturyan 2021 ; Idiatov 2017). Le même squelette de programme sert donc au dan et au toura, et servira au gouro ; seul le contenu de chaque unité change.</p>
