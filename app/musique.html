@@ -9,13 +9,13 @@
 <link rel="icon" type="image/png" href="icones/favicon-48.png">
 <link rel="apple-touch-icon" href="icones/apple-touch-icon.png">
 <meta name="apple-mobile-web-app-title" content="MinDéWoo">
-<script type="module" src="pwa.js?v=8"></script>
+<script type="module" src="pwa.js?v=10"></script>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,500;9..144,600;9..144,700&family=Noto+Sans:wght@400;500;700&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="../css/tokens.css">
 <link rel="stylesheet" href="../css/patterns.css">
-<link rel="stylesheet" href="../css/components.css?v=8">
+<link rel="stylesheet" href="../css/components.css?v=10">
 <style>
   :focus-visible { outline: 3px solid var(--braise); outline-offset: 2px; }
   .entete { display: flex; align-items: center; gap: var(--espace-3); padding: var(--espace-4) var(--espace-5); max-width: 720px; margin: 0 auto; }
@@ -189,9 +189,9 @@
 </main>
 
 <script type="module">
-  import { LANGUES, langueChoisie, lexique, esc, noterActivite } from './donnees.js?v=8';
-  import { RYTHMES, NOTES, creerAccompagnement } from './studio-rythme.js?v=8';
-  import { FORMATS, clipPossible, fabriquerClip } from './studio-clip.js?v=8';
+  import { LANGUES, langueChoisie, lexique, esc, noterActivite } from './donnees.js?v=10';
+  import { RYTHMES, NOTES, creerAccompagnement } from './studio-rythme.js?v=10';
+  import { FORMATS, clipPossible, fabriquerClip } from './studio-clip.js?v=10';
 
   const langue = langueChoisie();
   const L = LANGUES[langue];
@@ -277,7 +277,7 @@
   let blobChanson = null;
   let enregistrement = null; let flux = null; let sourceMicro = null; let morceaux = []; let debut = 0; let horloge = null; let urlChanson = null;
   const duree = (s) => `${Math.floor(s / 60)}:${String(Math.floor(s % 60)).padStart(2, '0')}`;
-  const formats = ['audio/webm;codecs=opus', 'audio/ogg;codecs=opus', 'audio/mp4', 'audio/webm'];
+  const formats = ['audio/mp4;codecs=mp4a.40.2', 'audio/mp4', 'audio/webm;codecs=opus', 'audio/ogg;codecs=opus', 'audio/webm']; // M4A d'abord : se partage partout
   const extension = (mime) => (mime.includes('mp4') ? 'm4a' : mime.includes('ogg') ? 'ogg' : 'webm');
 
   function terminer() {

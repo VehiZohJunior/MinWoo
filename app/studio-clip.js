@@ -96,7 +96,8 @@ export async function fabriquerClip({ canvas, audioBlob, lignes, traductions = [
   source.connect(dest); source.connect(actx.destination);
   const flux = canvas.captureStream(30);
   dest.stream.getAudioTracks().forEach((p) => flux.addTrack(p));
-  const types = ['video/webm;codecs=vp9,opus', 'video/webm;codecs=vp8,opus', 'video/webm', 'video/mp4'];
+  // MP4 d'abord : lisible partout (WhatsApp, téléphones, télévisions) et avec sa durée ; WebM en secours.
+  const types = ['video/mp4;codecs=avc1.42E01E,mp4a.40.2', 'video/mp4', 'video/webm;codecs=vp9,opus', 'video/webm;codecs=vp8,opus', 'video/webm'];
   const type = types.find((t) => MediaRecorder.isTypeSupported(t)) || '';
   const rec = new MediaRecorder(flux, { ...(type ? { mimeType: type } : {}), videoBitsPerSecond: 2500000 });
   const morceaux = [];
