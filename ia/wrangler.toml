@@ -1,0 +1,9 @@
+# MinDéWoo — Worker IA (plan Workers Free : aucune carte, 10 000 neurones Workers AI par jour).
+# Mise en ligne : depuis ce dossier, `npx --yes wrangler@4.168.0 deploy`
+name = "mindewoo-ia"
+main = "worker.js"
+compatibility_date = "2025-11-01"
+workers_dev = true
+
+[ai]
+binding = "AI"

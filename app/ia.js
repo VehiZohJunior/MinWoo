@@ -1,0 +1,43 @@
+// MinDéWoo — Appels au service IA (Worker Cloudflare « mindewoo-ia », allocation gratuite quotidienne).
+// L'IA aide seulement en FRANÇAIS et pour des images : elle n'écrit jamais dans les langues locales.
+
+export const IA_URL = 'https://mindewoo-ia.classos-api.workers.dev';
+
+async function appeler(chemin, donnees) {
+  if (!navigator.onLine) throw new Error("L'aide de l'IA a besoin d'une connexion Internet.");
+  let r;
+  try {
+    r = await fetch(`${IA_URL}${chemin}`, { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify(donnees) });
+  } catch {
+    throw new Error("Le service IA est injoignable. Vérifiez la connexion, puis réessayez.");
+  }
+  if (!r.ok) {
+    let message = "L'IA n'a pas pu répondre. Réessayez dans un moment.";
+    try { const j = await r.json(); if (j.erreur) message = j.erreur; } catch { /* réponse non lisible */ }
+    throw new Error(message);
+  }
+  return r;
+}
+
+// genre : 'chanson' ou 'scenario'. Renvoie un texte en français.
+export async function aideEcriture({ genre, theme, ambiance, idees, texte, langue }) {
+  const r = await appeler('/ecrire', { genre, theme, ambiance, idees, texte, langue });
+  const j = await r.json();
+  if (!j.texte) throw new Error("L'IA n'a rien proposé cette fois. Reformulez votre idée et réessayez.");
+  return j.texte;
+}
+
+// Renvoie une image (Blob JPEG, carrée) créée à partir d'une description.
+export async function creerImage(description) {
+  const r = await appeler('/image', { description });
+  return r.blob();
+}
+
+// Petit affichage du texte de l'IA (titres « #### » rendus lisibles, sans HTML injecté).
+export function texteLisible(texte) {
+  const esc = (s) => s.replace(/[&<>"']/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
+  return esc(texte)
+    .replace(/^#{1,6}\s*(.+)$/gm, '<b class="ia-titre">$1</b>')
+    .replace(/\*\*(.+?)\*\*/g, '<b>$1</b>')
+    .replace(/\n/g, '<br>');
+}

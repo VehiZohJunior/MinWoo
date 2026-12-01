@@ -8,3 +8,6 @@ build/
 
 # Photos de référence (personnes réelles) : gardées sur ce PC uniquement, jamais publiées
 references/prive/
+
+# Cache local de Wrangler (contient le nom du compte Cloudflare) : jamais publié
+.wrangler/

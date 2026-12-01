@@ -9,13 +9,13 @@
 <link rel="icon" type="image/png" href="icones/favicon-48.png">
 <link rel="apple-touch-icon" href="icones/apple-touch-icon.png">
 <meta name="apple-mobile-web-app-title" content="MinDéWoo">
-<script type="module" src="pwa.js?v=10"></script>
+<script type="module" src="pwa.js?v=11"></script>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,500;9..144,600;9..144,700&family=Noto+Sans:wght@400;500;700&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="../css/tokens.css">
 <link rel="stylesheet" href="../css/patterns.css">
-<link rel="stylesheet" href="../css/components.css?v=10">
+<link rel="stylesheet" href="../css/components.css?v=11">
 <style>
   :focus-visible { outline: 3px solid var(--braise); outline-offset: 2px; }
   .entete { display: flex; align-items: center; gap: var(--espace-3); padding: var(--espace-4) var(--espace-5); max-width: 760px; margin: 0 auto; }
@@ -56,6 +56,11 @@
   .apercu-film { display: block; width: 100%; max-height: 60vh; object-fit: contain; background: var(--encre); border-radius: var(--rayon-md); margin-top: var(--espace-4); }
   .barre-progres { height: 8px; border-radius: var(--rayon-full); background: var(--surface); margin-top: var(--espace-3); overflow: hidden; }
   .barre-progres div { height: 100%; width: 0; background: var(--braise); transition: width 0.3s linear; }
+  .aide-ia { margin-top: var(--espace-4); border: 1.5px dashed var(--bordure); border-radius: var(--rayon-lg); padding: var(--espace-3) var(--espace-4); }
+  .aide-ia[open] { border-style: solid; background: var(--surface); }
+  .aide-ia summary { cursor: pointer; font-weight: 700; color: var(--braise); }
+  .proposition-ia { margin-top: var(--espace-3); padding: var(--espace-4); border-radius: var(--rayon-md); background: var(--surface-elevee); border-left: 4px solid var(--or-parure); font-size: var(--taille-sm); line-height: 1.7; max-height: 420px; overflow-y: auto; }
+  .proposition-ia .ia-titre { display: block; margin-top: var(--espace-2); font-family: var(--police-titres); font-size: var(--taille-base); }
   .note { font-size: var(--taille-xs); color: var(--texte-att); margin-top: var(--espace-3); }
 </style>
 </head>
@@ -79,6 +84,18 @@
     </div>
     <label for="resume">L'histoire en quelques mots (en français)</label>
     <textarea id="resume" rows="3" maxlength="600"></textarea>
+    <details class="aide-ia">
+      <summary>Besoin d'idées ? Demander un scénario à l'IA (en français)</summary>
+      <p class="aide">L'IA propose des scènes et des répliques <b>en français</b>. Elle n'écrit jamais dans la langue locale :
+      ce sont des personnes qui parlent la langue qui diront les répliques.</p>
+      <label for="iaPersos">Les personnages (facultatif)</label>
+      <input id="iaPersos" maxlength="300" placeholder="ex. : une grand-mère, son petit-fils revenu d'Abidjan">
+      <label for="iaAmbiance">Ambiance</label>
+      <input id="iaAmbiance" maxlength="120" placeholder="ex. : drôle, émouvant">
+      <div class="rangee"><button class="btn btn-secondaire" type="button" id="iaProposer">Proposer un scénario</button></div>
+      <p class="aide" id="iaEtat" aria-live="polite"></p>
+      <div class="proposition-ia" id="iaResultat" hidden></div>
+    </details>
   </section>
 
   <section class="etape" aria-labelledby="t2">
@@ -109,13 +126,14 @@
       <video id="video" controls playsinline class="apercu-film"></video>
       <div class="rangee"><a class="btn btn-primaire" id="telecharger" download>Télécharger le film</a></div>
     </div>
-    <p class="note">Bientôt : des images de décor créées par l'IA à partir de votre description. Les dialogues dans la langue resteront toujours dits par des personnes.</p>
+    <p class="note">Les images de l'IA et ses propositions restent sur votre téléphone. Les dialogues dans la langue sont toujours dits par des personnes.</p>
   </section>
 </main>
 
 <script type="module">
-  import { LANGUES, langueChoisie, esc, noterActivite } from './donnees.js?v=10';
-  import { boite, fabriquerFilm, FORMATS_FILM, DECORS, COULEURS_PERSO, dureeSansVoix } from './studio-film.js?v=10';
+  import { LANGUES, langueChoisie, esc, noterActivite } from './donnees.js?v=11';
+  import { boite, fabriquerFilm, FORMATS_FILM, DECORS, COULEURS_PERSO, dureeSansVoix } from './studio-film.js?v=11';
+  import { aideEcriture, creerImage, texteLisible } from './ia.js?v=11';
 
   const langue = langueChoisie();
   const L = LANGUES[langue];
@@ -189,6 +207,12 @@
             <div class="rangee" style="margin-top:0"><button class="btn btn-secondaire btn-petit" type="button" data-photo>${pl.photo ? 'Changer la photo' : 'Choisir une photo'}</button>
             ${pl.photo ? '<button class="lien-discret" type="button" data-sans-photo>Retirer</button>' : ''}</div></div>
         </div>
+        <label>Ou une image créée par l'IA : décrivez-la</label>
+        <div class="rangee" style="margin-top:0">
+          <input data-champ="descriptionImage" value="${esc(pl.descriptionImage || '')}" maxlength="400" placeholder="ex. : un marché animé, le matin" style="flex:1 1 220px">
+          <button class="btn btn-secondaire btn-petit" type="button" data-image-ia>Créer l'image</button>
+        </div>
+        <p class="aide" data-etat-ia style="margin:6px 0 0"></p>
         ${pl.photo ? `<img class="vignette" data-vignette="${pl.id}" alt="Photo de la scène ${p + 1}">` : ''}
         ${pl.repliques.map((r, k) => `
           <div class="replique" data-rep="${k}" style="border-left-color:var(${(projet.personnages[r.perso] || {}).couleur || '--bordure'})">
@@ -235,6 +259,17 @@
     if (t.closest('[data-retirer-rep]')) { const pl = planDe(t); const k = Number(t.closest('[data-rep]').dataset.rep); boite.effacer(pl.repliques[k].id); pl.repliques.splice(k, 1); sauver(); dessinerPlans(); return; }
     if (t.closest('[data-sans-voix]')) { const r = repDe(t); await boite.effacer(r.id); delete urls[r.id]; r.voix = false; r.duree = 0; sauver(); dessinerPlans(); return; }
     if (t.closest('[data-sans-photo]')) { const pl = planDe(t); await boite.effacer(pl.id); delete urls[pl.id]; pl.photo = false; sauver(); dessinerPlans(); return; }
+    if (t.closest('[data-image-ia]')) {
+      const pl = planDe(t); const bouton = t.closest('[data-image-ia]'); const etat = t.closest('[data-plan]').querySelector('[data-etat-ia]');
+      const description = (pl.descriptionImage || pl.lieu || '').trim();
+      if (!description) { etat.textContent = "Décrivez d'abord l'image souhaitée."; return; }
+      bouton.disabled = true; etat.textContent = "L'IA dessine… (environ 10 secondes)";
+      try {
+        const blob = await creerImage(description);
+        await boite.ecrire(pl.id, blob); delete urls[pl.id]; pl.photo = true; sauver(); dessinerPlans();
+      } catch (err) { etat.textContent = err.message; bouton.disabled = false; }
+      return;
+    }
     if (t.closest('[data-photo]')) {
       const pl = planDe(t);
       const choix = Object.assign(document.createElement('input'), { type: 'file', accept: 'image/*' });
@@ -314,6 +349,21 @@
     } finally { $('fabriquer').disabled = false; }
   };
   if (!peutFilmer) { $('fabriquer').disabled = true; $('resumeFilm').textContent = 'Ce navigateur ne sait pas fabriquer de vidéo. Utilisez Chrome ou Firefox récents.'; }
+
+
+  // --- Aide de l'IA pour le scénario (français uniquement) ---
+  $('iaProposer').onclick = async () => {
+    if (!$('resume').value.trim() && !$('titreFilm').value.trim()) { $('iaEtat').textContent = "Écrivez d'abord un titre ou l'histoire en quelques mots."; return; }
+    $('iaProposer').disabled = true; $('iaEtat').textContent = "L'IA réfléchit… (quelques secondes)";
+    try {
+      const texte = await aideEcriture({
+        genre: 'scenario', theme: [$('titreFilm').value, $('resume').value].filter(Boolean).join(' — '),
+        ambiance: $('iaAmbiance').value, idees: $('iaPersos').value || projet.personnages.map((p) => p.nom).join(', '), langue,
+      });
+      $('iaResultat').innerHTML = texteLisible(texte); $('iaResultat').hidden = false;
+      $('iaEtat').textContent = "Proposition de l'IA : inspirez-vous-en pour vos scènes et vos sous-titres.";
+    } catch (e) { $('iaEtat').textContent = e.message; } finally { $('iaProposer').disabled = false; }
+  };
 
   dessinerPersos();
   dessinerPlans();

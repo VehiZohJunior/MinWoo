@@ -9,13 +9,13 @@
 <link rel="icon" type="image/png" href="icones/favicon-48.png">
 <link rel="apple-touch-icon" href="icones/apple-touch-icon.png">
 <meta name="apple-mobile-web-app-title" content="MinDéWoo">
-<script type="module" src="pwa.js?v=10"></script>
+<script type="module" src="pwa.js?v=11"></script>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,500;9..144,600;9..144,700&family=Noto+Sans:wght@400;500;700&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="../css/tokens.css">
 <link rel="stylesheet" href="../css/patterns.css">
-<link rel="stylesheet" href="../css/components.css?v=10">
+<link rel="stylesheet" href="../css/components.css?v=11">
 <style>
   :focus-visible { outline: 3px solid var(--braise); outline-offset: 2px; }
   .entete { display: flex; align-items: center; gap: var(--espace-3); padding: var(--espace-4) var(--espace-5); max-width: 720px; margin: 0 auto; }
@@ -39,6 +39,14 @@
   .mots { display: flex; flex-wrap: wrap; gap: 6px; margin-top: var(--espace-2); }
   .mots button { font: inherit; font-size: var(--taille-sm); padding: 6px 12px; border-radius: var(--rayon-full); border: 1.5px solid var(--bordure); background: var(--surface); color: var(--texte); cursor: pointer; }
   .mots button:hover { border-color: var(--braise); }
+  .aide-ia { margin-top: var(--espace-4); border: 1.5px dashed var(--bordure); border-radius: var(--rayon-lg); padding: var(--espace-3) var(--espace-4); }
+  .aide-ia[open] { border-style: solid; background: var(--surface); }
+  .aide-ia summary { cursor: pointer; font-weight: 700; color: var(--braise); }
+  .proposition-ia { margin-top: var(--espace-3); padding: var(--espace-4); border-radius: var(--rayon-md); background: var(--surface-elevee); border-left: 4px solid var(--or-parure); font-size: var(--taille-sm); line-height: 1.7; max-height: 360px; overflow-y: auto; }
+  .proposition-ia .ia-titre { display: block; margin-top: var(--espace-2); font-family: var(--police-titres); font-size: var(--taille-base); }
+  .vignettes-ia { display: grid; grid-template-columns: repeat(auto-fill, minmax(90px, 1fr)); gap: var(--espace-2); margin-top: var(--espace-3); }
+  .vignettes-ia img { width: 100%; aspect-ratio: 1; object-fit: cover; border-radius: var(--rayon-sm); }
+  .btn-petit { padding: 8px 14px; font-size: var(--taille-sm); }
   .note-ia { margin-top: var(--espace-3); font-size: var(--taille-xs); color: var(--texte-att); border-top: 1px dashed var(--bordure); padding-top: var(--espace-3); }
 
   .choix-rythme { display: grid; grid-template-columns: repeat(auto-fill, minmax(140px, 1fr)); gap: var(--espace-2); }
@@ -97,8 +105,23 @@
         <textarea id="traduction" rows="9"></textarea></div>
     </div>
     <div id="motsValides"></div>
-    <p class="note-ia">Bientôt : une aide de l'IA, en français, pour trouver des idées, construire les couplets et le refrain, et des images pour le clip.
-    La version dans la langue restera toujours celle d'un locuteur.</p>
+    <details class="aide-ia">
+      <summary>Besoin d'idées ? Demander de l'aide à l'IA (en français)</summary>
+      <p class="aide">L'IA propose un texte <b>en français</b> : titre, couplets, refrain. Elle n'écrit jamais dans la langue locale :
+      c'est une personne qui parle la langue qui fera la version chantée.</p>
+      <label for="iaTheme">De quoi parle la chanson ?</label>
+      <input id="iaTheme" maxlength="300" placeholder="ex. : le retour au village après des années en ville">
+      <div class="grille-2">
+        <div><label for="iaAmbiance">Ambiance</label><input id="iaAmbiance" maxlength="120" placeholder="ex. : douce, joyeuse, nostalgique"></div>
+        <div><label for="iaIdees">Idées à garder (facultatif)</label><input id="iaIdees" maxlength="400"></div>
+      </div>
+      <div class="rangee"><button class="btn btn-secondaire" type="button" id="iaProposer">Proposer un texte en français</button></div>
+      <p class="aide" id="iaEtat" aria-live="polite"></p>
+      <div class="proposition-ia" id="iaResultat" hidden></div>
+      <div class="rangee" id="iaActions" hidden>
+        <button class="btn btn-primaire" type="button" id="iaUtiliser">Mettre ce texte dans « Traduction en français »</button>
+      </div>
+    </details>
   </section>
 
   <section class="etape" aria-labelledby="t2">
@@ -153,9 +176,17 @@
       <div class="choix-rythme" role="group" aria-label="Fond du clip">
         <button type="button" data-fond="pagne" aria-pressed="true">Pagne MinDéWoo animé</button>
         <button type="button" data-fond="photos" aria-pressed="false">Mes photos</button>
+        <button type="button" data-fond="ia" aria-pressed="false">Images créées par l'IA</button>
       </div>
       <input id="fichiersPhotos" type="file" accept="image/*" multiple hidden>
       <p class="aide" id="etatPhotos" style="margin-top:var(--espace-2)"></p>
+      <div id="zoneImagesIa" hidden>
+        <label for="iaDescription">Décrivez une image (en français)</label>
+        <input id="iaDescription" maxlength="400" placeholder="ex. : une cour de village au coucher du soleil">
+        <div class="rangee" style="margin-top:var(--espace-2)"><button class="btn btn-secondaire btn-petit" type="button" id="iaImage">Créer l'image</button>
+          <span class="aide" id="iaImageEtat" style="margin:0" aria-live="polite"></span></div>
+        <div class="vignettes-ia" id="vignettesIa"></div>
+      </div>
 
       <label for="formatClip">Format</label>
       <select id="formatClip"></select>
@@ -189,9 +220,10 @@
 </main>
 
 <script type="module">
-  import { LANGUES, langueChoisie, lexique, esc, noterActivite } from './donnees.js?v=10';
-  import { RYTHMES, NOTES, creerAccompagnement } from './studio-rythme.js?v=10';
-  import { FORMATS, clipPossible, fabriquerClip } from './studio-clip.js?v=10';
+  import { LANGUES, langueChoisie, lexique, esc, noterActivite } from './donnees.js?v=11';
+  import { RYTHMES, NOTES, creerAccompagnement } from './studio-rythme.js?v=11';
+  import { FORMATS, clipPossible, fabriquerClip } from './studio-clip.js?v=11';
+  import { aideEcriture, creerImage, texteLisible } from './ia.js?v=11';
 
   const langue = langueChoisie();
   const L = LANGUES[langue];
@@ -354,10 +386,50 @@
     b.onclick = () => {
       fond = b.dataset.fond;
       document.querySelectorAll('[data-fond]').forEach((x) => x.setAttribute('aria-pressed', String(x === b)));
+      $('zoneImagesIa').hidden = fond !== 'ia';
       if (fond === 'photos') $('fichiersPhotos').click();
       else $('etatPhotos').textContent = '';
     };
   });
+
+  // --- Images du clip créées par l'IA (jusqu'à 6 ; elles restent sur l'appareil) ---
+  const imagesIa = [];
+  $('iaImage').onclick = async () => {
+    const description = $('iaDescription').value.trim();
+    if (!description) { $('iaImageEtat').textContent = "Décrivez d'abord l'image souhaitée."; return; }
+    if (imagesIa.length >= 6) { $('iaImageEtat').textContent = '6 images au maximum pour un clip.'; return; }
+    $('iaImage').disabled = true; $('iaImageEtat').textContent = "L'IA dessine… (environ 10 secondes)";
+    try {
+      const blob = await creerImage(description);
+      imagesIa.push(await createImageBitmap(blob));
+      const img = document.createElement('img'); img.src = URL.createObjectURL(blob); img.alt = description;
+      $('vignettesIa').append(img);
+      $('iaImageEtat').textContent = `${imagesIa.length} image${imagesIa.length > 1 ? 's' : ''} prête${imagesIa.length > 1 ? 's' : ''}. Ajoutez-en d'autres ou fabriquez le clip.`;
+      $('iaDescription').value = '';
+    } catch (e) { $('iaImageEtat').textContent = e.message; } finally { $('iaImage').disabled = false; }
+  };
+
+  // --- Aide à l'écriture (français uniquement) ---
+  let propositionIa = '';
+  $('iaProposer').onclick = async () => {
+    if (!$('iaTheme').value.trim()) { $('iaEtat').textContent = "Dites d'abord de quoi parle la chanson."; return; }
+    $('iaProposer').disabled = true; $('iaEtat').textContent = "L'IA réfléchit… (quelques secondes)";
+    try {
+      propositionIa = await aideEcriture({
+        genre: 'chanson', theme: $('iaTheme').value, ambiance: $('iaAmbiance').value, idees: $('iaIdees').value,
+        texte: $('traduction').value, langue,
+      });
+      $('iaResultat').innerHTML = texteLisible(propositionIa); $('iaResultat').hidden = false; $('iaActions').hidden = false;
+      $('iaEtat').textContent = 'Proposition de l\'IA, à adapter librement :';
+    } catch (e) { $('iaEtat').textContent = e.message; } finally { $('iaProposer').disabled = false; }
+  };
+  $('iaUtiliser').onclick = () => {
+    // Seulement les vers (sans les titres « #### » ni les idées d'images).
+    const vers = propositionIa.split('\n').filter((l) => l.trim() && !/^#|^\d+\.|^\*\*|idées|clip|traduire|chanter/i.test(l.trim())).map((l) => l.replace(/^["«»\s]+|["«»\s]+$/g, ''));
+    $('traduction').value = vers.join('\n'); $('traduction').dispatchEvent(new Event('input'));
+    $('iaEtat').textContent = 'Texte placé dans « Traduction en français ». Une personne qui parle la langue peut maintenant écrire les paroles.';
+    $('traduction').scrollIntoView({ behavior: 'smooth', block: 'center' });
+  };
   $('fichiersPhotos').onchange = async () => {
     const fichiers = [...$('fichiersPhotos').files].slice(0, 12);
     photos = [];
@@ -414,7 +486,7 @@
       const { blob, type } = await fabriquerClip({
         canvas: $('toile'), audioBlob: son, lignes, traductions: lignesTraduction(), temps: tempsCales,
         titre: $('titreChanson').value.trim(), langueTexte: `En ${L.nom.toLowerCase()}`,
-        images: fond === 'photos' ? photos : [], format: $('formatClip').value,
+        images: fond === 'photos' ? photos : fond === 'ia' ? imagesIa : [], format: $('formatClip').value,
         surProgres: (p) => { $('progres').style.width = `${Math.round(p * 100)}%`; },
       });
       if (urlClip) URL.revokeObjectURL(urlClip);
