@@ -22,7 +22,7 @@ Un premier jet de palette a été jugé "trop générique" par le fondateur car 
 
 Fichiers sources : `css/tokens.css` (couleurs, typographie, espacements, ombres, mouvement), `css/patterns.css` (motifs génératifs), `css/components.css` (composants de base).
 
-Palette complète et mesures d'origine (photos de référence) : `references/analysis.md`.
+Palette complète et mesures d'origine : `references/analysis.md`. Les 8 photos de référence (personnes réelles) et `palette-preview.html` sont gardées sur le PC seulement, dans `references/prive/` (ignoré par git) : ne jamais les republier.
 
 **Ne jamais coder une couleur en dur** — toujours passer par les variables CSS (`var(--braise)`, etc.), y compris dans un nouveau composant.
 
@@ -30,7 +30,7 @@ Palette complète et mesures d'origine (photos de référence) : `references/ana
 
 - **Titres** : Fraunces (Google Fonts, variable) — courbes "wonky" qui évoquent le tissage sans jamais citer un motif littéral.
 - **Texte courant, UI, contenu linguistique** : Noto Sans — choisie spécifiquement pour sa couverture Unicode quasi-totale (tons, voyelles ouvertes ɛ/ɔ, ŋ, diacritiques combinés). Ne jamais utiliser une autre police pour du contenu en langue Yacouba/Toura/Gouro sans vérifier sa couverture IPA au préalable.
-- Clash Display et Space Grotesk ont été testés (voir `references/palette-preview.html`) mais écartés du système actif : couverture diacritique incertaine (Clash Display) et système à 2 familles suffisant pour la performance mobile visée.
+- Clash Display et Space Grotesk ont été testés (voir `references/prive/palette-preview.html`, sur le PC seulement) mais écartés du système actif : couverture diacritique incertaine (Clash Display) et système à 2 familles suffisant pour la performance mobile visée.
 
 ## Motifs génératifs (jamais de photo)
 

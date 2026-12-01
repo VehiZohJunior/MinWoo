@@ -4,7 +4,8 @@ No external deps beyond Pillow (already installed). Run: python extract_colors.p
 import os
 from PIL import Image
 
-REF_DIR = os.path.dirname(os.path.abspath(__file__))
+# Les photos (personnes réelles) sont gardées hors de GitHub, dans references/prive/ (dossier ignoré par git).
+REF_DIR = os.path.join(os.path.dirname(os.path.abspath(__file__)), "prive")
 # Crop boxes (left, top, right, bottom) targeting fabric/torso regions,
 # avoiding faces, skin, sky and background walls/foliage as much as possible.
 IMAGES = {
