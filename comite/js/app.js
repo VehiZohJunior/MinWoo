@@ -8,6 +8,7 @@ import {
   esc, nfc, $, $$, options, dateFr, duree, sansVides,
 } from './outils.js';
 import { TYPES, MODELES } from './types.js';
+import { activerDictee } from './dictee.js';
 
 const params = new URLSearchParams(location.search);
 const estLocal = ['localhost', '127.0.0.1'].includes(location.hostname);
@@ -833,6 +834,7 @@ async function vueExport() {
 
 // ---------------------------------------------------------------- Démarrage
 if (MODE_APERCU) document.body.classList.add('mode-apercu');
+activerDictee();
 window.addEventListener('hashchange', router);
 S.surConnexion(async (u) => {
   etat.utilisateur = u;
