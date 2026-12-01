@@ -1,0 +1,197 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>MinDéWoo — Espace chercheurs</title>
+<meta name="description" content="Corpus documenté du yacouba (dan) et du toura : méthode de collecte, données validées téléchargeables (JSON, tableur), modèle de données, citation et conditions de réutilisation.">
+<link rel="icon" type="image/png" href="app/icones/favicon-48.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,500;9..144,600;9..144,700&family=Noto+Sans:wght@400;500;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="css/tokens.css">
+<link rel="stylesheet" href="css/patterns.css">
+<link rel="stylesheet" href="css/components.css?v=11">
+<link rel="stylesheet" href="css/pages.css">
+<style>
+  .chiffres { display: grid; gap: var(--espace-3); grid-template-columns: repeat(auto-fit, minmax(150px, 1fr)); margin: var(--espace-4) 0; }
+  .chiffre { background: var(--surface-elevee); border: 1.5px solid var(--bordure); border-radius: var(--rayon-lg); padding: var(--espace-4); }
+  .chiffre b { display: block; font-family: var(--police-titres); font-size: var(--taille-2xl); line-height: 1.1; }
+  .chiffre span { font-size: var(--taille-sm); color: var(--texte-att); }
+  .telechargements { display: grid; gap: var(--espace-3); }
+  .ligne-donnee { display: flex; flex-wrap: wrap; gap: var(--espace-3); align-items: center; justify-content: space-between; padding: var(--espace-3) var(--espace-4); border: 1.5px solid var(--bordure); border-radius: var(--rayon-md); background: var(--surface-elevee); }
+  .ligne-donnee b { font-family: var(--police-titres); }
+  .ligne-donnee small { display: block; color: var(--texte-att); }
+  .ligne-donnee .actions { display: flex; flex-wrap: wrap; gap: var(--espace-2); }
+  .btn-petit { padding: 8px 14px; font-size: var(--taille-sm); }
+  .btn[aria-disabled="true"] { opacity: 0.45; pointer-events: none; }
+  pre.citation { white-space: pre-wrap; word-break: break-word; background: var(--encre); color: var(--coton); padding: var(--espace-4); border-radius: var(--rayon-md); font-size: var(--taille-sm); line-height: 1.6; }
+  .copier { margin-top: var(--espace-2); }
+  .biblio li { margin-bottom: 6px; font-size: var(--taille-sm); }
+</style>
+</head>
+<body>
+<header>
+  <div class="entete-page">
+    <a class="marque" href="./">MinDé<span class="accent">Woo</span></a>
+    <nav aria-label="Navigation"><a href="./">Accueil</a><a href="app/">Application</a><a href="chercheurs.html" aria-current="page">Chercheurs</a><a href="a-propos.html">À propos</a></nav>
+  </div>
+  <div class="motif-tisse" aria-hidden="true"></div>
+</header>
+
+<main class="prose">
+  <p class="surtitre">Espace chercheurs</p>
+  <h1>Un corpus documenté du yacouba (dan) et du toura</h1>
+  <p class="chapeau">Pour les enseignants-chercheurs, les laboratoires et les étudiants : comment les données sont recueillies,
+  ce qu'elles contiennent, et comment les télécharger et les citer.</p>
+
+  <h2>Méthode</h2>
+  <ul>
+    <li><b>Données primaires</b> : chaque entrée vient d'un locuteur (recueil direct ou enquête de terrain) ou d'une source publiée citée avec sa référence.</li>
+    <li><b>Métadonnées</b> : variété ou village, source, auteur de la saisie, auteur de la validation, dates. Pour chaque voix : pseudonyme, variété, consentement.</li>
+    <li><b>Notation</b> : forme orthographique avec tons notés, transcription API, schéma tonal explicite ; exemples présentés selon les règles de glose de Leipzig.</li>
+    <li><b>Double validation</b> : une fiche n'est publiée qu'après le visa d'un second membre du comité, travaillant sur la même langue. Cette règle est imposée par la base de données elle-même.</li>
+    <li><b>Éthique</b> : consentement éclairé de chaque locuteur ; pseudonyme par défaut ; droit de retrait ; textes réservés jamais publiés.</li>
+    <li><b>Aucune donnée générée</b> : l'IA n'est jamais utilisée pour produire des formes, des phrases ou des traductions dans les langues documentées.</li>
+  </ul>
+
+  <h2>État du corpus</h2>
+  <p id="etatCorpus">Chargement…</p>
+  <div class="chiffres" id="chiffres"></div>
+
+  <h2>Télécharger les données validées</h2>
+  <p>Les fichiers sont publiés tels qu'ils sont validés par le comité, au format JSON (conforme au modèle de données ci-dessous).
+  Le lexique est aussi proposé en tableur (CSV, ouvrable avec Excel ou LibreOffice).</p>
+  <div class="telechargements" id="telechargements"></div>
+
+  <h2>Modèle de données</h2>
+  <p>Le format de chaque type de fiche (entrée lexicale, point de grammaire, situation de communication, texte oral, fiche phonologique)
+  est décrit dans un schéma public : <a href="content/schema/modele-de-donnees.schema.json">modele-de-donnees.schema.json</a> (JSON Schema).
+  Le programme pédagogique et ses 54 unités sont publiés dans <a href="content/curriculum/programme.json">programme.json</a>,
+  et le <a href="docs/referentiel-comite.html">référentiel du comité</a> en donne une lecture complète.</p>
+
+  <h2>Citer MinDéWoo</h2>
+  <p>Merci de citer le corpus, et le locuteur quand vous reprenez un enregistrement (sous le nom qu'il a choisi).</p>
+  <pre class="citation" id="citation"></pre>
+  <button class="btn btn-secondaire btn-petit copier" type="button" data-copier="citation">Copier la citation</button>
+  <pre class="citation" id="bibtex"></pre>
+  <button class="btn btn-secondaire btn-petit copier" type="button" data-copier="bibtex">Copier en BibTeX</button>
+
+  <h2>Conditions de réutilisation</h2>
+  <div class="encadre"><p>Les données sont partagées pour l'apprentissage, la documentation et la recherche. Toute réutilisation doit citer MinDéWoo
+  et le locuteur, et rester non commerciale, sauf accord écrit. Les mots, textes et voix appartiennent d'abord aux communautés et aux locuteurs
+  qui les ont partagés : si une publication en fait un usage important, informez-en le comité.</p></div>
+  <p>Voir aussi les <a href="mentions-legales.html">mentions légales</a> et la <a href="confidentialite.html">politique de confidentialité</a>.</p>
+
+  <h2>Collaborer</h2>
+  <p>Le comité accueille volontiers les linguistes et les laboratoires : vérification de fiches, partage de données de terrain,
+  co-encadrement d'étudiants, exports adaptés à vos outils (par exemple ELAN ou FLEx) sur demande.
+  <a href="mailto:zohjunior@gmail.com?subject=Collaboration%20scientifique%20MinD%C3%A9Woo">Écrivez au comité</a>.</p>
+
+  <h2>Ouvrages de référence</h2>
+  <ul class="biblio">
+    <li>Bearth, Thomas. 1968. <i>Étude instrumentale des tons du toura (Côte d'Ivoire)</i>.</li>
+    <li>Bearth, Thomas. 1971. <i>L'énoncé toura (Côte d'Ivoire)</i>. Norman : Summer Institute of Linguistics.</li>
+    <li>Bearth, Thomas. 1983. <i>Le toura : esquisse grammaticale</i>. Abidjan : SIL.</li>
+    <li>Comrie, B., Haspelmath, M. & Bickel, B. 2008. <i>The Leipzig Glossing Rules</i>. Max Planck Institute for Evolutionary Anthropology.</li>
+    <li>Halaoui, N., et al. 1983. <i>Atlas des langues mandé-sud de Côte d'Ivoire</i>. Abidjan : ILA / ACCT.</li>
+    <li>Himmelmann, Nikolaus P. 1998. Documentary and descriptive linguistics. <i>Linguistics</i> 36.</li>
+    <li>Idiatov, Dmitry. 2008. <i>Dictionnaire toura-français</i>.</li>
+    <li>Idiatov, Dmitry. La détermination des limites des mots : l'exemple de l'orthographe toura. <i>Mandenkan</i> 41.</li>
+    <li>Idiatov, Dmitry. 2017. Mande languages. Introduction (prépublication HAL halshs-01481642).</li>
+    <li>Khachaturyan, Maria. 2021. A typological portrait of Mano, Southern Mande. <i>Linguistic Typology</i>.</li>
+    <li>Vydrin, Valentin. 2016. Tonal inflection in Mande languages: The cases of Bamana and Dan-Gwɛɛtaa. In <i>Tone and Inflection</i>.</li>
+    <li>Vydrin, Valentin. 2021. Esquisse de grammaire du dan de l'Est (dialecte de Gouèta). <i>Mandenkan</i> 64, 3-80.</li>
+    <li>Vydrin, Valentin & Mongnan, Alphonse. 2008. <i>Dictionnaire dan-français (dan de l'Est)</i>, avec une esquisse de grammaire.</li>
+  </ul>
+</main>
+
+<footer class="pied-page"><div>
+  <span>MinDéWoo — langues mandé-sud de Côte d'Ivoire</span>
+  <nav aria-label="Liens"><a href="chercheurs.html">Chercheurs</a><a href="a-propos.html">À propos</a><a href="confidentialite.html">Confidentialité</a><a href="mentions-legales.html">Mentions légales</a></nav>
+</div></footer>
+
+<script type="module">
+  const LANGUES = [['yacouba', 'Yacouba (dan)'], ['toura', 'Toura']];
+  const FICHIERS = [
+    ['lexique.json', 'Lexique', 'entrées lexicales'], ['grammaire.json', 'Grammaire', 'points de grammaire'],
+    ['pragmatique.json', 'Situations de communication', 'situations'], ['textes-oraux.json', 'Textes oraux', 'textes'],
+    ['phonologie.json', 'Phonologie', 'fiches phonologiques'], ['histoire.json', 'Histoire', 'récits'], ['lieux.json', 'Lieux', 'lieux'],
+  ];
+  const esc = (s) => String(s ?? '').replace(/[&<>"']/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
+  const lire = async (chemin) => {
+    try { const r = await fetch(chemin, { cache: 'no-cache' }); if (!r.ok) return null; const j = await r.json(); return Array.isArray(j.entrees) ? j : null; } catch { return null; }
+  };
+
+  // --- Chiffres et téléchargements, calculés à partir des fichiers publiés ---
+  const donnees = {};
+  for (const [dossier] of LANGUES) for (const [f] of FICHIERS) donnees[`${dossier}/${f}`] = await lire(`content/${dossier}/${f}`);
+  const total = (f) => LANGUES.reduce((s, [d]) => s + ((donnees[`${d}/${f}`] || {}).entrees || []).length, 0);
+  const voix = Object.values(donnees).reduce((s, j) => s + ((j || {}).entrees || []).reduce((t, e) => t + (e.enregistrements || []).length, 0), 0);
+  const toutes = FICHIERS.reduce((s, [f]) => s + total(f), 0);
+  document.getElementById('etatCorpus').textContent = toutes
+    ? `Données validées et publiées à ce jour (mise à jour automatique à chaque publication du comité).`
+    : 'Le corpus est en cours de constitution : les premières fiches sont recueillies par le comité et apparaîtront ici dès leur validation.';
+  document.getElementById('chiffres').innerHTML = [
+    [total('lexique.json'), 'entrées lexicales'], [voix, 'enregistrements'], [total('pragmatique.json'), 'situations'],
+    [total('textes-oraux.json'), 'textes oraux'], [total('grammaire.json') + total('phonologie.json'), 'fiches de grammaire et de phonologie'],
+    [total('lieux.json'), 'lieux cartographiés'],
+  ].map(([n, t]) => `<div class="chiffre"><b>${n}</b><span>${t}</span></div>`).join('');
+
+  // Lexique au format tableur (CSV avec point-virgule et BOM, lisible par Excel).
+  function csvLexique(j) {
+    const champ = (v) => `"${String(v ?? '').replace(/"/g, '""')}"`;
+    const tete = ['id', 'langue', 'variete', 'forme', 'api', 'tons', 'categorie', 'pluriel', 'sens_fr', 'sens_en', 'unites', 'nb_voix', 'source_type', 'source_reference', 'saisi_par', 'valide_par', 'date_validation'];
+    const lignes = j.entrees.map((e) => [
+      e.id, e.langue, e.variete, e.forme, e.api, e.tons, e.categorie, e.pluriel,
+      (e.sens || []).map((s) => s.glossFr).filter(Boolean).join(' | '), (e.sens || []).map((s) => s.glossEn).filter(Boolean).join(' | '),
+      (e.unites || []).join(' '), (e.enregistrements || []).length,
+      e.tracabilite?.source?.type, e.tracabilite?.source?.reference, e.tracabilite?.saisiPar, e.tracabilite?.validePar, e.tracabilite?.dateValidation,
+    ].map(champ).join(';'));
+    return new Blob(['﻿' + [tete.join(';'), ...lignes].join('\r\n')], { type: 'text/csv;charset=utf-8' });
+  }
+  document.getElementById('telechargements').innerHTML = LANGUES.map(([dossier, nom]) => FICHIERS.map(([f, titre, unite]) => {
+    const j = donnees[`${dossier}/${f}`]; const n = j ? j.entrees.length : 0;
+    const vide = n === 0;
+    return `<div class="ligne-donnee">
+      <span><b>${esc(titre)} — ${esc(nom)}</b><small>${n} ${esc(unite)}${j && j.misAJour ? ` · mis à jour le ${new Date(j.misAJour).toLocaleDateString('fr-FR')}` : ''}</small></span>
+      <span class="actions">
+        <a class="btn btn-secondaire btn-petit" href="content/${dossier}/${f}" download aria-disabled="${vide}">JSON</a>
+        ${f === 'lexique.json' ? `<button class="btn btn-secondaire btn-petit" type="button" data-csv="${dossier}" ${vide ? 'aria-disabled="true"' : ''}>Tableur (CSV)</button>` : ''}
+      </span></div>`;
+  }).join('')).join('');
+  document.querySelectorAll('[data-csv]').forEach((b) => {
+    b.onclick = () => {
+      const j = donnees[`${b.dataset.csv}/lexique.json`]; if (!j || !j.entrees.length) return;
+      const a = Object.assign(document.createElement('a'), { href: URL.createObjectURL(csvLexique(j)), download: `mindewoo-lexique-${b.dataset.csv}.csv` });
+      document.body.append(a); a.click(); a.remove();
+    };
+  });
+
+  // --- Citation (date de consultation du jour) ---
+  const aujourdhui = new Date();
+  const annee = aujourdhui.getFullYear();
+  const consulte = aujourdhui.toLocaleDateString('fr-FR', { day: 'numeric', month: 'long', year: 'numeric' });
+  const consulteFr = aujourdhui.getDate() === 1 ? consulte.replace(/^1 /, '1er ') : consulte; // « 1er décembre »
+  const iso = aujourdhui.toISOString().slice(0, 10);
+  document.getElementById('citation').textContent =
+    `Comité scientifique MinDéWoo (${annee}). MinDéWoo : corpus documenté du yacouba (dan) et du toura. ` +
+    `https://vehizohjunior.github.io/MinWoo/ (consulté le ${consulteFr}).`;
+  document.getElementById('bibtex').textContent =
+`@misc{mindewoo${annee},
+  author       = {{Comité scientifique MinDéWoo}},
+  title        = {MinDéWoo : corpus documenté du yacouba (dan) et du toura},
+  year         = {${annee}},
+  howpublished = {\\url{https://vehizohjunior.github.io/MinWoo/}},
+  note         = {Consulté le ${iso}}
+}`;
+  document.querySelectorAll('[data-copier]').forEach((b) => {
+    b.onclick = async () => {
+      try { await navigator.clipboard.writeText(document.getElementById(b.dataset.copier).textContent); b.textContent = 'Copié !'; }
+      catch { b.textContent = 'Sélectionnez le texte pour le copier'; }
+      setTimeout(() => { b.textContent = b.dataset.copier === 'bibtex' ? 'Copier en BibTeX' : 'Copier la citation'; }, 2500);
+    };
+  });
+</script>
+</body>
+</html>

@@ -78,7 +78,7 @@ for (const [langue, dossier] of Object.entries(LANGUES_DOSSIERS)) {
     const duType = fiches.filter((f) => f.type === type);
     const chemin = path.join(dir, nomFichier);
     // Le lexique existe toujours (éventuellement vide) : l'application le lit sans erreur.
-    if (!duType.length && !['entreeLexicale', 'lieu', 'histoire', 'situationPragmatique'].includes(type)) { if (fs.existsSync(chemin)) fs.unlinkSync(chemin); continue; }
+    // Tous les fichiers existent toujours, éventuellement vides : le site et l'espace chercheurs les lisent sans erreur.
     const cle = TITRES[type];
     const contenu = {
       langue, type, misAJour: paquet.exporteLe,
