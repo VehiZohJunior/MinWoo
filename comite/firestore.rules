@@ -66,12 +66,22 @@ service cloud.firestore {
     // ---------------------------------------------------------------- Fiches
     match /fiches/{id} {
 
+      // Chaque type de fiche a son champ principal obligatoire (voir js/types.js).
+      function champPrincipal(d) {
+        let c = d.contenu;
+        return (d.type == 'entreeLexicale' && texte(c.forme, 120) && c.forme.size() > 0)
+          || (d.type == 'pointDeGrammaire' && texte(c.titre, 160) && c.titre.size() > 0)
+          || (d.type == 'situationPragmatique' && texte(c.situation, 200) && c.situation.size() > 0)
+          || (d.type == 'texteOral'
+              && c.genre in ['conte', 'proverbe', 'devinette', 'chant', 'recit', 'dialogue', 'parole-ceremonielle']
+              && texte(c.transcription, 20000) && c.transcription.size() > 0)
+          || (d.type == 'fichePhonologique' && texte(c.unite, 120) && c.unite.size() > 0);
+      }
+
       function contenuValide(d) {
-        return d.type == 'entreeLexicale'
-          && d.langue in ['dan', 'toura']
+        return d.langue in ['dan', 'toura']
           && d.contenu is map
-          && texte(d.contenu.forme, 120) && d.contenu.forme.size() > 0
-          && d.contenu.sens is list && d.contenu.sens.size() <= 20
+          && champPrincipal(d)
           && d.source is map && d.source.keys().hasOnly(['type', 'reference'])
           && (d.source.type == '' || d.source.type in ['locuteur', 'enquete', 'ouvrage', 'corpus'])
           && texte(d.source.reference, 300);
@@ -138,7 +148,7 @@ service cloud.firestore {
       allow delete: if estMembre()
         && ((resource.data.saisiPar == monEmail() && resource.data.statut == 'brouillon') || estAdmin());
 
-      // ---------------------------------------------------------------- Voix (audio compressé, < 900 Ko)
+      // ---------------------------------------------------------------- Voix (audio compressé, < 900 Ko ; 6 min max pour un texte oral)
       match /audios/{audioId} {
         function fiche() { return get(/databases/$(database)/documents/fiches/$(id)).data; }
 
@@ -150,7 +160,7 @@ service cloud.firestore {
           && request.resource.data.donnees is bytes
           && request.resource.data.donnees.size() > 0 && request.resource.data.donnees.size() < 900000
           && request.resource.data.mime in ['audio/webm', 'audio/ogg', 'audio/mp4']
-          && request.resource.data.duree is number && request.resource.data.duree <= 125
+          && request.resource.data.duree is number && request.resource.data.duree <= 370
           && request.resource.data.consentement == true
           && request.resource.data.locuteur is map
           && request.resource.data.locuteur.keys().hasOnly(['id', 'variete', 'sexe', 'trancheAge'])

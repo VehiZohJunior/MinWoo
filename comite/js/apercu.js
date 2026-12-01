@@ -42,6 +42,21 @@ ficheFictive(2, 'toura', 'propose', 'membre.b@apercu.local', 2);
 ficheFictive(3, 'dan', 'valide', 'fondateur@apercu.local', 5);
 ficheFictive(4, 'dan', 'a-revoir', 'fondateur@apercu.local', 3);
 ficheFictive(5, 'toura', 'brouillon', 'fondateur@apercu.local', 0);
+// Un exemple fictif de chaque autre type, pour vérifier l'affichage.
+function autreFiche(type, contenu, statut, auteur, jours) {
+  const id = ident();
+  const d = new Date(Date.now() - jours * 86400000);
+  memoire.fiches[id] = {
+    type, langue: 'dan', statut, saisiPar: auteur, saisiParNom: memoire.membres[auteur].nom, creeLe: d, modifieLe: d,
+    contenu: { variete: '', unites: [], ...contenu }, source: { type: 'enquete', reference: 'Aperçu — donnée fictive' },
+  };
+  memoire.audios[id] = [];
+}
+const exF = (n) => ({ texte: `ESSAI-PHRASE-${n}`, decoupage: '', glose: '', traductionFr: `traduction fictive ${n}` });
+autreFiche('pointDeGrammaire', { titre: 'Règle fictive (aperçu)', piste: 'grammaire', explication: 'Explication fictive pour vérifier la mise en page.', regle: 'Résumé fictif.', prerequis: [], exemples: [exF(1), exF(2)] }, 'propose', 'membre.a@apercu.local', 1);
+autreFiche('situationPragmatique', { situation: 'Situation fictive (aperçu)', roles: [{ role: 'Personne A', age: '', relation: '' }], enonces: [exF(3)], aEviter: 'Mise en garde fictive.' }, 'brouillon', 'fondateur@apercu.local', 0);
+autreFiche('texteOral', { genre: 'conte', titre: 'Conte fictif (aperçu)', transcription: 'ESSAI-TEXTE ligne 1\nESSAI-TEXTE ligne 2', glose: '', traductionFr: 'Traduction fictive ligne 1\nTraduction fictive ligne 2', contexteDEmploi: '', restrictions: '', restreint: false }, 'brouillon', 'fondateur@apercu.local', 0);
+autreFiche('fichePhonologique', { unite: 'ESSAI-UNITÉ', description: 'Description fictive.', realisations: '', pairesMinimales: [{ a: 'ESSAI-A', sensA: 'sens fictif A', b: 'ESSAI-B', sensB: 'sens fictif B' }] }, 'brouillon', 'fondateur@apercu.local', 0);
 
 const attendre = (v) => new Promise((r) => setTimeout(() => r(structuredClone(v)), 120));
 const refus = () => Promise.reject({ code: 'permission-denied' });

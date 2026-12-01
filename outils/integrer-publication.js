@@ -3,7 +3,8 @@
 //
 // Utilisation : node outils/integrer-publication.js "chemin/vers/mindewoo-publication-AAAA-MM-JJ.json"
 //
-// Écrit, pour chaque langue : content/<langue>/lexique.json et content/<langue>/audio/*.
+// Écrit, pour chaque langue : content/<langue>/audio/* et un fichier par type de fiche :
+// lexique.json, grammaire.json, pragmatique.json, textes-oraux.json, phonologie.json.
 // Le fichier de publication contient TOUTES les fiches validées : il remplace donc le contenu
 // précédent (les voix qui ne sont plus référencées sont retirées).
 
@@ -16,13 +17,19 @@ if (!source) {
   process.exit(1);
 }
 const paquet = JSON.parse(fs.readFileSync(source, 'utf8'));
-if (paquet.format !== 'mindewoo-publication' || paquet.version !== 1) {
-  console.error("Ce fichier n'est pas un fichier de publication MinDéWoo (version 1).");
+if (paquet.format !== 'mindewoo-publication' || ![1, 2].includes(paquet.version)) {
+  console.error("Ce fichier n'est pas un fichier de publication MinDéWoo.");
   process.exit(1);
 }
 
 const racine = path.join(__dirname, '..', 'content');
 const LANGUES_DOSSIERS = { dan: 'yacouba', toura: 'toura', gouro: 'gouro' };
+const FICHIERS = {
+  entreeLexicale: 'lexique.json', pointDeGrammaire: 'grammaire.json', situationPragmatique: 'pragmatique.json',
+  texteOral: 'textes-oraux.json', fichePhonologique: 'phonologie.json',
+};
+const TITRES = { entreeLexicale: 'forme', pointDeGrammaire: 'titre', situationPragmatique: 'situation', texteOral: 'titre', fichePhonologique: 'unite' };
+for (const f of paquet.fiches) f.type = f.type || 'entreeLexicale'; // version 1 : entrées lexicales seulement
 const sur = (nom) => /^[A-Za-z0-9_-]+-\d+\.(webm|ogg|m4a)$/.test(nom);
 
 // Contrôles de sécurité avant toute écriture.
@@ -31,6 +38,8 @@ for (const f of paquet.fiches) {
     console.error(`Fiche ${f.id} refusée : pas de validation par un second membre.`);
     process.exit(1);
   }
+  if (!FICHIERS[f.type]) { console.error(`Fiche ${f.id} refusée : type inconnu (${f.type}).`); process.exit(1); }
+  if (f.restreint) { console.error(`Fiche ${f.id} refusée : texte réservé aux archives.`); process.exit(1); }
   if (f.tracabilite.validePar === f.tracabilite.saisiPar) {
     console.error(`Fiche ${f.id} refusée : validée par son propre auteur.`);
     process.exit(1);
@@ -50,7 +59,7 @@ for (const [langue, dossier] of Object.entries(LANGUES_DOSSIERS)) {
   const fiches = paquet.fiches.filter((f) => f.langue === langue);
   const dir = path.join(racine, dossier);
   const dirAudio = path.join(dir, 'audio');
-  if (!fiches.length && !fs.existsSync(path.join(dir, 'lexique.json'))) continue;
+  if (!fiches.length && !Object.values(FICHIERS).some((n) => fs.existsSync(path.join(dir, n)))) continue;
   fs.mkdirSync(dirAudio, { recursive: true });
 
   const gardes = new Set();
@@ -64,13 +73,19 @@ for (const [langue, dossier] of Object.entries(LANGUES_DOSSIERS)) {
   for (const nom of fs.readdirSync(dirAudio)) {
     if (!gardes.has(nom)) fs.unlinkSync(path.join(dirAudio, nom));
   }
-  const lexique = {
-    langue, misAJour: paquet.exporteLe,
-    note: 'Contenu validé par le comité scientifique de MinDéWoo (double validation). Ne pas modifier à la main : utiliser la console du comité.',
-    entrees: fiches.sort((a, b) => a.forme.localeCompare(b.forme)),
-  };
-  fs.writeFileSync(path.join(dir, 'lexique.json'), `${JSON.stringify(lexique, null, 2)}\n`);
-  console.log(`${dossier} : ${fiches.length} entrée(s)`);
+  for (const [type, nomFichier] of Object.entries(FICHIERS)) {
+    const duType = fiches.filter((f) => f.type === type);
+    const chemin = path.join(dir, nomFichier);
+    if (!duType.length) { if (fs.existsSync(chemin)) fs.unlinkSync(chemin); continue; }
+    const cle = TITRES[type];
+    const contenu = {
+      langue, type, misAJour: paquet.exporteLe,
+      note: 'Contenu validé par le comité scientifique de MinDéWoo (double validation). Ne pas modifier à la main : utiliser la console du comité.',
+      entrees: duType.sort((a, b) => String(a[cle] || '').localeCompare(String(b[cle] || ''))),
+    };
+    fs.writeFileSync(chemin, `${JSON.stringify(contenu, null, 2)}\n`);
+    console.log(`${dossier}/${nomFichier} : ${duType.length} fiche(s)`);
+  }
   total += fiches.length;
 }
-console.log(`Terminé : ${total} entrée(s), ${voix} voix.`);
+console.log(`Terminé : ${total} fiche(s), ${voix} voix.`);

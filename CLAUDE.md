@@ -87,4 +87,6 @@ L'application s'appelle **MinDéWoo** (avec l'accent). Le dépôt et le dossier 
 - Premier compte connecté = administrateur (une seule fois, document `config/amorce`). Ajouter un membre : 1) Firebase > Authentication > Ajouter un utilisateur ; 2) console > Membres, même e-mail.
 - Aperçu local sans Firebase : `http://localhost:5220/comite/?apercu` (données fictives « ESSAI-n », jamais de faux mots de langue).
 - Publication vers le site : console > Publication (télécharge un JSON), puis `node outils/integrer-publication.js <fichier>` qui écrit `content/<langue>/lexique.json` et `content/<langue>/audio/` (refuse toute fiche auto-validée, sans consentement ou contenant un e-mail), puis commit + push.
-- Types de fiches construits : entrée lexicale. À venir : point de grammaire, situation pragmatique, texte oral, fiche phonologique (voir `content/schema/modele-de-donnees.schema.json`).
+- 5 types de fiches (`comite/js/types.js`, conformes au schéma) : entrée lexicale, point de grammaire, situation de communication, texte oral, fiche phonologique. Ajouter un type = un objet dans `types.js` + une branche dans `champPrincipal()` des règles + une entrée dans `FICHIERS` de l'outil de publication.
+- Voix : 2 min à 32 kb/s (mot, phrase) ; 6 min à 16 kb/s pour un texte oral. Un texte oral marqué « Ne pas diffuser publiquement » n'est jamais exporté.
+- Fichiers publiés par langue : `lexique.json`, `grammaire.json`, `pragmatique.json`, `textes-oraux.json`, `phonologie.json` + `audio/`.

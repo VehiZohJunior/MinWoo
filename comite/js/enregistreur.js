@@ -1,8 +1,15 @@
 // MinDéWoo — Enregistreur vocal du comité.
 // Son brut (sans réduction de bruit ni contrôle de gain automatiques) pour ne pas déformer
-// les tons, compressé en Opus à 32 kb/s : environ 4 Ko par seconde.
+// les tons, compressé en Opus.
 
-export const DUREE_MAX = 120; // secondes : garde chaque enregistrement bien sous la limite de 1 Mo par document
+// Deux réglages, tous deux sous la limite de 1 Mo par document Firestore :
+// - voix courte (mot, phrase) : 2 min à 32 kb/s, environ 480 Ko au maximum ;
+// - voix longue (conte, chant, récit) : 6 min à 16 kb/s, environ 720 Ko au maximum.
+export const REGLAGES = {
+  court: { maxSecondes: 120, debit: 32000 },
+  long: { maxSecondes: 360, debit: 16000 },
+};
+export const DUREE_MAX = REGLAGES.court.maxSecondes;
 
 function formatPrefere() {
   const candidats = ['audio/webm;codecs=opus', 'audio/ogg;codecs=opus', 'audio/mp4', 'audio/webm'];
@@ -15,7 +22,7 @@ export function enregistrementPossible() {
 }
 
 // Crée un enregistreur relié à un <canvas> qui dessine l'onde sonore en direct.
-export function creerEnregistreur(canvas, { surTemps, surFin }) {
+export function creerEnregistreur(canvas, { surTemps, surFin, maxSecondes = REGLAGES.court.maxSecondes, debit = REGLAGES.court.debit }) {
   let flux, recorder, ctxAudio, analyseur, morceaux, debut, minuterie, anim;
 
   function dessiner() {
@@ -52,7 +59,7 @@ export function creerEnregistreur(canvas, { surTemps, surFin }) {
         audio: { channelCount: 1, echoCancellation: false, noiseSuppression: false, autoGainControl: false },
       });
       const mime = formatPrefere();
-      recorder = new MediaRecorder(flux, { ...(mime ? { mimeType: mime } : {}), audioBitsPerSecond: 32000 });
+      recorder = new MediaRecorder(flux, { ...(mime ? { mimeType: mime } : {}), audioBitsPerSecond: debit });
       morceaux = [];
       recorder.ondataavailable = (e) => { if (e.data.size) morceaux.push(e.data); };
       recorder.onstop = () => {
@@ -71,7 +78,7 @@ export function creerEnregistreur(canvas, { surTemps, surFin }) {
       minuterie = setInterval(() => {
         const s = (performance.now() - debut) / 1000;
         surTemps(s);
-        if (s >= DUREE_MAX) this.arreter();
+        if (s >= maxSecondes) this.arreter();
       }, 200);
     },
     arreter() {

@@ -1,61 +1,28 @@
 // MinDéWoo — Console du comité scientifique.
 // Écrans : connexion, carnet, à valider, toutes les fiches, fiche (lecture + voix + validation),
-// éditeur d'entrée lexicale, membres (admin), export des fiches validées (admin).
+// choix du type puis éditeur (5 types, voir types.js), membres (admin), publication (admin).
 
-import { creerEnregistreur, enregistrementPossible, DUREE_MAX } from './enregistreur.js';
+import { creerEnregistreur, enregistrementPossible, REGLAGES } from './enregistreur.js';
+import {
+  LANGUES, CODES_ISO, VARIETES, SOURCES, STATUTS, TRANCHES, PALETTE_LETTRES, PALETTE_TONS,
+  esc, nfc, $, $$, options, dateFr, duree, sansVides,
+} from './outils.js';
+import { TYPES, MODELES } from './types.js';
 
 const params = new URLSearchParams(location.search);
 const estLocal = ['localhost', '127.0.0.1'].includes(location.hostname);
 const MODE_APERCU = estLocal && params.has('apercu');
 const S = MODE_APERCU ? await import('./apercu.js') : await import('./service.js');
 
-// ---------------------------------------------------------------- Libellés
-const LANGUES = { dan: 'Yacouba (dan)', toura: 'Toura', gouro: 'Gouro' };
-const VARIETES = {
-  dan: ['Gouèta (Santa)', 'Blo'],
-  toura: ['Naò', 'Boo', 'Yiligele', 'Gwéò', 'Wáádú', 'Guse'],
-};
-const CATEGORIES = {
-  nom: 'Nom', 'nom-relationnel': 'Nom relationnel (inaliénable)', 'nom-locatif': 'Nom locatif', verbe: 'Verbe',
-  adjectif: 'Adjectif', adverbe: 'Adverbe', numeral: 'Numéral', pronom: 'Pronom', postposition: 'Postposition',
-  determinant: 'Déterminant', conjonction: 'Conjonction', particule: 'Particule', ideophone: 'Idéophone',
-  interjection: 'Interjection',
-};
-const REGISTRES = {
-  courant: 'Courant', respectueux: 'Respectueux', familier: 'Familier', ceremoniel: 'Cérémoniel',
-  enfantin: 'Enfantin', vieilli: 'Vieilli',
-};
-const SOURCES = {
-  locuteur: 'Locuteur natif (recueilli directement)', enquete: 'Enquête de terrain',
-  ouvrage: 'Ouvrage publié', corpus: 'Corpus',
-};
-const STATUTS = {
-  brouillon: 'Brouillon', propose: 'Proposée', valide: 'Validée', 'a-revoir': 'À revoir', rejete: 'Rejetée',
-};
-const TRANCHES = { 'moins-de-25': 'Moins de 25 ans', '25-50': '25 à 50 ans', 'plus-de-50': 'Plus de 50 ans' };
-// Palette de saisie : lettres et diacritiques de l'alphabet phonétique international (API),
-// pas des mots. Les signes de ton sont des diacritiques « combinants » à taper APRÈS la voyelle.
-const PALETTE_LETTRES = ['ɛ', 'ɔ', 'ə', 'ɩ', 'ʋ', 'ŋ', 'ɲ', 'ɓ', 'ɗ', 'ʔ', 'ː'];
-const PALETTE_TONS = [
-  ['̋', 'extra-haut'], ['́', 'haut'], ['̄', 'moyen'], ['̀', 'bas'], ['̏', 'extra-bas'],
-  ['̂', 'descendant'], ['̌', 'montant'], ['̃', 'nasalité'],
-];
-
-// ---------------------------------------------------------------- Outils
+// ---------------------------------------------------------------- État et outils
 const etat = { utilisateur: null, membre: null, programme: null, nbAValider: 0 };
 const vue = document.getElementById('vue');
-const esc = (s) => String(s ?? '').replace(/[&<>"']/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
-const nfc = (s) => String(s ?? '').normalize('NFC').trim();
-const $ = (sel, el = document) => el.querySelector(sel);
-const $$ = (sel, el = document) => [...el.querySelectorAll(sel)];
-const options = (table, choisi, vide) =>
-  (vide ? `<option value="">${esc(vide)}</option>` : '') +
-  Object.entries(table).map(([v, l]) => `<option value="${esc(v)}"${v === choisi ? ' selected' : ''}>${esc(l)}</option>`).join('');
-const dateFr = (d) => (d ? new Date(d).toLocaleDateString('fr-FR', { day: 'numeric', month: 'short', year: 'numeric' }) : '—');
-const duree = (s) => `${Math.floor(s / 60)}:${String(Math.floor(s % 60)).padStart(2, '0')}`;
 const estAdmin = () => etat.membre && etat.membre.role === 'admin';
 const aMoiDeValider = (f) => f.saisiPar !== etat.utilisateur.email && (etat.membre.langues || []).includes(f.langue);
 const aller = (h) => { location.hash = h; };
+const typeDe = (f) => TYPES[f.type] || TYPES.entreeLexicale;
+const titreDe = (f) => typeDe(f).titre(f.contenu || {}) || '(sans titre)';
+let enregistreurActif = null;
 
 function notifier(message, genre = 'info') {
   const zone = document.getElementById('notifications');
@@ -128,7 +95,8 @@ async function router() {
   try {
     if (route === 'a-valider') return await vueAValider();
     if (route === 'fiches') return await vueToutes();
-    if (route === 'fiche' && id === 'nouvelle') return await vueEditeur(null);
+    if (route === 'fiche' && id === 'nouvelle' && TYPES[action]) return await vueEditeur(null, action);
+    if (route === 'fiche' && id === 'nouvelle') return vueChoixType();
     if (route === 'fiche' && id && action === 'modifier') return await vueEditeur(id);
     if (route === 'fiche' && id) return await vueFiche(id);
     if (route === 'membres' && estAdmin()) return await vueMembres();
@@ -239,12 +207,13 @@ async function vueSansAcces() {
 // ---------------------------------------------------------------- Listes de fiches
 function carteFiche(f) {
   const c = f.contenu || {};
-  const sens = (c.sens || []).map((s) => s.glossFr).filter(Boolean).join(' ; ');
+  const t = typeDe(f);
+  const enLangue = t.enLangue || f.type === 'fichePhonologique';
   return `
-  <a class="fiche-carte" href="#/fiche/${esc(f.id)}">
-    <span class="fiche-carte-langue">${esc(LANGUES[f.langue] || f.langue)}${c.variete ? ` · ${esc(c.variete)}` : ''}</span>
-    <span class="fiche-carte-forme forme-langue" lang="${f.langue === 'dan' ? 'dnj' : 'neb'}">${esc(c.forme || '(sans forme)')}</span>
-    <span class="fiche-carte-sens">${esc(sens || '—')}</span>
+  <a class="fiche-carte fiche-carte-${esc(f.type)}" href="#/fiche/${esc(f.id)}">
+    <span class="fiche-carte-langue">${esc(t.nom)} · ${esc(LANGUES[f.langue] || f.langue)}${c.variete ? ` · ${esc(c.variete)}` : ''}</span>
+    <span class="fiche-carte-forme${enLangue ? ' forme-langue' : ' fiche-carte-titre'}"${enLangue ? ` lang="${CODES_ISO[f.langue]}"` : ''}>${esc(titreDe(f))}</span>
+    <span class="fiche-carte-sens">${esc(t.resume(c) || '—')}</span>
     <span class="fiche-carte-pied">${tampon(f.statut)}<span>${esc(f.saisiParNom || '')} · ${dateFr(f.modifieLe)}</span></span>
   </a>`;
 }
@@ -294,57 +263,43 @@ async function vueAValider() {
 async function vueToutes() {
   vue.innerHTML = '<section class="page"><p class="chargement">Chargement…</p></section>';
   const toutes = await S.listerFiches();
+  const nomsTypes = Object.fromEntries(Object.entries(TYPES).map(([k, t]) => [k, t.nom]));
   vue.innerHTML = `
   <section class="page">
     <div class="tete-page"><div><p class="surtitre">Tout le comité</p><h1>Toutes les fiches</h1></div></div>
     <div class="filtres">
+      <label>Type <select id="f-type"><option value="">Tous</option>${options(nomsTypes)}</select></label>
       <label>Langue <select id="f-langue"><option value="">Toutes</option>${options({ dan: LANGUES.dan, toura: LANGUES.toura })}</select></label>
       <label>État <select id="f-statut"><option value="">Tous</option>${options(STATUTS)}</select></label>
-      <label class="filtre-texte">Rechercher <input id="f-texte" type="search" placeholder="forme ou sens"></label>
+      <label class="filtre-texte">Rechercher <input id="f-texte" type="search" placeholder="mot, titre ou traduction"></label>
     </div>
     <p class="compteur" id="f-compte"></p>
     <div id="f-liste"></div>
   </section>`;
   const filtrer = () => {
-    const l = $('#f-langue').value; const st = $('#f-statut').value;
+    const ty = $('#f-type').value; const l = $('#f-langue').value; const st = $('#f-statut').value;
     const t = nfc($('#f-texte').value).toLowerCase();
-    const liste = toutes.filter((f) => (!l || f.langue === l) && (!st || f.statut === st) &&
-      (!t || JSON.stringify([f.contenu?.forme, (f.contenu?.sens || []).map((s) => s.glossFr)]).toLowerCase().includes(t)));
+    const liste = toutes.filter((f) => (!ty || f.type === ty) && (!l || f.langue === l) && (!st || f.statut === st) &&
+      (!t || JSON.stringify(f.contenu || {}).toLowerCase().includes(t)));
     $('#f-compte').textContent = `${liste.length} fiche${liste.length > 1 ? 's' : ''}`;
     $('#f-liste').innerHTML = grille(liste, 'Aucune fiche ne correspond.');
   };
-  ['#f-langue', '#f-statut', '#f-texte'].forEach((s) => $(s).addEventListener('input', filtrer));
+  ['#f-type', '#f-langue', '#f-statut', '#f-texte'].forEach((s) => $(s).addEventListener('input', filtrer));
   filtrer();
 }
 
 // ---------------------------------------------------------------- Lecture d'une fiche
-let enregistreurActif = null;
-
 async function vueFiche(id) {
   vue.innerHTML = '<section class="page"><p class="chargement">Chargement de la fiche…</p></section>';
   const [f, audios] = await Promise.all([S.lireFiche(id), S.listerAudios(id)]);
   if (!f) { vue.innerHTML = '<section class="page"><p class="vide">Cette fiche n\'existe plus.</p></section>'; return; }
   const c = f.contenu || {};
-  const moi = etat.utilisateur.email;
-  const auteur = f.saisiPar === moi;
+  const t = typeDe(f);
+  const lang = CODES_ISO[f.langue] || '';
+  const auteur = f.saisiPar === etat.utilisateur.email;
   const modifiable = auteur && ['brouillon', 'a-revoir', 'propose'].includes(f.statut);
-  const voixModifiables = auteur && ['brouillon', 'a-revoir', 'propose'].includes(f.statut);
   const maLangue = (etat.membre.langues || []).includes(f.langue);
   const peutValider = !auteur && f.statut === 'propose' && maLangue;
-  const unites = (c.unites || []).join(', ');
-  const sensHtml = (c.sens || []).map((s, i) => `
-    <li class="sens">
-      <p class="sens-gloss"><span class="sens-num">${i + 1}</span> ${esc(s.glossFr)}${s.glossEn ? ` <span class="gloss-en" lang="en">— ${esc(s.glossEn)}</span>` : ''}</p>
-      ${s.definition ? `<p>${esc(s.definition)}</p>` : ''}
-      <p class="meta-ligne">${s.champSemantique ? `Champ : ${esc(s.champSemantique)} · ` : ''}Registre : ${esc(REGISTRES[s.registre] || s.registre || '—')}</p>
-      ${(s.exemples || []).map((x) => `
-        <div class="exemple-glose">
-          <p class="forme-langue">${esc(x.texte)}</p>
-          ${x.decoupage ? `<p class="glose-ligne forme-langue">${esc(x.decoupage)}</p>` : ''}
-          ${x.glose ? `<p class="glose-ligne">${esc(x.glose)}</p>` : ''}
-          <p class="traduction">« ${esc(x.traductionFr)} »</p>
-        </div>`).join('')}
-    </li>`).join('');
 
   vue.innerHTML = `
   <section class="page page-fiche">
@@ -353,21 +308,13 @@ async function vueFiche(id) {
       <div class="motif-tisse" aria-hidden="true"></div>
       <div class="fiche-corps">
         <div class="fiche-entete">
-          <p class="surtitre">${esc(LANGUES[f.langue])}${c.variete ? ` · ${esc(c.variete)}` : ''} · ${esc(CATEGORIES[c.categorie] || '—')}</p>
+          <p class="surtitre">${esc(t.nom)} · ${esc(LANGUES[f.langue])}${c.variete ? ` · ${esc(c.variete)}` : ''}</p>
           ${tampon(f.statut)}
         </div>
-        <h1 class="forme-langue fiche-forme">${esc(c.forme)}</h1>
-        <dl class="fiche-phon">
-          <div><dt>API</dt><dd class="forme-langue">${c.api ? `[${esc(c.api)}]` : '—'}</dd></div>
-          <div><dt>Schéma tonal</dt><dd>${esc(c.tons || '—')}</dd></div>
-          <div><dt>Pluriel</dt><dd class="forme-langue">${esc(c.pluriel || '—')}</dd></div>
-        </dl>
-        <h2 class="titre-section">Sens</h2>
-        <ol class="liste-sens">${sensHtml || '<li class="vide">Aucun sens saisi.</li>'}</ol>
-        ${c.noteCulturelle ? `<h2 class="titre-section">Note culturelle</h2><p>${esc(c.noteCulturelle)}</p>` : ''}
+        ${t.affichage(c, lang)}
         <dl class="fiche-trace">
           <div><dt>Source</dt><dd>${esc(SOURCES[f.source?.type] || '—')}${f.source?.reference ? ` — ${esc(f.source.reference)}` : ''}</dd></div>
-          <div><dt>Unités du programme</dt><dd>${esc(unites || '—')}</dd></div>
+          <div><dt>Unités du programme</dt><dd>${esc((c.unites || []).join(', ') || '—')}</dd></div>
           <div><dt>Saisie</dt><dd>${esc(f.saisiParNom)} · ${dateFr(f.creeLe)}</dd></div>
           ${f.statut === 'valide' ? `<div><dt>Validation</dt><dd>${esc(f.validateurNom)} · ${dateFr(f.valideLe)}</dd></div>` : ''}
         </dl>
@@ -382,7 +329,7 @@ async function vueFiche(id) {
       </div>` : ''}
 
     <section class="bloc" id="bloc-voix">
-      <h2 class="titre-section">Voix enregistrées <span class="discret">(${audios.length} / 3 visées)</span></h2>
+      <h2 class="titre-section">Voix enregistrées <span class="discret">(${audios.length}${t.voixLongue ? '' : ' / 3 visées'})</span></h2>
       <ul class="liste-voix">${audios.map((a) => `
         <li class="voix">
           <audio controls preload="none" data-audio="${esc(a.id)}"></audio>
@@ -390,28 +337,23 @@ async function vueFiche(id) {
           ${a.locuteur?.sexe ? ` · ${a.locuteur.sexe === 'F' ? 'femme' : 'homme'}` : ''}
           ${a.locuteur?.trancheAge ? ` · ${esc(TRANCHES[a.locuteur.trancheAge])}` : ''} · ${a.duree ? duree(a.duree) : ''}
           <span class="consentement-ok">✓ consentement</span></span>
-          ${voixModifiables ? `<button class="lien-discret danger" data-suppr-audio="${esc(a.id)}" type="button">Retirer</button>` : ''}
+          ${modifiable ? `<button class="lien-discret danger" data-suppr-audio="${esc(a.id)}" type="button">Retirer</button>` : ''}
         </li>`).join('') || '<li class="vide">Aucune voix pour le moment.</li>'}</ul>
-      ${voixModifiables ? '<div id="zone-enregistreur"></div>' : ''}
+      ${modifiable ? '<div id="zone-enregistreur"></div>' : ''}
     </section>
 
     <section class="bloc actions-fiche" id="actions"></section>
   </section>`;
 
-  // Lecteurs audio (chargés à la demande).
-  $$('audio[data-audio]').forEach((el) => {
-    const a = audios.find((x) => x.id === el.dataset.audio);
-    el.src = S.urlAudio(a);
-  });
+  $$('audio[data-audio]').forEach((el) => { el.src = S.urlAudio(audios.find((x) => x.id === el.dataset.audio)); });
   $$('[data-suppr-audio]').forEach((b) => {
     b.onclick = () => {
       if (!confirm('Retirer cet enregistrement de la fiche ?')) return;
       occupe(b, async () => { await S.supprimerAudio(id, b.dataset.supprAudio); notifier('Enregistrement retiré.'); vueFiche(id); });
     };
   });
-  if (voixModifiables) monterEnregistreur($('#zone-enregistreur'), f, () => vueFiche(id));
+  if (modifiable) monterEnregistreur($('#zone-enregistreur'), f, () => vueFiche(id));
 
-  // Actions selon le rôle et l'état.
   const zone = $('#actions');
   const boutons = [];
   if (modifiable) boutons.push(`<a class="btn btn-secondaire" href="#/fiche/${esc(id)}/modifier">Modifier la fiche</a>`);
@@ -424,7 +366,7 @@ async function vueFiche(id) {
   }
   const bp = $('#b-proposer');
   if (bp) bp.onclick = () => {
-    const manque = manquesPourProposer(f);
+    const manque = [...t.manques(c), ...(f.source?.type ? [] : ['la source'])];
     if (manque.length) return notifier(`Avant de proposer, complétez : ${manque.join(', ')}.`, 'erreur');
     if (!audios.length && !confirm('Aucune voix n\'est enregistrée. Proposer quand même cette fiche ?')) return;
     occupe(bp, async () => { await S.changerStatutAuteur(id, 'propose'); notifier('Fiche proposée au comité.', 'succes'); vueFiche(id); });
@@ -449,21 +391,10 @@ async function vueFiche(id) {
   if (estAdmin() && f.statut === 'valide') monterRetrait(zone, f);
 }
 
-function manquesPourProposer(f) {
-  const c = f.contenu || {}; const m = [];
-  if (!c.forme) m.push('la forme');
-  if (!c.tons) m.push('le schéma tonal');
-  if (!c.categorie) m.push('la catégorie');
-  if (!(c.sens || []).some((s) => s.glossFr)) m.push('au moins un sens');
-  if (!f.source?.type) m.push('la source');
-  return m;
-}
-
 function monterValidation(zone, f, audios) {
   const points = [
-    "L'orthographe et les tons de la forme sont exacts.",
-    'Chaque sens est juste et bien traduit ; les exemples sont correctement glosés.',
-    audios.length ? 'Chaque voix correspond à la forme écrite et s\'entend clairement.' : 'Je confirme que la fiche peut être publiée sans voix pour l\'instant.',
+    ...typeDe(f).controles,
+    audios.length ? 'Chaque voix correspond au texte écrit et s\'entend clairement.' : 'Je confirme que la fiche peut être publiée sans voix pour l\'instant.',
     'La source est indiquée et chaque voix a son consentement.',
   ];
   zone.insertAdjacentHTML('beforeend', `
@@ -522,6 +453,10 @@ function monterEnregistreur(zone, fiche, apres) {
     zone.innerHTML = '<p class="avis">Ce navigateur ne permet pas d\'enregistrer. Utilisez Chrome ou Firefox récents, sur téléphone ou ordinateur.</p>';
     return;
   }
+  const reglage = typeDe(fiche).voixLongue ? REGLAGES.long : REGLAGES.court;
+  const conseil = typeDe(fiche).voixLongue
+    ? `Prêt. Jusqu'à ${duree(reglage.maxSecondes)} : laissez le locuteur dire le texte en entier.`
+    : 'Prêt. Dites le mot ou la phrase clairement, une à trois fois.';
   const varietes = VARIETES[fiche.langue] || [];
   zone.innerHTML = `
   <details class="enregistreur" ${fiche.statut === 'brouillon' ? 'open' : ''}>
@@ -551,8 +486,8 @@ function monterEnregistreur(zone, fiche, apres) {
         <canvas class="onde" width="600" height="80" aria-hidden="true"></canvas>
         <div class="studio-commandes">
           <button class="bouton-micro" id="b-micro" type="button" aria-label="Commencer l'enregistrement"><span class="pastille-micro"></span></button>
-          <span class="studio-temps" id="s-temps" aria-live="off">0:00 / ${duree(DUREE_MAX)}</span>
-          <span class="studio-etat" id="s-etat" aria-live="polite">Prêt. Dites le mot clairement, une à trois fois.</span>
+          <span class="studio-temps" id="s-temps" aria-live="off">0:00 / ${duree(reglage.maxSecondes)}</span>
+          <span class="studio-etat" id="s-etat" aria-live="polite">${esc(conseil)}</span>
         </div>
         <div id="s-resultat" hidden>
           <audio controls id="s-audio"></audio>
@@ -568,7 +503,8 @@ function monterEnregistreur(zone, fiche, apres) {
   const bMicro = $('#b-micro'); const etatEl = $('#s-etat'); const tempsEl = $('#s-temps');
   let resultat = null;
   const rec = creerEnregistreur(canvas, {
-    surTemps: (s) => { tempsEl.textContent = `${duree(s)} / ${duree(DUREE_MAX)}`; },
+    ...reglage,
+    surTemps: (s) => { tempsEl.textContent = `${duree(s)} / ${duree(reglage.maxSecondes)}`; },
     surFin: (r) => {
       enregistreurActif = null;
       bMicro.classList.remove('en-cours');
@@ -594,7 +530,7 @@ function monterEnregistreur(zone, fiche, apres) {
         : "Impossible d'utiliser le micro sur cet appareil.";
     }
   };
-  $('#b-recommencer').onclick = () => { $('#s-resultat').hidden = true; resultat = null; etatEl.textContent = 'Prêt.'; };
+  $('#b-recommencer').onclick = () => { $('#s-resultat').hidden = true; resultat = null; etatEl.textContent = conseil; };
   $('#b-garder').onclick = (ev) => {
     const locuteur = {
       id: nfc($('#l-id').value), variete: nfc($('#l-variete').value),
@@ -615,55 +551,46 @@ function monterEnregistreur(zone, fiche, apres) {
   };
 }
 
-// ---------------------------------------------------------------- Éditeur d'entrée lexicale
-function blocExemple(x = {}) {
-  return `
-  <div class="exemple-edition" data-exemple>
-    <label>Phrase en langue <input class="champ-langue" data-x="texte" value="${esc(x.texte)}"></label>
-    <label>Découpage en morphèmes <input class="champ-langue" data-x="decoupage" value="${esc(x.decoupage)}" placeholder="facultatif"></label>
-    <label>Glose (règles de Leipzig) <input data-x="glose" value="${esc(x.glose)}" placeholder="facultatif, ex. : 1SG-PRF voir"></label>
-    <label>Traduction française <input data-x="traductionFr" value="${esc(x.traductionFr)}"></label>
-    <button class="lien-discret danger" type="button" data-retirer-exemple>Retirer cet exemple</button>
-  </div>`;
-}
-function blocSens(s = {}, n = 1) {
-  return `
-  <fieldset class="sens-edition" data-sens>
-    <legend>Sens <span data-num>${n}</span></legend>
-    <div class="grille-2">
-      <div><label>Équivalent français <span class="requis">obligatoire</span><input data-s="glossFr" value="${esc(s.glossFr)}" maxlength="200"></label></div>
-      <div><label>Équivalent anglais<input data-s="glossEn" lang="en" value="${esc(s.glossEn)}" maxlength="200"></label></div>
-      <div><label>Champ sémantique<input data-s="champSemantique" value="${esc(s.champSemantique)}" placeholder="ex. : parenté, cuisine, agriculture" maxlength="80"></label></div>
-      <div><label>Registre<select data-s="registre">${options(REGISTRES, s.registre || 'courant')}</select></label></div>
-    </div>
-    <label>Définition (facultatif)<textarea data-s="definition" rows="2" maxlength="1000">${esc(s.definition)}</textarea></label>
-    <div class="exemples" data-exemples>${(s.exemples || []).map(blocExemple).join('')}</div>
-    <div class="rangee-boutons">
-      <button class="btn btn-petit btn-secondaire" type="button" data-ajouter-exemple>+ Exemple glosé</button>
-      <button class="lien-discret danger" type="button" data-retirer-sens>Retirer ce sens</button>
-    </div>
-  </fieldset>`;
+// ---------------------------------------------------------------- Nouvelle fiche : choix du type
+function vueChoixType() {
+  vue.innerHTML = `
+  <section class="page">
+    <a class="retour" href="#/carnet">← Annuler</a>
+    <h1>Quelle fiche voulez-vous créer ?</h1>
+    <p class="aide">Chaque type correspond à une partie de la structure linguistique de MinDéWoo.</p>
+    <div class="grille-types">${Object.entries(TYPES).map(([cle, t], i) => `
+      <a class="carte-type" href="#/fiche/nouvelle/${cle}">
+        <span class="carte-type-num" aria-hidden="true">${i + 1}</span>
+        <span class="carte-type-nom">${esc(t.nom)}</span>
+        <span class="carte-type-aide">${esc(t.aide)}</span>
+      </a>`).join('')}</div>
+  </section>`;
 }
 
-async function vueEditeur(id) {
+// ---------------------------------------------------------------- Éditeur (tous types)
+async function vueEditeur(id, typeNouveau) {
   vue.innerHTML = '<section class="page"><p class="chargement">Chargement…</p></section>';
   const [programme, f] = await Promise.all([chargerProgramme(), id ? S.lireFiche(id) : null]);
   if (id && (!f || f.saisiPar !== etat.utilisateur.email)) {
     vue.innerHTML = '<section class="page"><p class="vide">Seul l\'auteur peut modifier cette fiche.</p></section>'; return;
   }
-  const c = f?.contenu || { sens: [{}], unites: [] };
+  const type = f ? f.type : typeNouveau;
+  const t = TYPES[type];
+  const c = f?.contenu || {};
   const langues = estAdmin() ? ['dan', 'toura'] : (etat.membre.langues || []).filter((l) => l !== 'gouro');
   const langue = f?.langue || langues[0] || 'dan';
   const unitesChoisies = new Set(c.unites || []);
+  const resumeUnites = (n) => `Unités du programme concernées (${n} choisie${n > 1 ? 's' : ''})`;
   vue.innerHTML = `
   <section class="page page-editeur">
-    <a class="retour" href="${id ? `#/fiche/${esc(id)}` : '#/carnet'}">← Annuler</a>
-    <h1>${id ? 'Modifier la fiche' : 'Nouvelle fiche — entrée lexicale'}</h1>
-    <p class="aide">Ne saisissez que des formes attestées : recueillies auprès d'un locuteur, ou tirées d'une source citée.
+    <a class="retour" href="${id ? `#/fiche/${esc(id)}` : '#/fiche/nouvelle'}">← ${id ? 'Annuler' : 'Changer de type'}</a>
+    <p class="surtitre">${esc(t.nom)}</p>
+    <h1>${id ? 'Modifier la fiche' : 'Nouvelle fiche'}</h1>
+    <p class="aide">Ne saisissez que des données attestées : recueillies auprès d'un locuteur, ou tirées d'une source citée.
     Les voix s'ajoutent après l'enregistrement de la fiche.</p>
     <form id="form-fiche" novalidate>
       <fieldset>
-        <legend>Le mot</legend>
+        <legend>Langue</legend>
         <div class="grille-2">
           <div><label for="e-langue">Langue</label>
             <select id="e-langue">${langues.map((l) => `<option value="${l}"${l === langue ? ' selected' : ''}>${esc(LANGUES[l])}</option>`).join('')}
@@ -672,38 +599,19 @@ async function vueEditeur(id) {
             <input id="e-variete" list="e-varietes" maxlength="80" value="${esc(c.variete)}">
             <datalist id="e-varietes"></datalist></div>
         </div>
-        <label for="e-forme">Forme écrite, tons notés <span class="requis">obligatoire</span></label>
-        <input id="e-forme" class="champ-langue champ-forme" maxlength="120" value="${esc(c.forme)}" autocomplete="off" spellcheck="false">
-        <div class="grille-3">
-          <div><label for="e-api">Transcription API</label>
-            <input id="e-api" class="champ-langue" maxlength="160" value="${esc(c.api)}" spellcheck="false" placeholder="sans crochets"></div>
-          <div><label for="e-tons">Schéma tonal <span class="requis">pour proposer</span></label>
-            <input id="e-tons" maxlength="40" value="${esc(c.tons)}" placeholder="ex. : H-B" spellcheck="false"></div>
-          <div><label for="e-pluriel">Pluriel</label>
-            <input id="e-pluriel" class="champ-langue" maxlength="120" value="${esc(c.pluriel)}" spellcheck="false"></div>
-        </div>
-        <label for="e-categorie">Catégorie grammaticale <span class="requis">pour proposer</span></label>
-        <select id="e-categorie">${options(CATEGORIES, c.categorie, 'Choisir…')}</select>
       </fieldset>
 
-      <div id="e-sens">${(c.sens && c.sens.length ? c.sens : [{}]).map((s, i) => blocSens(s, i + 1)).join('')}</div>
-      <button class="btn btn-petit btn-secondaire" id="e-ajouter-sens" type="button">+ Autre sens</button>
+      <div id="corps-type">${t.formulaire(c)}</div>
 
       <fieldset>
-        <legend>Contexte</legend>
-        <label for="e-note">Note culturelle (facultatif)</label>
-        <textarea id="e-note" rows="3" maxlength="2000">${esc(c.noteCulturelle)}</textarea>
+        <legend>Programme et source</legend>
         <details class="choix-unites">
-          <summary>Unités du programme où ce mot sera enseigné (${unitesChoisies.size} choisie${unitesChoisies.size > 1 ? 's' : ''})</summary>
+          <summary>${resumeUnites(unitesChoisies.size)}</summary>
           ${(programme.bandes || []).map((b) => `
             <div class="bande-unites"><p class="bande-nom">Bande ${b.numero} — ${esc(b.nom)}</p>
             ${b.unites.map((u) => `<label class="case-unite"><input type="checkbox" value="${esc(u.id)}"${unitesChoisies.has(u.id) ? ' checked' : ''}> <span>${esc(u.id)} · ${esc(u.titre)}</span></label>`).join('')}
             </div>`).join('')}
         </details>
-      </fieldset>
-
-      <fieldset>
-        <legend>Source</legend>
         <div class="grille-2">
           <div><label for="e-source">Type de source <span class="requis">pour proposer</span></label>
             <select id="e-source">${options(SOURCES, f?.source?.type, 'Choisir…')}</select></div>
@@ -713,7 +621,7 @@ async function vueEditeur(id) {
       </fieldset>
 
       <div class="barre-enregistrer">
-        <button class="btn btn-primaire" type="submit" data-statut="brouillon">Enregistrer${id ? ' les modifications' : ' le brouillon'}</button>
+        <button class="btn btn-primaire" type="submit">Enregistrer${id ? ' les modifications' : ' le brouillon'}</button>
       </div>
     </form>
     <div class="palette" id="palette" role="toolbar" aria-label="Caractères spéciaux" hidden>
@@ -727,21 +635,26 @@ async function vueEditeur(id) {
   };
   $('#e-langue').onchange = majVarietes; majVarietes();
 
-  // Sens et exemples dynamiques.
-  const zoneSens = $('#e-sens');
-  const renumeroter = () => $$('[data-sens]', zoneSens).forEach((el, i) => { $('[data-num]', el).textContent = i + 1; });
-  zoneSens.addEventListener('click', (ev) => {
-    const t = ev.target;
-    if (t.matches('[data-ajouter-exemple]')) t.closest('[data-sens]').querySelector('[data-exemples]').insertAdjacentHTML('beforeend', blocExemple());
-    if (t.matches('[data-retirer-exemple]')) t.closest('[data-exemple]').remove();
-    if (t.matches('[data-retirer-sens]')) {
-      if ($$('[data-sens]', zoneSens).length === 1) return notifier('Une fiche garde au moins un sens.', 'erreur');
-      t.closest('[data-sens]').remove(); renumeroter();
+  // Listes dynamiques (sens, exemples, personnes, paires) : ajouter / retirer.
+  const form = $('#form-fiche');
+  form.addEventListener('click', (ev) => {
+    const ajout = ev.target.closest('[data-ajouter]');
+    if (ajout) {
+      const nom = ajout.dataset.ajouter;
+      const portee = ajout.closest('[data-item]') || ajout.parentElement;
+      const liste = portee.querySelector(`[data-liste="${nom}"]`);
+      if (liste && MODELES[nom]) {
+        liste.insertAdjacentHTML('beforeend', MODELES[nom]());
+        const premier = liste.lastElementChild.querySelector('input, textarea, select');
+        if (premier) premier.focus();
+      }
+      return;
     }
+    const retrait = ev.target.closest('[data-retirer]');
+    if (retrait) retrait.closest('[data-item]').remove();
   });
-  $('#e-ajouter-sens').onclick = () => { zoneSens.insertAdjacentHTML('beforeend', blocSens({}, $$('[data-sens]', zoneSens).length + 1)); };
 
-  // Palette de caractères : apparaît sous le champ « langue » actif.
+  // Palette de caractères : apparaît sous le champ « en langue » actif.
   const palette = $('#palette');
   let champActif = null;
   document.addEventListener('focusin', surFocus);
@@ -762,42 +675,32 @@ async function vueEditeur(id) {
   });
 
   $$('.case-unite input').forEach((cb) => cb.addEventListener('change', () => {
-    const n = $$('.case-unite input:checked').length;
-    $('.choix-unites summary').textContent = `Unités du programme où ce mot sera enseigné (${n} choisie${n > 1 ? 's' : ''})`;
+    $('.choix-unites summary').textContent = resumeUnites($$('.case-unite input:checked').length);
   }));
 
-  $('#form-fiche').onsubmit = (ev) => {
+  form.onsubmit = (ev) => {
     ev.preventDefault();
     const contenu = {
-      variete: nfc($('#e-variete').value), forme: nfc($('#e-forme').value), api: nfc($('#e-api').value),
-      tons: nfc($('#e-tons').value), categorie: $('#e-categorie').value, pluriel: nfc($('#e-pluriel').value),
-      sens: $$('[data-sens]', zoneSens).map((el) => {
-        const v = (k) => nfc($(`[data-s="${k}"]`, el).value);
-        return {
-          glossFr: v('glossFr'), glossEn: v('glossEn'), definition: v('definition'),
-          champSemantique: v('champSemantique'), registre: $('[data-s="registre"]', el).value,
-          exemples: $$('[data-exemple]', el).map((x) => {
-            const w = (k) => nfc($(`[data-x="${k}"]`, x).value);
-            return { texte: w('texte'), decoupage: w('decoupage'), glose: w('glose'), traductionFr: w('traductionFr') };
-          }).filter((x) => x.texte || x.traductionFr),
-        };
-      }),
-      noteCulturelle: nfc($('#e-note').value),
+      ...t.lire($('#corps-type')),
+      variete: nfc($('#e-variete').value),
       unites: $$('.case-unite input:checked').map((cb) => cb.value),
     };
     const source = { type: $('#e-source').value, reference: nfc($('#e-reference').value) };
-    if (!contenu.forme) { notifier('La forme écrite est obligatoire.', 'erreur'); $('#e-forme').focus(); return; }
-    const exempleIncomplet = contenu.sens.some((s) => s.exemples.some((x) => !x.texte || !x.traductionFr));
-    if (exempleIncomplet) { notifier('Chaque exemple doit avoir sa phrase en langue et sa traduction.', 'erreur'); return; }
+    const probleme = t.incomplet(contenu);
+    if (probleme) {
+      notifier(probleme, 'erreur');
+      const principal = $('[data-principal]', form);
+      if (principal && !principal.value) principal.focus();
+      return;
+    }
     const langueChoisie = $('#e-langue').value;
-    occupe(ev.submitter, async () => {
+    occupe(ev.submitter || $('.barre-enregistrer button'), async () => {
       if (id) {
-        const statut = f.statut === 'a-revoir' ? 'a-revoir' : f.statut;
-        await S.modifierFiche(id, { langue: langueChoisie, contenu, source, statut });
+        await S.modifierFiche(id, { langue: langueChoisie, contenu, source, statut: f.statut });
         notifier('Modifications enregistrées.', 'succes');
         aller(`#/fiche/${id}`);
       } else {
-        const nouvel = await S.creerFiche({ type: 'entreeLexicale', langue: langueChoisie, contenu, source, statut: 'brouillon' },
+        const nouvel = await S.creerFiche({ type, langue: langueChoisie, contenu, source, statut: 'brouillon' },
           { email: etat.utilisateur.email, nom: etat.membre.nom });
         notifier('Brouillon enregistré. Ajoutez maintenant les voix.', 'succes');
         aller(`#/fiche/${nouvel}`);
@@ -865,34 +768,40 @@ async function vueMembres() {
   });
 }
 
-// ---------------------------------------------------------------- Export pour le site public (administrateur)
+// ---------------------------------------------------------------- Publication vers le site public (administrateur)
 const extension = (mime) => ({ 'audio/webm': 'webm', 'audio/ogg': 'ogg', 'audio/mp4': 'm4a' }[mime] || 'webm');
-const sansVides = (o) => Object.fromEntries(Object.entries(o).filter(([, v]) => v !== '' && v !== undefined && v !== null && !(Array.isArray(v) && !v.length)));
 const isoJour = (d) => (d ? new Date(d).toISOString().slice(0, 10) : undefined);
 function enBase64(octets) {
   let s = '';
   for (let i = 0; i < octets.length; i += 0x8000) s += String.fromCharCode(...octets.subarray(i, i + 0x8000));
   return btoa(s);
 }
+const nettoyer = (v) => (Array.isArray(v) ? v.map(nettoyer)
+  : v && typeof v === 'object' ? sansVides(Object.fromEntries(Object.entries(v).map(([k, x]) => [k, nettoyer(x)]))) : v);
 
 async function vueExport() {
   vue.innerHTML = '<section class="page"><p class="chargement">Chargement…</p></section>';
   const valides = await S.listerFiches({ statut: 'valide' });
+  const archives = valides.filter((f) => f.contenu?.restreint);
+  const publiables = valides.filter((f) => !f.contenu?.restreint);
+  const parType = Object.entries(TYPES).map(([k, t]) => [t.nom, publiables.filter((f) => f.type === k).length]).filter(([, n]) => n);
   vue.innerHTML = `
   <section class="page">
     <div class="tete-page"><div><p class="surtitre">Administration</p><h1>Publication sur le site</h1></div></div>
     <p class="aide">Seules les fiches <b>validées par un second membre</b> partent vers le site public.
-    Les e-mails des membres ne sont jamais exportés : seuls les noms affichés le sont.</p>
+    Les e-mails des membres ne sont jamais exportés : seuls les noms affichés le sont.
+    Les textes marqués « Ne pas diffuser publiquement » restent dans les archives du comité.</p>
     <div class="carte-formulaire">
-      <p class="grand-chiffre">${valides.length}</p>
-      <p>fiche${valides.length > 1 ? 's' : ''} validée${valides.length > 1 ? 's' : ''} prête${valides.length > 1 ? 's' : ''} à publier.</p>
-      <button class="btn btn-primaire" id="x-go" type="button"${valides.length ? '' : ' disabled'}>Télécharger le fichier de publication</button>
+      <p class="grand-chiffre">${publiables.length}</p>
+      <p>fiche${publiables.length > 1 ? 's' : ''} validée${publiables.length > 1 ? 's' : ''} prête${publiables.length > 1 ? 's' : ''} à publier${parType.length ? ` : ${parType.map(([n, k]) => `${k} ${esc(n.toLowerCase())}`).join(', ')}` : ''}.</p>
+      ${archives.length ? `<p class="discret">${archives.length} texte(s) validé(s) gardé(s) en archives, non publié(s).</p>` : ''}
+      <button class="btn btn-primaire" id="x-go" type="button"${publiables.length ? '' : ' disabled'}>Télécharger le fichier de publication</button>
       <p class="aide-champ">Le fichier se télécharge sur cet ordinateur. Claude l'intègre ensuite au site, puis le met en ligne.</p>
     </div>
   </section>`;
   $('#x-go').onclick = (ev) => occupe(ev.currentTarget, async () => {
     const fiches = []; const audios = {};
-    for (const f of valides) {
+    for (const f of publiables) {
       const c = f.contenu || {};
       const voix = await S.listerAudios(f.id);
       const enregistrements = [];
@@ -901,18 +810,17 @@ async function vueExport() {
         audios[`${f.langue}/${fichier}`] = enBase64(await S.octetsAudio(a));
         enregistrements.push(sansVides({ fichier, locuteur: a.locuteur, consentement: a.consentement === true, attribution: a.attribution }));
       }
-      fiches.push(sansVides({
-        id: f.id, langue: f.langue, variete: c.variete, forme: c.forme, api: c.api, tons: c.tons,
-        categorie: c.categorie, pluriel: c.pluriel,
-        sens: (c.sens || []).map((s) => sansVides({ ...s, exemples: (s.exemples || []).map(sansVides) })),
-        noteCulturelle: c.noteCulturelle, enregistrements, unites: c.unites,
-        tracabilite: sansVides({
-          source: sansVides(f.source || {}), saisiPar: f.saisiParNom, dateSaisie: isoJour(f.creeLe),
+      fiches.push(nettoyer({
+        id: f.id, type: f.type, langue: f.langue, variete: c.variete,
+        ...typeDe(f).exporter(c),
+        enregistrements, unites: c.unites,
+        tracabilite: {
+          source: f.source || {}, saisiPar: f.saisiParNom, dateSaisie: isoJour(f.creeLe),
           statut: 'valide', validePar: f.validateurNom, dateValidation: isoJour(f.valideLe),
-        }),
+        },
       }));
     }
-    const paquet = { format: 'mindewoo-publication', version: 1, exporteLe: new Date().toISOString(), fiches, audios };
+    const paquet = { format: 'mindewoo-publication', version: 2, exporteLe: new Date().toISOString(), fiches, audios };
     const url = URL.createObjectURL(new Blob([JSON.stringify(paquet)], { type: 'application/json' }));
     const a = Object.assign(document.createElement('a'), { href: url, download: `mindewoo-publication-${isoJour(new Date())}.json` });
     document.body.append(a); a.click(); a.remove();
