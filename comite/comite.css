@@ -306,3 +306,5 @@ body.mode-apercu::before {
 .barre-dictee.en-cours .micro-dictee { background: var(--coton); animation: pouls-dictee 1.2s var(--easing) infinite; }
 @keyframes pouls-dictee { 50% { transform: scale(0.6); opacity: 0.6; } }
 .dictee-etat { font-size: var(--taille-xs); color: var(--texte-att); flex: 1 1 200px; }
+
+.qui-parle { margin: var(--espace-3) 0 0; font-size: var(--taille-sm); font-weight: 700; color: var(--texte-att); }

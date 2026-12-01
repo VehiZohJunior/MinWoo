@@ -134,10 +134,12 @@ export async function listerAudios(ficheId) {
   return (memoire.audios[ficheId] || []).map((a) => ({ ...a }));
 }
 export async function ajouterAudio(ficheId, a, membre) {
+  const id = ident();
   memoire.audios[ficheId].push({
-    id: ident(), blob: a.blob, mime: a.mime, duree: a.duree, locuteur: a.locuteur, consentement: a.consentement,
+    id, blob: a.blob, mime: a.mime, duree: a.duree, locuteur: a.locuteur, consentement: a.consentement,
     attribution: a.attribution || '', ajoutePar: membre.email, le: maintenant(),
   });
+  return id;
 }
 export async function supprimerAudio(ficheId, audioId) {
   memoire.audios[ficheId] = memoire.audios[ficheId].filter((a) => a.id !== audioId);

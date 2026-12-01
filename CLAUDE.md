@@ -65,6 +65,7 @@ Photos en fond, mélange de toutes les couleurs kita en même temps hors céléb
 5. **Profil** (`app/profil.html`).
 8. **Page de la langue** (`app/langue.html?langue=dan|toura`) — point d'entrée de chaque langue : Apprendre (parcours, lexique, révision), Découvrir (histoire, carte), Créer et pratiquer (conversation, musique, cinéma : « en préparation », voir ci-dessous).
 9. **Histoire** (`app/histoire.html`) — fiche de la langue tirée de `programme.json > specificites` (sourcée), villes, récits validés (`histoire.json`).
+11. **Conversation guidée** (`app/conversation.html`) — scènes = situations de communication validées (`pragmatique.json`, au moins 2 répliques) : écouter réplique par réplique, puis jouer un rôle (choisir la bonne réplique parmi d'autres phrases VALIDÉES, jamais générées) ; s'enregistrer pour se réécouter (rien n'est envoyé). Dans la console, chaque énoncé a « Qui le dit ? » (`parle`) et chaque voix peut être rattachée à un énoncé (`contenu.voixEnonces`, exporté en `enregistrements[].enonce`).
 10. **Carte linguistique** (`app/carte.html`) — Leaflet 1.9.4 (cdnjs) + tuiles OpenStreetMap ; contour du Tonkpi et chefs-lieux dans `content/geo/tonkpi.geojson` (OSM, ODbL, attribution obligatoire) ; lieux validés (`lieux.json`).
 7. **Lexique validé** (`app/lexique.html`) — mots publiés avec voix, source, auteur et visa du second lecteur.
 6. **Programme** (`app/programme.html`) — carte des 6 bandes et 54 unités, lue depuis `content/curriculum/programme.json`.

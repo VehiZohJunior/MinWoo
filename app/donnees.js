@@ -80,3 +80,12 @@ export function serieJours() {
 
 // Autres contenus validés publiés par langue : histoire.json (récits historiques), lieux.json (carte).
 export const contenu = (langue, fichier) => charger(langue, fichier);
+
+// Cauris gagnés en dehors des unités (par exemple dans la conversation guidée).
+export function ajouterCauris(langue, n) {
+  if (!n) return;
+  const p = lireProgres();
+  p[langue] = p[langue] || { unites: {}, cauris: 0 };
+  p[langue].cauris += n;
+  try { localStorage.setItem(CLE_PROGRES, JSON.stringify(p)); } catch { /* navigation privée */ }
+}

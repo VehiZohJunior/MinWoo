@@ -118,10 +118,11 @@ export async function listerAudios(ficheId) {
 }
 export async function ajouterAudio(ficheId, { blob, mime, duree, locuteur, consentement, attribution }, membre) {
   const octets = new Uint8Array(await blob.arrayBuffer());
-  await addDoc(collection(db, 'fiches', ficheId, 'audios'), {
+  const ref = await addDoc(collection(db, 'fiches', ficheId, 'audios'), {
     donnees: Bytes.fromUint8Array(octets), mime, duree, locuteur, consentement, attribution: attribution || '',
     ajoutePar: membre.email, le: serverTimestamp(),
   });
+  return ref.id;
 }
 export const supprimerAudio = (ficheId, audioId) => deleteDoc(doc(db, 'fiches', ficheId, 'audios', audioId));
 export const urlAudio = (a) => URL.createObjectURL(new Blob([a.donnees.toUint8Array()], { type: a.mime }));

@@ -9,13 +9,13 @@
 <link rel="icon" type="image/png" href="icones/favicon-48.png">
 <link rel="apple-touch-icon" href="icones/apple-touch-icon.png">
 <meta name="apple-mobile-web-app-title" content="MinDéWoo">
-<script type="module" src="pwa.js?v=5"></script>
+<script type="module" src="pwa.js?v=6"></script>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,500;9..144,600;9..144,700&family=Noto+Sans:wght@400;500;700&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="../css/tokens.css">
 <link rel="stylesheet" href="../css/patterns.css">
-<link rel="stylesheet" href="../css/components.css?v=5">
+<link rel="stylesheet" href="../css/components.css?v=6">
 <style>
   :focus-visible { outline: 3px solid var(--braise); outline-offset: 2px; }
   .entete { display: flex; align-items: center; gap: var(--espace-3); padding: var(--espace-4) var(--espace-5); max-width: 760px; margin: 0 auto; }
@@ -82,7 +82,7 @@
 </main>
 
 <script type="module">
-  import { LANGUES, langueChoisie, lexique, contenu, jouable, lireProgres, programme, esc } from './donnees.js?v=5';
+  import { LANGUES, langueChoisie, lexique, contenu, jouable, lireProgres, programme, esc } from './donnees.js?v=6';
 
   const langue = langueChoisie();
   const L = LANGUES[langue];
@@ -90,9 +90,10 @@
   document.getElementById('motif').className = `motif motif-${langue}`;
   document.getElementById('nom-langue').innerHTML = langue === 'dan' ? 'Yacouba <small>(dan)</small>' : 'Toura <small>(wan)</small>';
 
-  const [{ entrees }, histoire, lieux, prog] = await Promise.all([
-    lexique(langue), contenu(langue, 'histoire.json'), contenu(langue, 'lieux.json'), programme(),
+  const [{ entrees }, histoire, lieux, prog, pragmatique] = await Promise.all([
+    lexique(langue), contenu(langue, 'histoire.json'), contenu(langue, 'lieux.json'), programme(), contenu(langue, 'pragmatique.json'),
   ]);
+  const nbScenes = pragmatique.entrees.filter((s) => (s.enonces || []).filter((x) => x.texte && x.traductionFr).length >= 2).length;
   const faits = (prog.specificites || {})[langue] || {};
   document.getElementById('region').textContent = faits.region || '';
   document.getElementById('locuteurs').textContent = faits.locuteurs ? `Locuteurs : ${faits.locuteurs}` : '';
@@ -124,7 +125,7 @@
   ].map(module).join('');
 
   document.getElementById('creer').innerHTML = [
-    { prepa: true, titre: 'Conversation', texte: 'Dialoguer pas à pas avec les phrases validées et les vraies voix des locuteurs.', etat: 'En préparation' },
+    { href: `conversation.html${q}`, titre: 'Conversation guidée', texte: 'Écouter des scènes de la vie réelle, puis jouer un rôle avec les vraies phrases des locuteurs.', etat: nbScenes ? `${nbScenes} scène${nbScenes > 1 ? 's' : ''}` : 'Premières scènes en préparation' },
     { prepa: true, titre: 'Atelier musique', texte: 'Écrire une chanson avec l\'aide de l\'IA, la faire chanter par un locuteur.', etat: 'En préparation' },
     { prepa: true, titre: 'Atelier cinéma', texte: 'Créer un court drama : images par l\'IA, dialogues par les locuteurs.', etat: 'En préparation' },
   ].map(module).join('');

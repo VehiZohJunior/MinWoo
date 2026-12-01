@@ -164,6 +164,18 @@ const blocRole = (r = {}) => `
     <button class="lien-discret danger" type="button" data-retirer>Retirer</button>
   </div>`;
 
+
+// Énoncé d'une situation : un exemple glosé + la personne qui le dit (pour la conversation guidée).
+const PERSONNES = { 0: 'Personne 1', 1: 'Personne 2', 2: 'Personne 3', 3: 'Personne 4' };
+const blocEnonce = (x = {}, i = 0) => blocExemple(x)
+  .replace('data-item="exemple"', 'data-item="enonce"')
+  .replace('<button class="lien-discret danger" type="button" data-retirer>Retirer cet exemple</button>',
+    `<label>Qui le dit ?<select data-c="parle">${options(PERSONNES, String(Number.isInteger(x.parle) ? x.parle : i % 2))}</select></label>
+    <button class="lien-discret danger" type="button" data-retirer>Retirer cet énoncé</button>`);
+const lireEnonces = (f) => $$('[data-liste="enonce"] > [data-item="enonce"]', f)
+  .map((x) => ({ texte: champ(x, 'texte'), decoupage: champ(x, 'decoupage'), glose: champ(x, 'glose'), traductionFr: champ(x, 'traductionFr'), parle: Number(champ(x, 'parle')) || 0 }))
+  .filter((x) => x.texte || x.traductionFr);
+
 const situationPragmatique = {
   nom: 'Situation de communication',
   aide: 'Qui parle à qui, comment : saluer, remercier, demander… et ce qu’il faut éviter.',
@@ -180,7 +192,9 @@ const situationPragmatique = {
     </fieldset>
     <fieldset>
       <legend>Ce qui se dit <span class="requis">au moins 1 énoncé pour proposer</span></legend>
-      ${listeExemples(c.enonces && c.enonces.length ? c.enonces : [{}], '+ Énoncé')}
+      <p class="aide-champ">Dans l'ordre de la conversation. « Personne 1 » = la première des personnes en présence ci-dessus.</p>
+      <div class="exemples" data-liste="enonce">${(c.enonces && c.enonces.length ? c.enonces : [{}, {}]).map((x, i) => blocEnonce(x, i)).join('')}</div>
+      <button class="btn btn-petit btn-secondaire" type="button" data-ajouter="enonce">+ Énoncé</button>
     </fieldset>
     <fieldset>
       <legend>À éviter</legend>
@@ -191,7 +205,7 @@ const situationPragmatique = {
     roles: $$('[data-liste="role"] > [data-item="role"]', f)
       .map((el) => ({ role: champ(el, 'role'), age: champ(el, 'age'), relation: champ(el, 'relation') }))
       .filter((r) => r.role || r.age || r.relation),
-    enonces: lireExemples(f),
+    enonces: lireEnonces(f),
     aEviter: champ(f, 'aEviter'),
   }),
   incomplet: (c) => (!c.situation ? 'La situation est obligatoire.'
@@ -202,7 +216,11 @@ const situationPragmatique = {
     ${(c.roles || []).length ? `<h2 class="titre-section">Personnes en présence</h2>
       <ul class="liste-roles">${c.roles.map((r) => `<li><b>${esc(r.role || '—')}</b>${r.age ? ` · ${esc(r.age)}` : ''}${r.relation ? ` · ${esc(r.relation)}` : ''}</li>`).join('')}</ul>` : ''}
     <h2 class="titre-section">Ce qui se dit</h2>
-    ${afficherExemples(c.enonces, lang) || '<p class="vide">Aucun énoncé.</p>'}
+    ${(c.enonces || []).map((x, i) => {
+      const p = Number.isInteger(x.parle) ? x.parle : i % 2;
+      const qui = ((c.roles || [])[p] || {}).role || PERSONNES[p];
+      return `<p class="qui-parle">${i + 1}. ${esc(qui)} :</p>${afficherExemples([x], lang)}`;
+    }).join('') || '<p class="vide">Aucun énoncé.</p>'}
     ${paragraphe('À éviter', c.aEviter)}`,
   controles: [
     'Les énoncés sont exacts (orthographe, tons) et réellement employés dans cette situation.',
@@ -426,4 +444,4 @@ const histoire = {
 };
 
 export const TYPES = { entreeLexicale, pointDeGrammaire, situationPragmatique, texteOral, fichePhonologique, lieu, histoire };
-export const MODELES = { sens: () => blocSens(), exemple: () => blocExemple(), role: () => blocRole(), paire: () => blocPaire() };
+export const MODELES = { sens: () => blocSens(), exemple: () => blocExemple(), enonce: () => blocEnonce(), role: () => blocRole(), paire: () => blocPaire() };

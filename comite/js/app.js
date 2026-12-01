@@ -337,6 +337,7 @@ async function vueFiche(id) {
           <span class="voix-info"><b>${esc(a.locuteur?.id)}</b> · ${esc(a.locuteur?.variete || '')}
           ${a.locuteur?.sexe ? ` · ${a.locuteur.sexe === 'F' ? 'femme' : 'homme'}` : ''}
           ${a.locuteur?.trancheAge ? ` · ${esc(TRANCHES[a.locuteur.trancheAge])}` : ''} · ${a.duree ? duree(a.duree) : ''}
+          ${Number.isInteger((c.voixEnonces || {})[a.id]) ? ` · <b>énoncé ${c.voixEnonces[a.id] + 1}</b>` : ''}
           <span class="consentement-ok">✓ consentement</span></span>
           ${modifiable ? `<button class="lien-discret danger" data-suppr-audio="${esc(a.id)}" type="button">Retirer</button>` : ''}
         </li>`).join('') || '<li class="vide">Aucune voix pour le moment.</li>'}</ul>
@@ -479,6 +480,13 @@ function monterEnregistreur(zone, fiche, apres) {
         </div>
         <label for="l-attribution">Comment le locuteur souhaite être crédité (facultatif)</label>
         <input id="l-attribution" maxlength="120">
+        ${fiche.type === 'situationPragmatique' && (fiche.contenu?.enonces || []).length ? `
+        <label for="l-enonce">Ce que dit cet enregistrement</label>
+        <select id="l-enonce">
+          <option value="">Toute la scène</option>
+          ${fiche.contenu.enonces.map((x, i) => `<option value="${i}">Énoncé ${i + 1} : ${esc((x.texte || '').slice(0, 50))}</option>`).join('')}
+        </select>
+        <p class="aide-champ">Un enregistrement par énoncé permet la conversation guidée sur le site.</p>` : ''}
         <label class="case-consentement"><input type="checkbox" id="l-consent">
           <span>Le locuteur a donné son <b>accord éclairé</b> pour que sa voix soit diffusée publiquement sur MinDéWoo,
           après validation du comité. <span class="requis">obligatoire</span></span></label>
@@ -541,11 +549,17 @@ function monterEnregistreur(zone, fiche, apres) {
     if (!locuteur.id || !locuteur.variete) return notifier('Indiquez le pseudonyme et la variété du locuteur.', 'erreur');
     if (!$('#l-consent').checked) return notifier('Sans consentement du locuteur, la voix ne peut pas être gardée.', 'erreur');
     if (!resultat) return;
+    const choixEnonce = $('#l-enonce') ? $('#l-enonce').value : '';
     occupe(ev.currentTarget, async () => {
-      await S.ajouterAudio(fiche.id, {
+      const idVoix = await S.ajouterAudio(fiche.id, {
         blob: resultat.blob, mime: resultat.mime, duree: resultat.duree, locuteur,
         consentement: true, attribution: nfc($('#l-attribution').value),
       }, { email: etat.utilisateur.email });
+      // Situation : on note quel énoncé dit cette voix (pour la conversation guidée du site).
+      if (choixEnonce !== '' && idVoix) {
+        const contenu = { ...fiche.contenu, voixEnonces: { ...(fiche.contenu.voixEnonces || {}), [idVoix]: Number(choixEnonce) } };
+        await S.modifierFiche(fiche.id, { langue: fiche.langue, contenu, source: fiche.source, statut: fiche.statut });
+      }
       notifier('Voix ajoutée à la fiche.', 'succes');
       apres();
     });
@@ -811,7 +825,11 @@ async function vueExport() {
       for (const [i, a] of voix.entries()) {
         const fichier = `audio/${f.id}-${i + 1}.${extension(a.mime)}`;
         audios[`${f.langue}/${fichier}`] = enBase64(await S.octetsAudio(a));
-        enregistrements.push(sansVides({ fichier, locuteur: a.locuteur, consentement: a.consentement === true, attribution: a.attribution }));
+        const enonce = (c.voixEnonces || {})[a.id];
+        enregistrements.push(sansVides({
+          fichier, locuteur: a.locuteur, consentement: a.consentement === true, attribution: a.attribution,
+          ...(Number.isInteger(enonce) ? { enonce } : {}),
+        }));
       }
       fiches.push(nettoyer({
         id: f.id, type: f.type, langue: f.langue, variete: c.variete,

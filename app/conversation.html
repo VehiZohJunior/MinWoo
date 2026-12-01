@@ -1,0 +1,278 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>MinDéWoo — Conversation guidée</title>
+<link rel="manifest" href="manifest.webmanifest">
+<meta name="theme-color" content="#171B2E">
+<link rel="icon" type="image/png" href="icones/favicon-48.png">
+<link rel="apple-touch-icon" href="icones/apple-touch-icon.png">
+<meta name="apple-mobile-web-app-title" content="MinDéWoo">
+<script type="module" src="pwa.js?v=6"></script>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,500;9..144,600;9..144,700&family=Noto+Sans:wght@400;500;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../css/tokens.css">
+<link rel="stylesheet" href="../css/patterns.css">
+<link rel="stylesheet" href="../css/components.css?v=6">
+<style>
+  :focus-visible { outline: 3px solid var(--braise); outline-offset: 2px; }
+  .entete { display: flex; align-items: center; gap: var(--espace-3); padding: var(--espace-4) var(--espace-5); max-width: 640px; margin: 0 auto; }
+  .retour { font-size: 1.3rem; color: var(--texte-att); text-decoration: none; line-height: 1; background: none; border: none; cursor: pointer; padding: 0; }
+  .titre-page { font-family: var(--police-titres); font-size: var(--taille-lg); font-weight: 600; flex: 1; }
+  .scene { max-width: 640px; margin: 0 auto; padding: 0 var(--espace-5) var(--espace-8); }
+  .scene h1 { font-size: var(--taille-2xl); margin: var(--espace-3) 0 var(--espace-2); line-height: 1.15; }
+  .chapeau { color: var(--texte-att); margin: 0 0 var(--espace-5); }
+
+  .scenes { display: grid; gap: var(--espace-3); }
+  .carte-scene { position: relative; text-align: left; font: inherit; color: var(--texte); background: var(--surface-elevee); border: 1.5px solid var(--bordure); border-radius: var(--rayon-lg); padding: var(--espace-4) var(--espace-5) var(--espace-4) calc(var(--espace-5) + 6px); cursor: pointer; overflow: hidden; }
+  .carte-scene::before { content: ''; position: absolute; left: 0; top: 0; bottom: 0; width: 6px; background: var(--braise); }
+  .carte-scene:hover { border-color: var(--braise); }
+  .carte-scene b { display: block; font-family: var(--police-titres); font-size: var(--taille-lg); }
+  .carte-scene span { font-size: var(--taille-sm); color: var(--texte-att); }
+  .vide { background: var(--surface); border-radius: var(--rayon-lg); padding: var(--espace-6) var(--espace-5); text-align: center; color: var(--texte-att); }
+  .vide b { display: block; color: var(--texte); font-family: var(--police-titres); font-size: var(--taille-lg); margin-bottom: var(--espace-2); }
+
+  .personnes { display: flex; flex-wrap: wrap; gap: var(--espace-2); margin-bottom: var(--espace-4); font-size: var(--taille-sm); color: var(--texte-att); }
+  .modes { display: grid; gap: var(--espace-3); margin: var(--espace-5) 0; }
+  .modes .btn { width: 100%; }
+
+  /* Fil de la conversation : bulles tissées */
+  .fil { display: flex; flex-direction: column; gap: var(--espace-3); margin: var(--espace-4) 0; }
+  .bulle { max-width: 86%; padding: var(--espace-3) var(--espace-4); border-radius: var(--rayon-lg); background: var(--surface-elevee); border: 1.5px solid var(--bordure); animation: apparition var(--duree-base) var(--easing); }
+  .bulle.droite { align-self: flex-end; background: var(--indigo-tisse); border-color: var(--indigo-tisse); color: var(--coton); }
+  .bulle .qui { font-size: var(--taille-xs); font-weight: 700; letter-spacing: 0.05em; text-transform: uppercase; opacity: 0.75; }
+  .bulle .langue { font-size: var(--taille-lg); font-weight: 600; margin: 2px 0; }
+  .bulle .trad { font-size: var(--taille-sm); opacity: 0.8; font-style: italic; }
+  .bulle .actions-bulle { display: flex; gap: var(--espace-2); margin-top: 6px; }
+  .mini { font: inherit; font-size: var(--taille-xs); font-weight: 700; padding: 5px 10px; border-radius: var(--rayon-full); border: 1.5px solid currentColor; background: transparent; color: inherit; cursor: pointer; }
+  @keyframes apparition { from { opacity: 0; transform: translateY(6px); } }
+
+  .tour { background: var(--surface); border-radius: var(--rayon-lg); padding: var(--espace-4); }
+  .tour p { margin: 0 0 var(--espace-3); font-weight: 600; }
+  .choix-reponse { display: grid; gap: var(--espace-2); }
+  .choix-reponse button { text-align: left; font: inherit; color: var(--texte); background: var(--surface-elevee); border: 2px solid var(--bordure); border-radius: var(--rayon-md); padding: var(--espace-3) var(--espace-4); cursor: pointer; }
+  .choix-reponse button:hover { border-color: var(--bleu-delave); }
+  .choix-reponse button.correct { border-color: var(--or-parure); background: color-mix(in srgb, var(--or-parure) 14%, var(--surface-elevee)); }
+  .choix-reponse button.incorrect { border-color: var(--corail-alerte); }
+  .choix-reponse .langue { font-weight: 600; font-size: var(--taille-lg); display: block; }
+  .choix-reponse .trad { font-size: var(--taille-sm); color: var(--texte-att); }
+  .retour-info { font-size: var(--taille-sm); margin-top: var(--espace-3); }
+  .studio-perso { display: flex; flex-wrap: wrap; gap: var(--espace-2); align-items: center; margin-top: var(--espace-3); font-size: var(--taille-sm); }
+  .studio-perso audio { height: 36px; max-width: 100%; }
+  .a-eviter { margin-top: var(--espace-5); padding: var(--espace-4); border-left: 4px solid var(--corail-alerte); background: var(--surface); border-radius: 0 var(--rayon-md) var(--rayon-md) 0; }
+  .a-eviter b { display: block; margin-bottom: 4px; }
+  .fin { text-align: center; margin-top: var(--espace-5); }
+  .note { font-size: var(--taille-xs); color: var(--texte-att); margin-top: var(--espace-5); text-align: center; }
+</style>
+</head>
+<body>
+<div class="motif-tisse"></div>
+<div class="entete">
+  <a class="retour" id="retour" href="langue.html" aria-label="Retour à la page de la langue">←</a>
+  <span class="titre-page">Conversation guidée</span>
+</div>
+
+<main class="scene" id="scene"></main>
+
+<script type="module">
+  import { LANGUES, langueChoisie, contenu, urlVoix, esc, melanger, noterActivite, ajouterCauris } from './donnees.js?v=6';
+
+  const langue = langueChoisie();
+  const L = LANGUES[langue];
+  const scene = document.getElementById('scene');
+  document.title = `MinDéWoo — Conversation en ${L.nom.toLowerCase()}`;
+  document.getElementById('retour').href = `langue.html?langue=${langue}`;
+
+  const { entrees } = await contenu(langue, 'pragmatique.json');
+  // Une scène jouable : au moins 2 énoncés complets.
+  const scenes = entrees.map((s) => ({
+    ...s,
+    enonces: (s.enonces || []).filter((x) => x.texte && x.traductionFr)
+      .map((x, i) => ({ ...x, parle: Number.isInteger(x.parle) ? x.parle : i % 2 })),
+  })).filter((s) => s.enonces.length >= 2);
+  const tousEnonces = scenes.flatMap((s) => s.enonces.map((x) => x.texte));
+
+  const nomPersonne = (s, p) => ((s.roles || [])[p] || {}).role || `Personne ${p + 1}`;
+  const voixDe = (s, i) => (s.enregistrements || []).filter((v) => v.enonce === i);
+  let lecteur = null;
+  const jouer = (url) => { if (lecteur) lecteur.pause(); lecteur = new Audio(url); lecteur.play().catch(() => {}); };
+
+  function liste() {
+    scene.innerHTML = `
+      <h1>${langue === 'dan' ? 'Parler en yacouba' : 'Parler en toura'}</h1>
+      <p class="chapeau">Des scènes de la vie réelle, écrites et enregistrées par des locuteurs natifs, vérifiées par le comité.
+      Écoute une scène, puis joue un rôle.</p>
+      ${scenes.length ? `<div class="scenes">${scenes.map((s, i) => `
+        <button class="carte-scene" type="button" data-scene="${i}">
+          <b>${esc(s.situation)}</b>
+          <span>${s.enonces.length} répliques${(s.enregistrements || []).some((v) => Number.isInteger(v.enonce)) ? ' · avec les voix' : ''}</span>
+        </button>`).join('')}</div>`
+      : `<div class="vide"><b>Les premières scènes arrivent</b>
+          Le comité scientifique enregistre des conversations de tous les jours : saluer un aîné, remercier, demander son chemin…
+          Elles apparaîtront ici dès leur validation, avec la voix des locuteurs.</div>`}
+      <p class="note">Aucune phrase n'est inventée par une machine : tout vient de locuteurs natifs.</p>`;
+    scene.querySelectorAll('[data-scene]').forEach((b) => { b.onclick = () => ouvrir(scenes[b.dataset.scene]); });
+  }
+
+  function bulle(s, x, i, droite) {
+    const voix = voixDe(s, i);
+    return `<div class="bulle${droite ? ' droite' : ''}">
+      <div class="qui">${esc(nomPersonne(s, x.parle))}</div>
+      <div class="langue" lang="${L.iso}">${esc(x.texte)}</div>
+      <div class="trad">« ${esc(x.traductionFr)} »</div>
+      ${voix.length ? `<div class="actions-bulle"><button class="mini" type="button" data-jouer="${esc(urlVoix(langue, voix[0]))}">Écouter</button></div>` : ''}
+    </div>`;
+  }
+  const brancherEcoute = (racine) => racine.querySelectorAll('[data-jouer]').forEach((b) => { b.onclick = () => jouer(b.dataset.jouer); });
+
+  function ouvrir(s) {
+    const personnes = [...new Set(s.enonces.map((x) => x.parle))].sort();
+    scene.innerHTML = `
+      <button class="retour" type="button" id="versListe" aria-label="Toutes les scènes">← Toutes les scènes</button>
+      <h1>${esc(s.situation)}</h1>
+      <div class="personnes">${(s.roles || []).map((r) => `<span>${esc(r.role || '')}${r.relation ? ` (${esc(r.relation)})` : ''}</span>`).join(' · ')}</div>
+      <div class="modes">
+        <button class="btn btn-secondaire" type="button" id="ecouter">Écouter la scène</button>
+        ${personnes.map((p) => `<button class="btn btn-primaire" type="button" data-role="${p}">Jouer : je suis ${esc(nomPersonne(s, p))}</button>`).join('')}
+      </div>`;
+    document.getElementById('versListe').onclick = liste;
+    document.getElementById('ecouter').onclick = () => ecouter(s);
+    scene.querySelectorAll('[data-role]').forEach((b) => { b.onclick = () => jouerRole(s, Number(b.dataset.role)); });
+  }
+
+  // Mode 1 : écouter la scène, réplique par réplique.
+  function ecouter(s) {
+    let i = 0;
+    scene.innerHTML = `
+      <button class="retour" type="button" id="versScene">← ${esc(s.situation)}</button>
+      <div class="fil" id="fil"></div>
+      <div class="fin"><button class="btn btn-primaire" type="button" id="suivant">Réplique suivante</button></div>`;
+    const fil = document.getElementById('fil');
+    document.getElementById('versScene').onclick = () => ouvrir(s);
+    const suivant = () => {
+      const x = s.enonces[i];
+      fil.insertAdjacentHTML('beforeend', bulle(s, x, i, x.parle % 2 === 1));
+      brancherEcoute(fil.lastElementChild);
+      const voix = voixDe(s, i);
+      if (voix.length) jouer(urlVoix(langue, voix[0]));
+      i++;
+      if (i >= s.enonces.length) {
+        document.querySelector('.fin').innerHTML = `${aEviter(s)}<button class="btn btn-primaire" type="button" id="aMoi">À moi de jouer</button>`;
+        document.getElementById('aMoi').onclick = () => ouvrir(s);
+        noterActivite();
+      }
+    };
+    document.getElementById('suivant').onclick = suivant;
+    suivant();
+  }
+
+  const aEviter = (s) => (s.aEviter ? `<div class="a-eviter"><b>À éviter</b>${esc(s.aEviter)}</div>` : '');
+
+  // Mode 2 : jouer un rôle. Les répliques de l'autre s'affichent ; pour les siennes, on choisit la bonne phrase.
+  function jouerRole(s, moi) {
+    let i = 0; let bonnes = 0;
+    scene.innerHTML = `
+      <button class="retour" type="button" id="versScene">← ${esc(s.situation)}</button>
+      <div class="fil" id="fil"></div>
+      <div id="tour"></div>`;
+    document.getElementById('versScene').onclick = () => ouvrir(s);
+    const fil = document.getElementById('fil');
+    const tour = document.getElementById('tour');
+
+    const avancer = () => {
+      tour.innerHTML = '';
+      if (i >= s.enonces.length) return terminer();
+      const x = s.enonces[i];
+      if (x.parle !== moi) {
+        fil.insertAdjacentHTML('beforeend', bulle(s, x, i, false));
+        brancherEcoute(fil.lastElementChild);
+        const voix = voixDe(s, i);
+        if (voix.length) jouer(urlVoix(langue, voix[0]));
+        i++;
+        tour.innerHTML = '<div class="fin"><button class="btn btn-secondaire" type="button" id="continuer">Continuer</button></div>';
+        document.getElementById('continuer').onclick = avancer;
+        return;
+      }
+      // Mon tour : la bonne réplique parmi d'autres phrases validées.
+      const leurres = melanger([...new Set(tousEnonces.filter((t) => t !== x.texte))]).slice(0, 2);
+      if (!leurres.length) { // pas assez de phrases pour un choix : on montre la réplique à dire
+        fil.insertAdjacentHTML('beforeend', bulle(s, x, i, true));
+        brancherEcoute(fil.lastElementChild);
+        i++;
+        tour.innerHTML = `<div class="tour"><p>À toi : dis cette phrase à voix haute.</p>${studioPerso()}<button class="btn btn-primaire" type="button" id="continuer">Continuer</button></div>`;
+        brancherStudio(); document.getElementById('continuer').onclick = avancer;
+        return;
+      }
+      const options = melanger([x.texte, ...leurres]);
+      tour.innerHTML = `<div class="tour">
+        <p>À toi, ${esc(nomPersonne(s, moi))}. Que dis-tu ? <span style="font-weight:400;color:var(--texte-att)">(« ${esc(x.traductionFr)} »)</span></p>
+        <div class="choix-reponse">${options.map((t) => `<button type="button" data-bon="${t === x.texte}"><span class="langue" lang="${L.iso}">${esc(t)}</span></button>`).join('')}</div>
+        <div id="retourInfo"></div></div>`;
+      let essai = 0;
+      tour.querySelectorAll('[data-bon]').forEach((b) => {
+        b.onclick = () => {
+          if (b.dataset.bon === 'true') {
+            if (essai === 0) bonnes++;
+            b.classList.add('correct');
+            tour.querySelectorAll('[data-bon]').forEach((y) => { y.disabled = true; });
+            fil.insertAdjacentHTML('beforeend', bulle(s, x, i, true));
+            brancherEcoute(fil.lastElementChild);
+            const voix = voixDe(s, i);
+            if (voix.length) jouer(urlVoix(langue, voix[0]));
+            i++;
+            document.getElementById('retourInfo').innerHTML = `<p class="retour-info">Bien dit ! Répète-la à voix haute, puis compare avec la voix du locuteur.</p>${studioPerso()}<div class="fin"><button class="btn btn-primaire" type="button" id="continuer">Continuer</button></div>`;
+            brancherStudio(); document.getElementById('continuer').onclick = avancer;
+          } else {
+            essai++;
+            b.classList.add('incorrect'); b.disabled = true;
+            document.getElementById('retourInfo').innerHTML = '<p class="retour-info">Pas tout à fait. Relis la traduction et essaie encore.</p>';
+          }
+        };
+      });
+    };
+
+    const terminer = () => {
+      noterActivite();
+      ajouterCauris(langue, bonnes);
+      tour.innerHTML = `<div class="fin">
+        <p><b>Scène terminée !</b> ${bonnes} bonne${bonnes > 1 ? 's' : ''} réponse${bonnes > 1 ? 's' : ''} du premier coup.</p>
+        ${aEviter(s)}
+        <div class="modes"><button class="btn btn-primaire" type="button" id="rejouer">Rejouer en changeant de rôle</button>
+        <button class="btn btn-secondaire" type="button" id="autre">Une autre scène</button></div></div>`;
+      document.getElementById('rejouer').onclick = () => ouvrir(s);
+      document.getElementById('autre').onclick = liste;
+    };
+    avancer();
+  }
+
+  // Petit studio personnel : s'enregistrer pour se réécouter. Rien n'est envoyé : tout reste sur l'appareil.
+  const studioPerso = () => ((navigator.mediaDevices && window.MediaRecorder) ? `
+    <div class="studio-perso"><button class="mini" type="button" id="maVoix" style="color:var(--braise)">M'enregistrer</button>
+    <span id="etatVoix">Ta voix reste sur ton téléphone.</span></div>` : '');
+  function brancherStudio() {
+    const b = document.getElementById('maVoix');
+    if (!b) return;
+    let rec = null; let morceaux = [];
+    b.onclick = async () => {
+      const etatVoix = document.getElementById('etatVoix');
+      if (rec && rec.state === 'recording') { rec.stop(); return; }
+      try {
+        const flux = await navigator.mediaDevices.getUserMedia({ audio: true });
+        rec = new MediaRecorder(flux); morceaux = [];
+        rec.ondataavailable = (e) => morceaux.push(e.data);
+        rec.onstop = () => {
+          flux.getTracks().forEach((p) => p.stop());
+          b.textContent = 'Recommencer';
+          etatVoix.innerHTML = `<audio controls src="${URL.createObjectURL(new Blob(morceaux, { type: rec.mimeType }))}"></audio>`;
+        };
+        rec.start(); b.textContent = 'Arrêter'; etatVoix.textContent = 'Je t\'écoute…';
+      } catch { etatVoix.textContent = 'Micro indisponible : autorise-le dans le navigateur.'; }
+    };
+  }
+
+  liste();
+</script>
+</body>
+</html>
