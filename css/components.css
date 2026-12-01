@@ -89,3 +89,8 @@ button.carte-installer { cursor: pointer; }
 .carte-installer > span { display: flex; flex-direction: column; }
 .carte-installer b { font-family: var(--police-titres); }
 .carte-installer span span { font-size: var(--taille-sm); color: var(--texte-att); }
+.installer-secours { margin-top: var(--espace-3); padding: var(--espace-3) var(--espace-4); border-radius: var(--rayon-lg); background: var(--surface); font-size: var(--taille-sm); }
+.installer-secours summary { cursor: pointer; font-weight: 700; color: var(--texte); padding: 4px 0; }
+.installer-secours ol { margin: var(--espace-2) 0; padding-left: 1.3em; color: var(--texte); }
+.installer-secours li { margin-bottom: 6px; }
+.installer-note { margin: 0; color: var(--texte-att); font-size: var(--taille-xs); }
