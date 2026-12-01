@@ -9,13 +9,13 @@
 <link rel="icon" type="image/png" href="icones/favicon-48.png">
 <link rel="apple-touch-icon" href="icones/apple-touch-icon.png">
 <meta name="apple-mobile-web-app-title" content="MinDéWoo">
-<script type="module" src="pwa.js?v=3"></script>
+<script type="module" src="pwa.js?v=4"></script>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,500;9..144,600;9..144,700&family=Noto+Sans:wght@400;500;700&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="../css/tokens.css">
 <link rel="stylesheet" href="../css/patterns.css">
-<link rel="stylesheet" href="../css/components.css?v=3">
+<link rel="stylesheet" href="../css/components.css?v=4">
 <style>
   .entete-profil {
     display: flex; align-items: center; gap: var(--espace-3);
@@ -75,6 +75,9 @@
   .carte-langue .entete-langue-mini span { color: var(--texte-att); }
   .barre-progression { height: 10px; background: var(--ivoire-cauris); border-radius: var(--rayon-full); overflow: hidden; }
   .barre-progression .remplie { height: 100%; background: var(--or-parure); border-radius: var(--rayon-full); }
+  a.carte-langue { display: block; text-decoration: none; color: var(--texte); }
+  .note-appareil { font-size: var(--taille-xs); color: var(--texte-att); text-align: center; margin-top: var(--espace-5); }
+  .visually-hidden { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); }
 </style>
 </head>
 <body>
@@ -91,13 +94,13 @@
     <div class="avatar">A</div>
     <div class="identite-texte">
       <div class="nom">Apprenant·e MinDéWoo</div>
-      <div class="serie">🔥 Série de 3 jours</div>
+      <div class="serie"></div>
     </div>
   </div>
 
   <div class="carte-cauris-total">
     <div class="info">
-      <b>3</b>
+      <b>0</b>
       <span>cauris collectés</span>
     </div>
     <svg class="cauris obtenu" viewBox="0 0 100 60">
@@ -139,22 +142,48 @@
   </div>
 
   <h2 class="titre-section">Progression par langue</h2>
-  <div class="carte-langue">
-    <div class="entete-langue-mini">
-      <b>Yacouba</b>
-      <span>2 / 6 leçons</span>
-    </div>
-    <div class="barre-progression"><div class="remplie" style="width:33%"></div></div>
-  </div>
-  <div class="carte-langue">
-    <div class="entete-langue-mini">
-      <b>Toura</b>
-      <span>0 / 6 leçons</span>
-    </div>
-    <div class="barre-progression"><div class="remplie" style="width:0%"></div></div>
-  </div>
+  <div id="progressionLangues"></div>
+  <p class="note-appareil">La progression est gardée sur ce téléphone. Aucun compte n'est nécessaire.</p>
 
 </main>
 
+<script type="module">
+  import { LANGUES, lireProgres, serieJours, programme } from './donnees.js?v=4';
+  const $ = (s) => document.querySelector(s);
+  const progres = lireProgres();
+  const serie = serieJours();
+  const cauris = Object.values(progres).reduce((t, p) => t + (p.cauris || 0), 0);
+  const faites = (l) => Object.keys((progres[l] || {}).unites || {}).length;
+  const prog = await programme();
+  // Unités ouvertes dans l'application : bandes 0 et 1 du programme.
+  const unitesBandes01 = (prog.bandes || []).slice(0, 2).flatMap((b) => b.unites.map((u) => u.id));
+  const bande0 = ((prog.bandes || [])[0] || { unites: [] }).unites.map((u) => u.id);
+  const bande0Finie = (l) => bande0.length && bande0.every((id) => ((progres[l] || {}).unites || {})[id]);
+
+  $('.serie').textContent = serie ? `Série de ${serie} jour${serie > 1 ? 's' : ''}` : 'Pas encore de série : termine un exercice aujourd\'hui';
+  $('.carte-cauris-total .info b').textContent = cauris;
+  $('.carte-cauris-total .info span').textContent = `cauris collecté${cauris > 1 ? 's' : ''} sur ce téléphone`;
+
+  const parures = [
+    ['🌱', 'Première unité', faites('dan') + faites('toura') >= 1],
+    ['🔥', '3 jours de suite', serie >= 3],
+    ['💛', '10 cauris', cauris >= 10],
+    ['📖', 'Bande 0 du yacouba', bande0Finie('dan')],
+    ['🗣️', 'Toura débuté', faites('toura') >= 1],
+    ['👑', '30 jours de suite', serie >= 30],
+  ];
+  $('.grille-parures').innerHTML = parures.map(([m, nom, ok]) =>
+    `<div class="parure${ok ? '' : ' verrouillee'}"><div class="medaillon" aria-hidden="true">${m}</div><div class="nom-parure">${nom}${ok ? '' : '<span class="visually-hidden"> (pas encore gagnée)</span>'}</div></div>`).join('');
+
+  const total = unitesBandes01.length || 1;
+  $('#progressionLangues').innerHTML = Object.entries(LANGUES).map(([cle, l]) => {
+    const n = faites(cle);
+    const pct = Math.round((n / total) * 100);
+    return `<a class="carte-langue" href="parcours.html?langue=${cle}">
+      <div class="entete-langue-mini"><b>${l.nom}</b><span>${n} / ${total} unités</span></div>
+      <div class="barre-progression"><div class="remplie" style="width:${pct}%"></div></div>
+    </a>`;
+  }).join('');
+</script>
 </body>
 </html>

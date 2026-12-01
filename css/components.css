@@ -100,3 +100,4 @@ button.carte-installer { cursor: pointer; }
 .carte-installer-ouverte ol { margin: 0; padding-left: 1.3em; font-size: var(--taille-sm); }
 .carte-installer-ouverte li { margin-bottom: 6px; }
 .installer-auto { width: 100%; font-size: var(--taille-sm); padding: 10px 16px; }
+[hidden] { display: none !important; }

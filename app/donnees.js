@@ -57,3 +57,23 @@ export function noterUniteTerminee(langue, unite, cauris) {
 export async function programme() {
   try { return await (await fetch('../content/curriculum/programme.json')).json(); } catch { return { bandes: [] }; }
 }
+
+// Série de jours d'apprentissage (sur cet appareil) : un jour compte dès qu'un exercice est terminé.
+const CLE_JOURS = 'mindewoo-jours';
+const jourLocal = (d = new Date()) => `${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2, '0')}-${String(d.getDate()).padStart(2, '0')}`;
+export function noterActivite() {
+  try {
+    const jours = new Set(JSON.parse(localStorage.getItem(CLE_JOURS)) || []);
+    jours.add(jourLocal());
+    localStorage.setItem(CLE_JOURS, JSON.stringify([...jours].sort().slice(-400)));
+  } catch { /* navigation privée */ }
+}
+export function serieJours() {
+  let jours;
+  try { jours = new Set(JSON.parse(localStorage.getItem(CLE_JOURS)) || []); } catch { return 0; }
+  const d = new Date();
+  if (!jours.has(jourLocal(d))) d.setDate(d.getDate() - 1); // la série tient encore si on a pratiqué hier
+  let n = 0;
+  while (jours.has(jourLocal(d))) { n++; d.setDate(d.getDate() - 1); }
+  return n;
+}

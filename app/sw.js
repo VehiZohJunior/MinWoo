@@ -4,7 +4,7 @@
 // - Voix : gardées dès la première écoute (ou avec « Garder les voix sur ce téléphone »).
 // À CHAQUE MISE EN LIGNE qui modifie un fichier de app/ ou css/, augmenter VERSION.
 
-const VERSION = 'v3';
+const VERSION = 'v4';
 const COQUILLE = `mindewoo-coquille-${VERSION}`;
 const CONTENUS = 'mindewoo-contenus';
 const VOIX = 'mindewoo-voix';
@@ -19,7 +19,10 @@ const FICHIERS_COQUILLE = [
 ];
 
 self.addEventListener('install', (ev) => {
-  ev.waitUntil(caches.open(COQUILLE).then((c) => c.addAll(FICHIERS_COQUILLE)).then(() => self.skipWaiting()));
+  // cache: 'reload' : toujours la version fraîche du serveur, jamais une copie périmée du navigateur.
+  ev.waitUntil(caches.open(COQUILLE)
+    .then((c) => c.addAll(FICHIERS_COQUILLE.map((u) => new Request(u, { cache: 'reload' }))))
+    .then(() => self.skipWaiting()));
 });
 
 self.addEventListener('activate', (ev) => {
