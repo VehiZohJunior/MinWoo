@@ -1,0 +1,475 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="robots" content="noindex">
+<title>MinDéWoo — Fiche de recherche</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,600;9..144,700&family=Noto+Sans:wght@400;500;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../css/tokens.css">
+<link rel="stylesheet" href="../css/patterns.css">
+<style>
+  body { margin: 0; background: var(--bg); color: var(--texte); font-family: var(--police-texte); line-height: 1.55; }
+  main { max-width: 860px; margin: 0 auto; padding: var(--espace-6) var(--espace-5) var(--espace-8); }
+  h1, h2, h3, h4 { font-family: var(--police-titres); line-height: 1.2; }
+  h1 { font-size: var(--taille-3xl); margin: 0 0 var(--espace-2); }
+  h2 { font-size: var(--taille-xl); margin: var(--espace-7) 0 var(--espace-3); padding-top: var(--espace-3); border-top: 3px solid var(--braise); }
+  h3 { font-size: var(--taille-lg); margin: var(--espace-5) 0 var(--espace-2); }
+  h3 small { font-family: var(--police-texte); font-size: var(--taille-xs); color: var(--texte-att); font-weight: 700; letter-spacing: 0.05em; }
+  h4 { margin: 0; font-size: var(--taille-base); flex: 1; }
+  .chapeau { color: var(--texte-att); max-width: 64ch; }
+  .regle { background: var(--surface); border-left: 4px solid var(--braise); padding: var(--espace-3) var(--espace-4); border-radius: 0 var(--rayon-md) var(--rayon-md) 0; }
+  ul.cases { list-style: none; padding: 0; margin: var(--espace-2) 0; }
+  ul.cases li { display: flex; gap: 10px; align-items: flex-start; padding: 5px 0; break-inside: avoid; }
+  .case { width: 15px; height: 15px; border: 1.5px solid var(--texte-att); border-radius: 3px; flex-shrink: 0; margin-top: 4px; display: inline-block; vertical-align: -2px; }
+  table { width: 100%; border-collapse: collapse; font-size: var(--taille-sm); }
+  th, td { text-align: left; padding: 8px; border-bottom: 1px solid var(--bordure); vertical-align: top; }
+  th { font-size: var(--taille-xs); text-transform: uppercase; letter-spacing: 0.05em; color: var(--texte-att); }
+  .unite { border: 1px solid var(--bordure); border-radius: var(--rayon-md); padding: var(--espace-3) var(--espace-4); margin: var(--espace-3) 0; background: var(--surface-elevee); break-inside: avoid; }
+  .unite header { display: flex; gap: var(--espace-3); align-items: baseline; flex-wrap: wrap; }
+  .unite .id { font-weight: 700; color: var(--braise); font-size: var(--taille-sm); }
+  .unite .langues { font-size: var(--taille-xs); color: var(--texte-att); display: inline-flex; gap: 6px; align-items: center; }
+  .unite p { margin: var(--espace-2) 0; font-size: var(--taille-sm); }
+  .intention, .source { color: var(--texte-att); font-size: var(--taille-sm); }
+  .sommaire { columns: 2; font-size: var(--taille-sm); }
+  .sommaire a { color: var(--texte); }
+  .imprimer { font: inherit; font-weight: 700; padding: 10px 18px; border-radius: var(--rayon-md); border: none; background: var(--braise); color: var(--coton); cursor: pointer; }
+  @media print { .imprimer, .motif-tisse { display: none; } body { background: #fff; color: #000; } h2 { break-before: page; } h2:first-of-type { break-before: auto; } }
+</style>
+</head>
+<body>
+<div class="motif-tisse"></div>
+<main>
+  <p style="font-size:var(--taille-xs);font-weight:700;letter-spacing:0.1em;text-transform:uppercase;color:var(--texte-att)">MinDéWoo · Comité scientifique</p>
+  <h1>Fiche de recherche</h1>
+  <p class="chapeau">Tout le travail scientifique qui reste à faire pour remplir MinDéWoo, en un seul document : les décisions à prendre,
+  les données à rechercher et à recueillir, et l'endroit où les saisir dans la console du comité.
+  Cochez au fur et à mesure (la page s'imprime).</p>
+  <p><button class="imprimer" type="button" onclick="window.print()">Imprimer cette fiche</button></p>
+  <p class="regle"><b>Règle d'or :</b> aucune donnée de langue n'est inventée ni générée par une machine. Chaque mot, phrase ou texte vient d'un
+  locuteur ou d'une source citée, avec son consentement, puis il est validé par un second membre du comité avant d'être publié.</p>
+
+  <nav class="sommaire" aria-label="Sommaire"><ol>
+    <li><a href="#decisions">Décisions préalables du comité</a></li>
+    <li><a href="#lancement">Objectifs pour le lancement</a></li>
+    <li><a href="#langues">Ce que disent les sources (à vérifier et documenter)</a></li>
+    <li><a href="#unites">Unité par unité : les 54 unités du programme</a></li>
+    <li><a href="#situations">Situations de communication</a></li>
+    <li><a href="#textes">Textes oraux</a></li>
+    <li><a href="#histoire">Histoire</a></li>
+    <li><a href="#carte">Carte linguistique</a></li>
+    <li><a href="#voix">Voix et consentement</a></li>
+    <li><a href="#saisie">Où saisir chaque donnée</a></li>
+    <li><a href="#biblio">Ouvrages à consulter</a></li>
+  </ol></nav>
+
+  <h2 id="decisions">1. Décisions préalables du comité</h2>
+  <p class="chapeau">À trancher avant la saisie en masse : elles s'appliquent à toutes les fiches.</p>
+  <ul class="cases"><li><span class="case" aria-hidden="true"></span><span><b>Norme de référence du dan</b> — gouèta, blo, ou deux parcours parallèles (voir Vydrin 2021).</span></li><li><span class="case" aria-hidden="true"></span><span><b>Dialecte de référence du toura</b> — parmi Naò, Boo, Yiligele, Gwéò, Wáádú, Guse.</span></li><li><span class="case" aria-hidden="true"></span><span><b>Orthographe officielle</b> — adoption formelle de l&#x27;alphabet, de la notation des tons et de la nasalité, et des règles de découpage des mots (Idiatov pour le toura).</span></li><li><span class="case" aria-hidden="true"></span><span><b>Conventions de glose</b> — abréviations de Leipzig retenues pour le dan et le toura (liste partagée par tout le comité).</span></li><li><span class="case" aria-hidden="true"></span><span><b>Liste de fréquence</b> — première liste des 500 mots les plus courants, pour ordonner le vocabulaire des bandes 1 et 2.</span></li><li><span class="case" aria-hidden="true"></span><span><b>Contenus culturels</b> — ce qui peut être enseigné publiquement, et ce qui reste réservé (jamais publié).</span></li><li><span class="case" aria-hidden="true"></span><span><b>Deuxième membre du comité</b> — au moins un second membre par langue, pour valider les fiches.</span></li></ul>
+
+  <h2 id="lancement">2. Objectifs pour le lancement</h2>
+  <table><thead><tr><th></th><th>Objectif</th><th>Contenu</th><th>Remarque</th></tr></thead><tbody>
+  <tr><td><span class="case"></span></td><td><b>Bande 0 complète (6 unités)</b></td><td>sons, tons, écriture, salutations, se présenter</td><td>dan puis toura</td></tr><tr><td><span class="case"></span></td><td><b>Bande 1 complète (12 unités)</b></td><td>famille, corps, nombres, possession, lieux du village…</td><td>dan puis toura</td></tr><tr><td><span class="case"></span></td><td><b>Lexique</b></td><td>180 mots (bandes 0 et 1), 3 voix chacun</td><td>au moins 2 mots validés par unité pour l&#x27;ouvrir</td></tr><tr><td><span class="case"></span></td><td><b>Paires minimales</b></td><td>30 paires (tons et voyelles)</td><td>pour l&#x27;unité « La musique des mots »</td></tr><tr><td><span class="case"></span></td><td><b>Scènes de conversation</b></td><td>6 scènes, une voix par réplique</td><td>salutations, présentation, famille, marché…</td></tr><tr><td><span class="case"></span></td><td><b>Histoire</b></td><td>5 récits sourcés</td><td>la langue, le peuple, Man, Biankouma, Sipilou</td></tr><tr><td><span class="case"></span></td><td><b>Carte</b></td><td>30 villages et villes, avec la variété parlée</td><td>coordonnées prises sur la carte de la console</td></tr>
+  </tbody></table>
+
+  <h2 id="langues">3. Ce que disent les sources (à vérifier et documenter)</h2>
+  <p class="chapeau">Faits déjà cités dans MinDéWoo d'après les publications. Chacun doit être confirmé par le comité et illustré par des fiches enregistrées.</p>
+  <section class="langue"><h3>Dan (yacouba)</h3><ul class="cases"><li><span class="case" aria-hidden="true"></span><span><b>Nom</b> : Dan (yacouba)</span></li><li><span class="case" aria-hidden="true"></span><span><b>Locuteurs</b> : environ 1 300 000 en Côte d&#x27;Ivoire (Vydrin 2021)</span></li><li><span class="case" aria-hidden="true"></span><span><b>Région</b> : Départements de Biankouma, Sipilou et Man (Tonkpi) ; Liberia (Gio)</span></li><li><span class="case" aria-hidden="true"></span><span><b>Normes</b> : Dialecte gouèta (Santa) pour la zone nord-est ; dialecte de Blo pour la zone sud-ouest (Vydrin 2021)<br><i>À recueillir : la décision du comité sur la norme enseignée</i></span></li><li><span class="case" aria-hidden="true"></span><span><b>Voyelles</b> : 12 voyelles orales et 9 nasales ; nasalité notée par -n après la voyelle<br><i>À recueillir : une fiche phonologique par voyelle orale et nasale, avec paires minimales</i></span></li><li><span class="case" aria-hidden="true"></span><span><b>Consonnes</b> : Dont labio-vélaires kp, gb ; labialisées kw, gw ; implosives notées bh, dh<br><i>À recueillir : une fiche par consonne particulière (labio-vélaires, labialisées, implosives), avec exemples enregistrés</i></span></li><li><span class="case" aria-hidden="true"></span><span><b>Tons</b> : 5 tons ponctuels (extra-haut, haut, moyen, bas, extra-bas) et 3 tons modulés ; le ton porte aussi la grammaire (aspect, pluriel, construction génitivale)<br><i>À recueillir : une fiche par ton et par opposition de tons, avec au moins 5 paires minimales chacune</i></span></li><li><span class="case" aria-hidden="true"></span><span><b>Grammaire</b> : Sujet – marque prédicative pronominale – objet – verbe – oblique ; 10 séries de pronoms ; noms relationnels (inaliénables) et noms libres (aliénables, avec connecteur) ; noms locatifs avec déclinaison ; postpositions<br><i>À recueillir : un point de grammaire pour chaque élément cité, avec au moins 4 exemples glosés</i></span></li></ul><p class="source">Sources : Vydrin, V. (2021). Esquisse de grammaire du dan de l&#x27;Est (dialecte de Gouèta). Mandenkan 64, 3-80.</p></section><section class="langue"><h3>Toura (wan)</h3><ul class="cases"><li><span class="case" aria-hidden="true"></span><span><b>Nom</b> : Toura (wan)</span></li><li><span class="case" aria-hidden="true"></span><span><b>Locuteurs</b> : environ 50 000 à 67 000 (selon les sources, 2005-2017)</span></li><li><span class="case" aria-hidden="true"></span><span><b>Région</b> : Département de Biankouma, zone montagneuse au nord-est de Man ; diaspora à Abidjan et Yamoussoukro</span></li><li><span class="case" aria-hidden="true"></span><span><b>Dialectes</b> : Naò, Boo, Yiligele, Gwéò, Wáádú, Guse<br><i>À recueillir : pour chaque variété : villages, différences notables, au moins une voix</i></span></li><li><span class="case" aria-hidden="true"></span><span><b>Tons</b> : 4 tons ponctuels (Bearth 1968) ; orthographe : haut ‹á›, mi-haut ‹â›, mi-bas non marqué, bas ‹à› ; enclitiques tonals notés après le mot<br><i>À recueillir : une fiche par ton et par opposition de tons, avec au moins 5 paires minimales chacune</i></span></li><li><span class="case" aria-hidden="true"></span><span><b>Écriture</b> : Orthographe pratique élaborée par Thomas Bearth ; nasalité notée par -n ; question du découpage des mots composés traitée par Idiatov<br><i>À recueillir : les règles d&#x27;orthographe arrêtées par le comité, avec exemples</i></span></li><li><span class="case" aria-hidden="true"></span><span><b>Grammaire</b> : Même architecture mandé-sud (ordre S–Aux–O–V–X, possession aliénable/inaliénable, postpositions) ; les détails propres au toura sont à établir à partir de Bearth (1971, 1983) et Idiatov (2008)<br><i>À recueillir : un point de grammaire pour chaque élément cité, avec au moins 4 exemples glosés</i></span></li></ul><p class="source">Sources : Bearth, T. (1971). L&#x27;énoncé toura. SIL ; Idiatov, D. (2008). Dictionnaire toura-français ; Idiatov, D. La détermination des limites des mots : l&#x27;exemple de l&#x27;orthographe toura. Mandenkan 41.</p></section>
+
+  <h2 id="unites">4. Unité par unité : les 54 unités du programme</h2>
+  <p class="chapeau">Pour chaque unité, ce qu'il faut recueillir selon ses pistes, et le type de fiche à créer dans la console.
+  Cochez « dan » et « toura » quand l'unité est complète dans chaque langue. Une unité s'ouvre sur le site dès que 2 mots enregistrés y sont validés.</p>
+  
+    <section class="bande">
+      <h3>Bande 0 — Ouvrir l&#x27;oreille <small>Pré-A1 · 6 unités</small></h3>
+      <p class="intention">Entendre la langue telle qu&#x27;elle est avant de la parler : ses tons, ses voyelles, ses consonnes, son écriture, et les premières paroles d&#x27;accueil.</p>
+      
+      <article class="unite">
+        <header><span class="id">b0-u1</span><h4>La musique des mots</h4>
+          <span class="langues"><span class="case" aria-hidden="true"></span> dan <span class="case" aria-hidden="true"></span> toura</span></header>
+        <p><b>Objectif :</b> Percevoir que la hauteur de la voix change le sens d&#x27;un mot.<br><b>Tâche finale :</b> Reconnaître dix paires de mots qui ne diffèrent que par le ton.</p>
+        <ul class="cases"><li><span class="case" aria-hidden="true"></span><span><b>Sons et tons</b> → <i>Fiche phonologique</i> : le son ou le ton travaillé, avec au moins 5 paires minimales enregistrées</span></li></ul>
+      </article>
+      <article class="unite">
+        <header><span class="id">b0-u2</span><h4>Voyelles orales et nasales</h4>
+          <span class="langues"><span class="case" aria-hidden="true"></span> dan <span class="case" aria-hidden="true"></span> toura</span></header>
+        <p><b>Objectif :</b> Distinguer et lire les voyelles orales et nasales.<br><b>Tâche finale :</b> Dictée de voyelles.</p>
+        <ul class="cases"><li><span class="case" aria-hidden="true"></span><span><b>Sons et tons</b> → <i>Fiche phonologique</i> : le son ou le ton travaillé, avec au moins 5 paires minimales enregistrées</span></li><li><span class="case" aria-hidden="true"></span><span><b>Écriture</b> → <i>Point de grammaire (piste Écriture)</i> : la règle d&#x27;orthographe et au moins 5 exemples écrits et enregistrés</span></li></ul>
+      </article>
+      <article class="unite">
+        <header><span class="id">b0-u3</span><h4>Les consonnes de la région</h4>
+          <span class="langues"><span class="case" aria-hidden="true"></span> dan <span class="case" aria-hidden="true"></span> toura</span></header>
+        <p><b>Objectif :</b> Percevoir et prononcer les labio-vélaires (kp, gb), les labialisées (kw, gw) et les implosives (bh, dh).<br><b>Tâche finale :</b> Répéter et comparer une série de mots.</p>
+        <ul class="cases"><li><span class="case" aria-hidden="true"></span><span><b>Sons et tons</b> → <i>Fiche phonologique</i> : le son ou le ton travaillé, avec au moins 5 paires minimales enregistrées</span></li><li><span class="case" aria-hidden="true"></span><span><b>Écriture</b> → <i>Point de grammaire (piste Écriture)</i> : la règle d&#x27;orthographe et au moins 5 exemples écrits et enregistrés</span></li></ul>
+      </article>
+      <article class="unite">
+        <header><span class="id">b0-u4</span><h4>Lire et écrire les tons</h4>
+          <span class="langues"><span class="case" aria-hidden="true"></span> dan <span class="case" aria-hidden="true"></span> toura</span></header>
+        <p><b>Objectif :</b> Lire la notation officielle des tons et de la nasalité.<br><b>Tâche finale :</b> Lire à voix haute cinq mots écrits.</p>
+        <ul class="cases"><li><span class="case" aria-hidden="true"></span><span><b>Écriture</b> → <i>Point de grammaire (piste Écriture)</i> : la règle d&#x27;orthographe et au moins 5 exemples écrits et enregistrés</span></li><li><span class="case" aria-hidden="true"></span><span><b>Sons et tons</b> → <i>Fiche phonologique</i> : le son ou le ton travaillé, avec au moins 5 paires minimales enregistrées</span></li></ul>
+      </article>
+      <article class="unite">
+        <header><span class="id">b0-u5</span><h4>Bonjour, au fil de la journée</h4>
+          <span class="langues"><span class="case" aria-hidden="true"></span> dan <span class="case" aria-hidden="true"></span> toura</span></header>
+        <p><b>Objectif :</b> Saluer et répondre selon le moment et la personne.<br><b>Tâche finale :</b> Saluer un aîné le matin et répondre à sa question.</p>
+        <ul class="cases"><li><span class="case" aria-hidden="true"></span><span><b>Usage</b> → <i>Situation de communication</i> : une scène réelle : qui parle à qui, 4 à 8 répliques, une voix par réplique, ce qu&#x27;il faut éviter</span></li><li><span class="case" aria-hidden="true"></span><span><b>Culture et milieu</b> → <i>Récit historique / Lieu / Entrée lexicale</i> : le contexte culturel ou géographique, avec ses sources</span></li></ul>
+      </article>
+      <article class="unite">
+        <header><span class="id">b0-u6</span><h4>Je m&#x27;appelle…</h4>
+          <span class="langues"><span class="case" aria-hidden="true"></span> dan <span class="case" aria-hidden="true"></span> toura</span></header>
+        <p><b>Objectif :</b> Se nommer et demander le nom de quelqu&#x27;un.<br><b>Tâche finale :</b> Se présenter en une phrase.</p>
+        <ul class="cases"><li><span class="case" aria-hidden="true"></span><span><b>Usage</b> → <i>Situation de communication</i> : une scène réelle : qui parle à qui, 4 à 8 répliques, une voix par réplique, ce qu&#x27;il faut éviter</span></li><li><span class="case" aria-hidden="true"></span><span><b>Grammaire</b> → <i>Point de grammaire</i> : la règle expliquée simplement et au moins 4 exemples glosés</span></li></ul>
+      </article>
+    </section>
+    <section class="bande">
+      <h3>Bande 1 — Premiers pas <small>A1 · 12 unités</small></h3>
+      <p class="intention">Nommer les personnes, le corps, les choses et les lieux proches ; construire ses premières phrases verbales.</p>
+      
+      <article class="unite">
+        <header><span class="id">b1-u1</span><h4>La famille proche</h4>
+          <span class="langues"><span class="case" aria-hidden="true"></span> dan <span class="case" aria-hidden="true"></span> toura</span></header>
+        <p><b>Objectif :</b> Nommer la parenté ; la possession inaliénable (noms de parenté et de corps sans connecteur).<br><b>Tâche finale :</b> Présenter trois membres de sa famille.</p>
+        <ul class="cases"><li><span class="case" aria-hidden="true"></span><span><b>Mots</b> → <i>Entrée lexicale</i> : environ 15 mots du thème : forme, tons, sens, un exemple, 3 voix</span></li><li><span class="case" aria-hidden="true"></span><span><b>Grammaire</b> → <i>Point de grammaire</i> : la règle expliquée simplement et au moins 4 exemples glosés</span></li><li><span class="case" aria-hidden="true"></span><span><b>Culture et milieu</b> → <i>Récit historique / Lieu / Entrée lexicale</i> : le contexte culturel ou géographique, avec ses sources</span></li></ul>
+      </article>
+      <article class="unite">
+        <header><span class="id">b1-u2</span><h4>Le corps</h4>
+          <span class="langues"><span class="case" aria-hidden="true"></span> dan <span class="case" aria-hidden="true"></span> toura</span></header>
+        <p><b>Objectif :</b> Nommer les parties du corps ; observer leurs emplois imagés.<br><b>Tâche finale :</b> Dire où l&#x27;on a mal.</p>
+        <ul class="cases"><li><span class="case" aria-hidden="true"></span><span><b>Mots</b> → <i>Entrée lexicale</i> : environ 15 mots du thème : forme, tons, sens, un exemple, 3 voix</span></li><li><span class="case" aria-hidden="true"></span><span><b>Grammaire</b> → <i>Point de grammaire</i> : la règle expliquée simplement et au moins 4 exemples glosés</span></li><li><span class="case" aria-hidden="true"></span><span><b>Sens</b> → <i>Entrée lexicale (sens multiples) ou Point de grammaire (piste Sens)</i> : les sens et emplois imagés, avec exemples</span></li></ul>
+      </article>
+      <article class="unite">
+        <header><span class="id">b1-u3</span><h4>Compter</h4>
+          <span class="langues"><span class="case" aria-hidden="true"></span> dan <span class="case" aria-hidden="true"></span> toura</span></header>
+        <p><b>Objectif :</b> Les nombres et leur place dans le groupe nominal.<br><b>Tâche finale :</b> Compter des objets jusqu&#x27;à vingt.</p>
+        <ul class="cases"><li><span class="case" aria-hidden="true"></span><span><b>Mots</b> → <i>Entrée lexicale</i> : environ 15 mots du thème : forme, tons, sens, un exemple, 3 voix</span></li><li><span class="case" aria-hidden="true"></span><span><b>Grammaire</b> → <i>Point de grammaire</i> : la règle expliquée simplement et au moins 4 exemples glosés</span></li></ul>
+      </article>
+      <article class="unite">
+        <header><span class="id">b1-u4</span><h4>Ce qui m&#x27;appartient</h4>
+          <span class="langues"><span class="case" aria-hidden="true"></span> dan <span class="case" aria-hidden="true"></span> toura</span></header>
+        <p><b>Objectif :</b> La possession aliénable, avec connecteur.<br><b>Tâche finale :</b> Dire à qui appartient un objet.</p>
+        <ul class="cases"><li><span class="case" aria-hidden="true"></span><span><b>Grammaire</b> → <i>Point de grammaire</i> : la règle expliquée simplement et au moins 4 exemples glosés</span></li><li><span class="case" aria-hidden="true"></span><span><b>Mots</b> → <i>Entrée lexicale</i> : environ 15 mots du thème : forme, tons, sens, un exemple, 3 voix</span></li></ul>
+      </article>
+      <article class="unite">
+        <header><span class="id">b1-u5</span><h4>C&#x27;est… / ce n&#x27;est pas…</h4>
+          <span class="langues"><span class="case" aria-hidden="true"></span> dan <span class="case" aria-hidden="true"></span> toura</span></header>
+        <p><b>Objectif :</b> Les énoncés non verbaux : identification, présentation, qualité.<br><b>Tâche finale :</b> Décrire une image en trois phrases.</p>
+        <ul class="cases"><li><span class="case" aria-hidden="true"></span><span><b>Grammaire</b> → <i>Point de grammaire</i> : la règle expliquée simplement et au moins 4 exemples glosés</span></li></ul>
+      </article>
+      <article class="unite">
+        <header><span class="id">b1-u6</span><h4>Où est-il ?</h4>
+          <span class="langues"><span class="case" aria-hidden="true"></span> dan <span class="case" aria-hidden="true"></span> toura</span></header>
+        <p><b>Objectif :</b> L&#x27;énoncé locatif ; les lieux du village.<br><b>Tâche finale :</b> Indiquer où se trouve une personne.</p>
+        <ul class="cases"><li><span class="case" aria-hidden="true"></span><span><b>Grammaire</b> → <i>Point de grammaire</i> : la règle expliquée simplement et au moins 4 exemples glosés</span></li><li><span class="case" aria-hidden="true"></span><span><b>Mots</b> → <i>Entrée lexicale</i> : environ 15 mots du thème : forme, tons, sens, un exemple, 3 voix</span></li><li><span class="case" aria-hidden="true"></span><span><b>Culture et milieu</b> → <i>Récit historique / Lieu / Entrée lexicale</i> : le contexte culturel ou géographique, avec ses sources</span></li></ul>
+      </article>
+      <article class="unite">
+        <header><span class="id">b1-u7</span><h4>Faire quelque chose</h4>
+          <span class="langues"><span class="case" aria-hidden="true"></span> dan <span class="case" aria-hidden="true"></span> toura</span></header>
+        <p><b>Objectif :</b> La phrase verbale : sujet, marque prédicative, objet, verbe (S–Aux–O–V).<br><b>Tâche finale :</b> Dire trois actions de sa journée.</p>
+        <ul class="cases"><li><span class="case" aria-hidden="true"></span><span><b>Grammaire</b> → <i>Point de grammaire</i> : la règle expliquée simplement et au moins 4 exemples glosés</span></li><li><span class="case" aria-hidden="true"></span><span><b>Mots</b> → <i>Entrée lexicale</i> : environ 15 mots du thème : forme, tons, sens, un exemple, 3 voix</span></li></ul>
+      </article>
+      <article class="unite">
+        <header><span class="id">b1-u8</span><h4>Demander</h4>
+          <span class="langues"><span class="case" aria-hidden="true"></span> dan <span class="case" aria-hidden="true"></span> toura</span></header>
+        <p><b>Objectif :</b> L&#x27;impératif et la demande polie.<br><b>Tâche finale :</b> Demander un objet à un aîné, puis à un enfant.</p>
+        <ul class="cases"><li><span class="case" aria-hidden="true"></span><span><b>Grammaire</b> → <i>Point de grammaire</i> : la règle expliquée simplement et au moins 4 exemples glosés</span></li><li><span class="case" aria-hidden="true"></span><span><b>Usage</b> → <i>Situation de communication</i> : une scène réelle : qui parle à qui, 4 à 8 répliques, une voix par réplique, ce qu&#x27;il faut éviter</span></li></ul>
+      </article>
+      <article class="unite">
+        <header><span class="id">b1-u9</span><h4>Dire non</h4>
+          <span class="langues"><span class="case" aria-hidden="true"></span> dan <span class="case" aria-hidden="true"></span> toura</span></header>
+        <p><b>Objectif :</b> La négation par les marques prédicatives négatives.<br><b>Tâche finale :</b> Refuser une proposition.</p>
+        <ul class="cases"><li><span class="case" aria-hidden="true"></span><span><b>Grammaire</b> → <i>Point de grammaire</i> : la règle expliquée simplement et au moins 4 exemples glosés</span></li><li><span class="case" aria-hidden="true"></span><span><b>Usage</b> → <i>Situation de communication</i> : une scène réelle : qui parle à qui, 4 à 8 répliques, une voix par réplique, ce qu&#x27;il faut éviter</span></li></ul>
+      </article>
+      <article class="unite">
+        <header><span class="id">b1-u10</span><h4>Poser des questions</h4>
+          <span class="langues"><span class="case" aria-hidden="true"></span> dan <span class="case" aria-hidden="true"></span> toura</span></header>
+        <p><b>Objectif :</b> Mots interrogatifs ; mélodie de la question et ton des mots.<br><b>Tâche finale :</b> Poser cinq questions à un nouveau venu.</p>
+        <ul class="cases"><li><span class="case" aria-hidden="true"></span><span><b>Grammaire</b> → <i>Point de grammaire</i> : la règle expliquée simplement et au moins 4 exemples glosés</span></li><li><span class="case" aria-hidden="true"></span><span><b>Sons et tons</b> → <i>Fiche phonologique</i> : le son ou le ton travaillé, avec au moins 5 paires minimales enregistrées</span></li></ul>
+      </article>
+      <article class="unite">
+        <header><span class="id">b1-u11</span><h4>Au marché</h4>
+          <span class="langues"><span class="case" aria-hidden="true"></span> dan <span class="case" aria-hidden="true"></span> toura</span></header>
+        <p><b>Objectif :</b> Unité de synthèse : nombres, prix, politesse de l&#x27;échange.<br><b>Tâche finale :</b> Acheter trois produits.</p>
+        <ul class="cases"><li><span class="case" aria-hidden="true"></span><span><b>Usage</b> → <i>Situation de communication</i> : une scène réelle : qui parle à qui, 4 à 8 répliques, une voix par réplique, ce qu&#x27;il faut éviter</span></li><li><span class="case" aria-hidden="true"></span><span><b>Mots</b> → <i>Entrée lexicale</i> : environ 15 mots du thème : forme, tons, sens, un exemple, 3 voix</span></li><li><span class="case" aria-hidden="true"></span><span><b>Parole et récit</b> → <i>Texte oral</i> : un récit, conte ou dialogue transcrit, traduit et enregistré en entier</span></li></ul>
+      </article>
+      <article class="unite">
+        <header><span class="id">b1-u12</span><h4>Les jours et les saisons</h4>
+          <span class="langues"><span class="case" aria-hidden="true"></span> dan <span class="case" aria-hidden="true"></span> toura</span></header>
+        <p><b>Objectif :</b> Le temps qui passe et le temps qu&#x27;il fait.<br><b>Tâche finale :</b> Dire quel jour on est et le temps qu&#x27;il fait.</p>
+        <ul class="cases"><li><span class="case" aria-hidden="true"></span><span><b>Mots</b> → <i>Entrée lexicale</i> : environ 15 mots du thème : forme, tons, sens, un exemple, 3 voix</span></li><li><span class="case" aria-hidden="true"></span><span><b>Culture et milieu</b> → <i>Récit historique / Lieu / Entrée lexicale</i> : le contexte culturel ou géographique, avec ses sources</span></li></ul>
+      </article>
+    </section>
+    <section class="bande">
+      <h3>Bande 2 — Dans la cour <small>A2 · 12 unités</small></h3>
+      <p class="intention">Parler de sa vie quotidienne au passé, au présent et au futur ; décrire son milieu ; entrer dans la parole imagée.</p>
+      
+      <article class="unite">
+        <header><span class="id">b2-u1</span><h4>Ce que je fais d&#x27;habitude</h4>
+          <span class="langues"><span class="case" aria-hidden="true"></span> dan <span class="case" aria-hidden="true"></span> toura</span></header>
+        <p><b>Objectif :</b> L&#x27;aspect habituel et l&#x27;aspect neutre.<br><b>Tâche finale :</b> Décrire sa journée type.</p>
+        <ul class="cases"><li><span class="case" aria-hidden="true"></span><span><b>Grammaire</b> → <i>Point de grammaire</i> : la règle expliquée simplement et au moins 4 exemples glosés</span></li></ul>
+      </article>
+      <article class="unite">
+        <header><span class="id">b2-u2</span><h4>Ce qui s&#x27;est passé</h4>
+          <span class="langues"><span class="case" aria-hidden="true"></span> dan <span class="case" aria-hidden="true"></span> toura</span></header>
+        <p><b>Objectif :</b> L&#x27;accompli (parfait).<br><b>Tâche finale :</b> Raconter sa journée d&#x27;hier.</p>
+        <ul class="cases"><li><span class="case" aria-hidden="true"></span><span><b>Grammaire</b> → <i>Point de grammaire</i> : la règle expliquée simplement et au moins 4 exemples glosés</span></li><li><span class="case" aria-hidden="true"></span><span><b>Parole et récit</b> → <i>Texte oral</i> : un récit, conte ou dialogue transcrit, traduit et enregistré en entier</span></li></ul>
+      </article>
+      <article class="unite">
+        <header><span class="id">b2-u3</span><h4>Ce qui va se passer</h4>
+          <span class="langues"><span class="case" aria-hidden="true"></span> dan <span class="case" aria-hidden="true"></span> toura</span></header>
+        <p><b>Objectif :</b> Le prospectif.<br><b>Tâche finale :</b> Dire ses projets de la semaine.</p>
+        <ul class="cases"><li><span class="case" aria-hidden="true"></span><span><b>Grammaire</b> → <i>Point de grammaire</i> : la règle expliquée simplement et au moins 4 exemples glosés</span></li></ul>
+      </article>
+      <article class="unite">
+        <header><span class="id">b2-u4</span><h4>Dans, sur, devant</h4>
+          <span class="langues"><span class="case" aria-hidden="true"></span> dan <span class="case" aria-hidden="true"></span> toura</span></header>
+        <p><b>Objectif :</b> Les postpositions et les noms locatifs.<br><b>Tâche finale :</b> Décrire une cour.</p>
+        <ul class="cases"><li><span class="case" aria-hidden="true"></span><span><b>Grammaire</b> → <i>Point de grammaire</i> : la règle expliquée simplement et au moins 4 exemples glosés</span></li><li><span class="case" aria-hidden="true"></span><span><b>Sens</b> → <i>Entrée lexicale (sens multiples) ou Point de grammaire (piste Sens)</i> : les sens et emplois imagés, avec exemples</span></li></ul>
+      </article>
+      <article class="unite">
+        <header><span class="id">b2-u5</span><h4>Avec qui, avec quoi</h4>
+          <span class="langues"><span class="case" aria-hidden="true"></span> dan <span class="case" aria-hidden="true"></span> toura</span></header>
+        <p><b>Objectif :</b> Les compléments obliques après le verbe.<br><b>Tâche finale :</b> Dire avec quoi on fait un travail.</p>
+        <ul class="cases"><li><span class="case" aria-hidden="true"></span><span><b>Grammaire</b> → <i>Point de grammaire</i> : la règle expliquée simplement et au moins 4 exemples glosés</span></li></ul>
+      </article>
+      <article class="unite">
+        <header><span class="id">b2-u6</span><h4>Plusieurs, très</h4>
+          <span class="langues"><span class="case" aria-hidden="true"></span> dan <span class="case" aria-hidden="true"></span> toura</span></header>
+        <p><b>Objectif :</b> Le pluriel et l&#x27;intensité, y compris par le ton.<br><b>Tâche finale :</b> Décrire un groupe de personnes.</p>
+        <ul class="cases"><li><span class="case" aria-hidden="true"></span><span><b>Grammaire</b> → <i>Point de grammaire</i> : la règle expliquée simplement et au moins 4 exemples glosés</span></li><li><span class="case" aria-hidden="true"></span><span><b>Sons et tons</b> → <i>Fiche phonologique</i> : le son ou le ton travaillé, avec au moins 5 paires minimales enregistrées</span></li></ul>
+      </article>
+      <article class="unite">
+        <header><span class="id">b2-u7</span><h4>Fabriquer des mots</h4>
+          <span class="langues"><span class="case" aria-hidden="true"></span> dan <span class="case" aria-hidden="true"></span> toura</span></header>
+        <p><b>Objectif :</b> Dérivation (agent, diminutif, abstrait) et composition.<br><b>Tâche finale :</b> Former cinq mots nouveaux à partir de bases connues.</p>
+        <ul class="cases"><li><span class="case" aria-hidden="true"></span><span><b>Mots</b> → <i>Entrée lexicale</i> : environ 15 mots du thème : forme, tons, sens, un exemple, 3 voix</span></li><li><span class="case" aria-hidden="true"></span><span><b>Grammaire</b> → <i>Point de grammaire</i> : la règle expliquée simplement et au moins 4 exemples glosés</span></li></ul>
+      </article>
+      <article class="unite">
+        <header><span class="id">b2-u8</span><h4>Les champs et les saisons</h4>
+          <span class="langues"><span class="case" aria-hidden="true"></span> dan <span class="case" aria-hidden="true"></span> toura</span></header>
+        <p><b>Objectif :</b> Cultures, outils, calendrier agricole.<br><b>Tâche finale :</b> Décrire un travail des champs.</p>
+        <ul class="cases"><li><span class="case" aria-hidden="true"></span><span><b>Culture et milieu</b> → <i>Récit historique / Lieu / Entrée lexicale</i> : le contexte culturel ou géographique, avec ses sources</span></li><li><span class="case" aria-hidden="true"></span><span><b>Mots</b> → <i>Entrée lexicale</i> : environ 15 mots du thème : forme, tons, sens, un exemple, 3 voix</span></li></ul>
+      </article>
+      <article class="unite">
+        <header><span class="id">b2-u9</span><h4>Plantes et animaux</h4>
+          <span class="langues"><span class="case" aria-hidden="true"></span> dan <span class="case" aria-hidden="true"></span> toura</span></header>
+        <p><b>Objectif :</b> Classifications locales du vivant et usages.<br><b>Tâche finale :</b> Présenter une plante et son usage.</p>
+        <ul class="cases"><li><span class="case" aria-hidden="true"></span><span><b>Culture et milieu</b> → <i>Récit historique / Lieu / Entrée lexicale</i> : le contexte culturel ou géographique, avec ses sources</span></li><li><span class="case" aria-hidden="true"></span><span><b>Sens</b> → <i>Entrée lexicale (sens multiples) ou Point de grammaire (piste Sens)</i> : les sens et emplois imagés, avec exemples</span></li></ul>
+      </article>
+      <article class="unite">
+        <header><span class="id">b2-u10</span><h4>Remercier, demander, refuser</h4>
+          <span class="langues"><span class="case" aria-hidden="true"></span> dan <span class="case" aria-hidden="true"></span> toura</span></header>
+        <p><b>Objectif :</b> Les formes de politesse selon la relation.<br><b>Tâche finale :</b> Refuser une invitation sans offenser.</p>
+        <ul class="cases"><li><span class="case" aria-hidden="true"></span><span><b>Usage</b> → <i>Situation de communication</i> : une scène réelle : qui parle à qui, 4 à 8 répliques, une voix par réplique, ce qu&#x27;il faut éviter</span></li></ul>
+      </article>
+      <article class="unite">
+        <header><span class="id">b2-u11</span><h4>Les premiers proverbes</h4>
+          <span class="langues"><span class="case" aria-hidden="true"></span> dan <span class="case" aria-hidden="true"></span> toura</span></header>
+        <p><b>Objectif :</b> Sens littéral et sens figuré.<br><b>Tâche finale :</b> Expliquer un proverbe en français.</p>
+        <ul class="cases"><li><span class="case" aria-hidden="true"></span><span><b>Parole et récit</b> → <i>Texte oral</i> : un récit, conte ou dialogue transcrit, traduit et enregistré en entier</span></li><li><span class="case" aria-hidden="true"></span><span><b>Sens</b> → <i>Entrée lexicale (sens multiples) ou Point de grammaire (piste Sens)</i> : les sens et emplois imagés, avec exemples</span></li></ul>
+      </article>
+      <article class="unite">
+        <header><span class="id">b2-u12</span><h4>Raconter un petit événement</h4>
+          <span class="langues"><span class="case" aria-hidden="true"></span> dan <span class="case" aria-hidden="true"></span> toura</span></header>
+        <p><b>Objectif :</b> Unité de synthèse : récit court enchaîné.<br><b>Tâche finale :</b> Raconter un événement en cinq phrases.</p>
+        <ul class="cases"><li><span class="case" aria-hidden="true"></span><span><b>Parole et récit</b> → <i>Texte oral</i> : un récit, conte ou dialogue transcrit, traduit et enregistré en entier</span></li><li><span class="case" aria-hidden="true"></span><span><b>Grammaire</b> → <i>Point de grammaire</i> : la règle expliquée simplement et au moins 4 exemples glosés</span></li></ul>
+      </article>
+    </section>
+    <section class="bande">
+      <h3>Bande 3 — Raconter <small>B1 · 10 unités</small></h3>
+      <p class="intention">Construire des phrases complexes, mettre en valeur une information, raconter un conte et s&#x27;adapter à son interlocuteur.</p>
+      
+      <article class="unite">
+        <header><span class="id">b3-u1</span><h4>Enchaîner les actions</h4>
+          <span class="langues"><span class="case" aria-hidden="true"></span> dan <span class="case" aria-hidden="true"></span> toura</span></header>
+        <p><b>Objectif :</b> Coordination et enchaînement de propositions.<br><b>Tâche finale :</b> Décrire une recette ou un savoir-faire.</p>
+        <ul class="cases"><li><span class="case" aria-hidden="true"></span><span><b>Grammaire</b> → <i>Point de grammaire</i> : la règle expliquée simplement et au moins 4 exemples glosés</span></li><li><span class="case" aria-hidden="true"></span><span><b>Parole et récit</b> → <i>Texte oral</i> : un récit, conte ou dialogue transcrit, traduit et enregistré en entier</span></li></ul>
+      </article>
+      <article class="unite">
+        <header><span class="id">b3-u2</span><h4>Mettre en valeur</h4>
+          <span class="langues"><span class="case" aria-hidden="true"></span> dan <span class="case" aria-hidden="true"></span> toura</span></header>
+        <p><b>Objectif :</b> La focalisation et les pronoms focalisés.<br><b>Tâche finale :</b> Corriger une information fausse.</p>
+        <ul class="cases"><li><span class="case" aria-hidden="true"></span><span><b>Grammaire</b> → <i>Point de grammaire</i> : la règle expliquée simplement et au moins 4 exemples glosés</span></li><li><span class="case" aria-hidden="true"></span><span><b>Usage</b> → <i>Situation de communication</i> : une scène réelle : qui parle à qui, 4 à 8 répliques, une voix par réplique, ce qu&#x27;il faut éviter</span></li></ul>
+      </article>
+      <article class="unite">
+        <header><span class="id">b3-u3</span><h4>Quand, si, parce que</h4>
+          <span class="langues"><span class="case" aria-hidden="true"></span> dan <span class="case" aria-hidden="true"></span> toura</span></header>
+        <p><b>Objectif :</b> La subordination.<br><b>Tâche finale :</b> Expliquer une décision.</p>
+        <ul class="cases"><li><span class="case" aria-hidden="true"></span><span><b>Grammaire</b> → <i>Point de grammaire</i> : la règle expliquée simplement et au moins 4 exemples glosés</span></li></ul>
+      </article>
+      <article class="unite">
+        <header><span class="id">b3-u4</span><h4>Il a dit que…</h4>
+          <span class="langues"><span class="case" aria-hidden="true"></span> dan <span class="case" aria-hidden="true"></span> toura</span></header>
+        <p><b>Objectif :</b> Le discours rapporté.<br><b>Tâche finale :</b> Rapporter une conversation.</p>
+        <ul class="cases"><li><span class="case" aria-hidden="true"></span><span><b>Grammaire</b> → <i>Point de grammaire</i> : la règle expliquée simplement et au moins 4 exemples glosés</span></li><li><span class="case" aria-hidden="true"></span><span><b>Parole et récit</b> → <i>Texte oral</i> : un récit, conte ou dialogue transcrit, traduit et enregistré en entier</span></li></ul>
+      </article>
+      <article class="unite">
+        <header><span class="id">b3-u5</span><h4>Le conte</h4>
+          <span class="langues"><span class="case" aria-hidden="true"></span> dan <span class="case" aria-hidden="true"></span> toura</span></header>
+        <p><b>Objectif :</b> Structure du conte, formules d&#x27;ouverture et de clôture, rôle de l&#x27;auditoire.<br><b>Tâche finale :</b> Suivre un conte et en résumer les étapes.</p>
+        <ul class="cases"><li><span class="case" aria-hidden="true"></span><span><b>Parole et récit</b> → <i>Texte oral</i> : un récit, conte ou dialogue transcrit, traduit et enregistré en entier</span></li><li><span class="case" aria-hidden="true"></span><span><b>Culture et milieu</b> → <i>Récit historique / Lieu / Entrée lexicale</i> : le contexte culturel ou géographique, avec ses sources</span></li></ul>
+      </article>
+      <article class="unite">
+        <header><span class="id">b3-u6</span><h4>Les idéophones</h4>
+          <span class="langues"><span class="case" aria-hidden="true"></span> dan <span class="case" aria-hidden="true"></span> toura</span></header>
+        <p><b>Objectif :</b> Mots expressifs qui peignent un son, un mouvement, une couleur.<br><b>Tâche finale :</b> Utiliser trois idéophones dans un récit.</p>
+        <ul class="cases"><li><span class="case" aria-hidden="true"></span><span><b>Sens</b> → <i>Entrée lexicale (sens multiples) ou Point de grammaire (piste Sens)</i> : les sens et emplois imagés, avec exemples</span></li><li><span class="case" aria-hidden="true"></span><span><b>Sons et tons</b> → <i>Fiche phonologique</i> : le son ou le ton travaillé, avec au moins 5 paires minimales enregistrées</span></li></ul>
+      </article>
+      <article class="unite">
+        <header><span class="id">b3-u7</span><h4>Redoubler pour dire plus</h4>
+          <span class="langues"><span class="case" aria-hidden="true"></span> dan <span class="case" aria-hidden="true"></span> toura</span></header>
+        <p><b>Objectif :</b> Le redoublement et ses valeurs.<br><b>Tâche finale :</b> Insister sur une qualité ou une action.</p>
+        <ul class="cases"><li><span class="case" aria-hidden="true"></span><span><b>Grammaire</b> → <i>Point de grammaire</i> : la règle expliquée simplement et au moins 4 exemples glosés</span></li><li><span class="case" aria-hidden="true"></span><span><b>Mots</b> → <i>Entrée lexicale</i> : environ 15 mots du thème : forme, tons, sens, un exemple, 3 voix</span></li></ul>
+      </article>
+      <article class="unite">
+        <header><span class="id">b3-u8</span><h4>Parler d&#x27;ici et d&#x27;ailleurs</h4>
+          <span class="langues"><span class="case" aria-hidden="true"></span> dan <span class="case" aria-hidden="true"></span> toura</span></header>
+        <p><b>Objectif :</b> La variation dialectale et la norme écrite de référence.<br><b>Tâche finale :</b> Reconnaître la variété d&#x27;un enregistrement.</p>
+        <ul class="cases"><li><span class="case" aria-hidden="true"></span><span><b>Usage</b> → <i>Situation de communication</i> : une scène réelle : qui parle à qui, 4 à 8 répliques, une voix par réplique, ce qu&#x27;il faut éviter</span></li><li><span class="case" aria-hidden="true"></span><span><b>Sons et tons</b> → <i>Fiche phonologique</i> : le son ou le ton travaillé, avec au moins 5 paires minimales enregistrées</span></li></ul>
+      </article>
+      <article class="unite">
+        <header><span class="id">b3-u9</span><h4>Selon à qui l&#x27;on parle</h4>
+          <span class="langues"><span class="case" aria-hidden="true"></span> dan <span class="case" aria-hidden="true"></span> toura</span></header>
+        <p><b>Objectif :</b> Registres, âge, statut, adresse respectueuse.<br><b>Tâche finale :</b> Transmettre un même message à un aîné puis à un ami.</p>
+        <ul class="cases"><li><span class="case" aria-hidden="true"></span><span><b>Usage</b> → <i>Situation de communication</i> : une scène réelle : qui parle à qui, 4 à 8 répliques, une voix par réplique, ce qu&#x27;il faut éviter</span></li><li><span class="case" aria-hidden="true"></span><span><b>Culture et milieu</b> → <i>Récit historique / Lieu / Entrée lexicale</i> : le contexte culturel ou géographique, avec ses sources</span></li></ul>
+      </article>
+      <article class="unite">
+        <header><span class="id">b3-u10</span><h4>Raconter un conte</h4>
+          <span class="langues"><span class="case" aria-hidden="true"></span> dan <span class="case" aria-hidden="true"></span> toura</span></header>
+        <p><b>Objectif :</b> Unité de synthèse.<br><b>Tâche finale :</b> Raconter un conte connu à voix haute.</p>
+        <ul class="cases"><li><span class="case" aria-hidden="true"></span><span><b>Parole et récit</b> → <i>Texte oral</i> : un récit, conte ou dialogue transcrit, traduit et enregistré en entier</span></li></ul>
+      </article>
+    </section>
+    <section class="bande">
+      <h3>Bande 4 — La parole des anciens <small>B2 · 8 unités</small></h3>
+      <p class="intention">Manier la parole imagée et la parole publique ; comprendre la langue dans ses rapports avec les autres langues.</p>
+      
+      <article class="unite">
+        <header><span class="id">b4-u1</span><h4>Argumenter, convaincre</h4>
+          <span class="langues"><span class="case" aria-hidden="true"></span> dan <span class="case" aria-hidden="true"></span> toura</span></header>
+        <p><b>Objectif :</b> Organisation de l&#x27;argumentation orale.<br><b>Tâche finale :</b> Défendre une proposition devant un groupe.</p>
+        <ul class="cases"><li><span class="case" aria-hidden="true"></span><span><b>Parole et récit</b> → <i>Texte oral</i> : un récit, conte ou dialogue transcrit, traduit et enregistré en entier</span></li><li><span class="case" aria-hidden="true"></span><span><b>Grammaire</b> → <i>Point de grammaire</i> : la règle expliquée simplement et au moins 4 exemples glosés</span></li></ul>
+      </article>
+      <article class="unite">
+        <header><span class="id">b4-u2</span><h4>Proverbes en situation</h4>
+          <span class="langues"><span class="case" aria-hidden="true"></span> dan <span class="case" aria-hidden="true"></span> toura</span></header>
+        <p><b>Objectif :</b> Qui peut dire un proverbe, à qui, quand.<br><b>Tâche finale :</b> Réagir à une situation par un proverbe adapté.</p>
+        <ul class="cases"><li><span class="case" aria-hidden="true"></span><span><b>Parole et récit</b> → <i>Texte oral</i> : un récit, conte ou dialogue transcrit, traduit et enregistré en entier</span></li><li><span class="case" aria-hidden="true"></span><span><b>Usage</b> → <i>Situation de communication</i> : une scène réelle : qui parle à qui, 4 à 8 répliques, une voix par réplique, ce qu&#x27;il faut éviter</span></li></ul>
+      </article>
+      <article class="unite">
+        <header><span class="id">b4-u3</span><h4>Paroles de cérémonie</h4>
+          <span class="langues"><span class="case" aria-hidden="true"></span> dan <span class="case" aria-hidden="true"></span> toura</span></header>
+        <p><b>Objectif :</b> Vœux, bénédictions, condoléances, selon ce que le comité valide.<br><b>Tâche finale :</b> Présenter des vœux.</p>
+        <ul class="cases"><li><span class="case" aria-hidden="true"></span><span><b>Usage</b> → <i>Situation de communication</i> : une scène réelle : qui parle à qui, 4 à 8 répliques, une voix par réplique, ce qu&#x27;il faut éviter</span></li><li><span class="case" aria-hidden="true"></span><span><b>Culture et milieu</b> → <i>Récit historique / Lieu / Entrée lexicale</i> : le contexte culturel ou géographique, avec ses sources</span></li></ul>
+      </article>
+      <article class="unite">
+        <header><span class="id">b4-u4</span><h4>Métaphores et images</h4>
+          <span class="langues"><span class="case" aria-hidden="true"></span> dan <span class="case" aria-hidden="true"></span> toura</span></header>
+        <p><b>Objectif :</b> Les grands domaines d&#x27;images de la langue.<br><b>Tâche finale :</b> Expliquer cinq expressions imagées.</p>
+        <ul class="cases"><li><span class="case" aria-hidden="true"></span><span><b>Sens</b> → <i>Entrée lexicale (sens multiples) ou Point de grammaire (piste Sens)</i> : les sens et emplois imagés, avec exemples</span></li><li><span class="case" aria-hidden="true"></span><span><b>Parole et récit</b> → <i>Texte oral</i> : un récit, conte ou dialogue transcrit, traduit et enregistré en entier</span></li></ul>
+      </article>
+      <article class="unite">
+        <header><span class="id">b4-u5</span><h4>Chants et poésie orale</h4>
+          <span class="langues"><span class="case" aria-hidden="true"></span> dan <span class="case" aria-hidden="true"></span> toura</span></header>
+        <p><b>Objectif :</b> Rythme, tons et musique de la parole poétique.<br><b>Tâche finale :</b> Interpréter un court chant.</p>
+        <ul class="cases"><li><span class="case" aria-hidden="true"></span><span><b>Parole et récit</b> → <i>Texte oral</i> : un récit, conte ou dialogue transcrit, traduit et enregistré en entier</span></li><li><span class="case" aria-hidden="true"></span><span><b>Sons et tons</b> → <i>Fiche phonologique</i> : le son ou le ton travaillé, avec au moins 5 paires minimales enregistrées</span></li></ul>
+      </article>
+      <article class="unite">
+        <header><span class="id">b4-u6</span><h4>La langue et ses voisines</h4>
+          <span class="langues"><span class="case" aria-hidden="true"></span> dan <span class="case" aria-hidden="true"></span> toura</span></header>
+        <p><b>Objectif :</b> Emprunts, alternance codique, contact avec le français et le dioula.<br><b>Tâche finale :</b> Analyser une conversation mêlant les langues.</p>
+        <ul class="cases"><li><span class="case" aria-hidden="true"></span><span><b>Usage</b> → <i>Situation de communication</i> : une scène réelle : qui parle à qui, 4 à 8 répliques, une voix par réplique, ce qu&#x27;il faut éviter</span></li><li><span class="case" aria-hidden="true"></span><span><b>Mots</b> → <i>Entrée lexicale</i> : environ 15 mots du thème : forme, tons, sens, un exemple, 3 voix</span></li></ul>
+      </article>
+      <article class="unite">
+        <header><span class="id">b4-u7</span><h4>Débattre</h4>
+          <span class="langues"><span class="case" aria-hidden="true"></span> dan <span class="case" aria-hidden="true"></span> toura</span></header>
+        <p><b>Objectif :</b> Prendre la parole, la céder, contredire poliment.<br><b>Tâche finale :</b> Mener un échange contradictoire de trois minutes.</p>
+        <ul class="cases"><li><span class="case" aria-hidden="true"></span><span><b>Parole et récit</b> → <i>Texte oral</i> : un récit, conte ou dialogue transcrit, traduit et enregistré en entier</span></li><li><span class="case" aria-hidden="true"></span><span><b>Usage</b> → <i>Situation de communication</i> : une scène réelle : qui parle à qui, 4 à 8 répliques, une voix par réplique, ce qu&#x27;il faut éviter</span></li></ul>
+      </article>
+      <article class="unite">
+        <header><span class="id">b4-u8</span><h4>Exposé</h4>
+          <span class="langues"><span class="case" aria-hidden="true"></span> dan <span class="case" aria-hidden="true"></span> toura</span></header>
+        <p><b>Objectif :</b> Unité de synthèse.<br><b>Tâche finale :</b> Présenter un exposé oral de trois minutes.</p>
+        <ul class="cases"><li><span class="case" aria-hidden="true"></span><span><b>Parole et récit</b> → <i>Texte oral</i> : un récit, conte ou dialogue transcrit, traduit et enregistré en entier</span></li></ul>
+      </article>
+    </section>
+    <section class="bande">
+      <h3>Bande 5 — Transmettre <small>C1 · 6 unités</small></h3>
+      <p class="intention">Passer de l&#x27;apprenant au passeur : traduire, écrire, nommer le monde moderne, enseigner, documenter.</p>
+      
+      <article class="unite">
+        <header><span class="id">b5-u1</span><h4>Traduire et expliquer</h4>
+          <span class="langues"><span class="case" aria-hidden="true"></span> dan <span class="case" aria-hidden="true"></span> toura</span></header>
+        <p><b>Objectif :</b> La médiation entre la langue et le français.<br><b>Tâche finale :</b> Traduire un message officiel pour un aîné.</p>
+        <ul class="cases"><li><span class="case" aria-hidden="true"></span><span><b>Usage</b> → <i>Situation de communication</i> : une scène réelle : qui parle à qui, 4 à 8 répliques, une voix par réplique, ce qu&#x27;il faut éviter</span></li><li><span class="case" aria-hidden="true"></span><span><b>Parole et récit</b> → <i>Texte oral</i> : un récit, conte ou dialogue transcrit, traduit et enregistré en entier</span></li></ul>
+      </article>
+      <article class="unite">
+        <header><span class="id">b5-u2</span><h4>Nommer le monde moderne</h4>
+          <span class="langues"><span class="case" aria-hidden="true"></span> dan <span class="case" aria-hidden="true"></span> toura</span></header>
+        <p><b>Objectif :</b> Néologie et terminologie, en lien avec le comité.<br><b>Tâche finale :</b> Proposer un terme pour une notion nouvelle.</p>
+        <ul class="cases"><li><span class="case" aria-hidden="true"></span><span><b>Mots</b> → <i>Entrée lexicale</i> : environ 15 mots du thème : forme, tons, sens, un exemple, 3 voix</span></li><li><span class="case" aria-hidden="true"></span><span><b>Culture et milieu</b> → <i>Récit historique / Lieu / Entrée lexicale</i> : le contexte culturel ou géographique, avec ses sources</span></li></ul>
+      </article>
+      <article class="unite">
+        <header><span class="id">b5-u3</span><h4>Écrire</h4>
+          <span class="langues"><span class="case" aria-hidden="true"></span> dan <span class="case" aria-hidden="true"></span> toura</span></header>
+        <p><b>Objectif :</b> Norme orthographique, découpage des mots, texte suivi.<br><b>Tâche finale :</b> Écrire une lettre d&#x27;une page.</p>
+        <ul class="cases"><li><span class="case" aria-hidden="true"></span><span><b>Écriture</b> → <i>Point de grammaire (piste Écriture)</i> : la règle d&#x27;orthographe et au moins 5 exemples écrits et enregistrés</span></li><li><span class="case" aria-hidden="true"></span><span><b>Grammaire</b> → <i>Point de grammaire</i> : la règle expliquée simplement et au moins 4 exemples glosés</span></li></ul>
+      </article>
+      <article class="unite">
+        <header><span class="id">b5-u4</span><h4>Enseigner à un enfant</h4>
+          <span class="langues"><span class="case" aria-hidden="true"></span> dan <span class="case" aria-hidden="true"></span> toura</span></header>
+        <p><b>Objectif :</b> La transmission d&#x27;une génération à l&#x27;autre.<br><b>Tâche finale :</b> Préparer une mini-leçon pour un enfant.</p>
+        <ul class="cases"><li><span class="case" aria-hidden="true"></span><span><b>Usage</b> → <i>Situation de communication</i> : une scène réelle : qui parle à qui, 4 à 8 répliques, une voix par réplique, ce qu&#x27;il faut éviter</span></li><li><span class="case" aria-hidden="true"></span><span><b>Culture et milieu</b> → <i>Récit historique / Lieu / Entrée lexicale</i> : le contexte culturel ou géographique, avec ses sources</span></li></ul>
+      </article>
+      <article class="unite">
+        <header><span class="id">b5-u5</span><h4>Documenter la parole d&#x27;un aîné</h4>
+          <span class="langues"><span class="case" aria-hidden="true"></span> dan <span class="case" aria-hidden="true"></span> toura</span></header>
+        <p><b>Objectif :</b> Consentement, enregistrement, transcription, traduction.<br><b>Tâche finale :</b> Enregistrer et transcrire un récit de deux minutes.</p>
+        <ul class="cases"><li><span class="case" aria-hidden="true"></span><span><b>Parole et récit</b> → <i>Texte oral</i> : un récit, conte ou dialogue transcrit, traduit et enregistré en entier</span></li><li><span class="case" aria-hidden="true"></span><span><b>Culture et milieu</b> → <i>Récit historique / Lieu / Entrée lexicale</i> : le contexte culturel ou géographique, avec ses sources</span></li><li><span class="case" aria-hidden="true"></span><span><b>Écriture</b> → <i>Point de grammaire (piste Écriture)</i> : la règle d&#x27;orthographe et au moins 5 exemples écrits et enregistrés</span></li></ul>
+      </article>
+      <article class="unite">
+        <header><span class="id">b5-u6</span><h4>Devenir contributeur</h4>
+          <span class="langues"><span class="case" aria-hidden="true"></span> dan <span class="case" aria-hidden="true"></span> toura</span></header>
+        <p><b>Objectif :</b> Proposer des entrées au comité scientifique.<br><b>Tâche finale :</b> Proposer cinq entrées complètes.</p>
+        <ul class="cases"><li><span class="case" aria-hidden="true"></span><span><b>Mots</b> → <i>Entrée lexicale</i> : environ 15 mots du thème : forme, tons, sens, un exemple, 3 voix</span></li><li><span class="case" aria-hidden="true"></span><span><b>Culture et milieu</b> → <i>Récit historique / Lieu / Entrée lexicale</i> : le contexte culturel ou géographique, avec ses sources</span></li></ul>
+      </article>
+    </section>
+
+  <h2 id="situations">5. Situations de communication</h2>
+  <p class="chapeau">Console → « Situation de communication » : les personnes en présence, chaque réplique avec « Qui le dit ? », une voix par réplique, et ce qu'il faut éviter. Elles alimentent la conversation guidée.</p>
+  <ul class="cases"><li><span class="case" aria-hidden="true"></span><span><b>Saluer un aîné le matin, à midi, le soir</b></span></li><li><span class="case" aria-hidden="true"></span><span><b>Saluer un camarade ; répondre à une salutation</b></span></li><li><span class="case" aria-hidden="true"></span><span><b>Se présenter ; demander le nom de quelqu&#x27;un</b></span></li><li><span class="case" aria-hidden="true"></span><span><b>Présenter sa famille</b></span></li><li><span class="case" aria-hidden="true"></span><span><b>Remercier ; s&#x27;excuser</b></span></li><li><span class="case" aria-hidden="true"></span><span><b>Demander son chemin dans le village</b></span></li><li><span class="case" aria-hidden="true"></span><span><b>Acheter et marchander au marché</b></span></li><li><span class="case" aria-hidden="true"></span><span><b>Rendre visite à un aîné ; être reçu</b></span></li><li><span class="case" aria-hidden="true"></span><span><b>Inviter à manger ; accepter ou refuser poliment</b></span></li><li><span class="case" aria-hidden="true"></span><span><b>Présenter des condoléances</b></span></li><li><span class="case" aria-hidden="true"></span><span><b>Féliciter (naissance, mariage)</b></span></li><li><span class="case" aria-hidden="true"></span><span><b>Prendre congé ; souhaiter bonne route</b></span></li><li><span class="case" aria-hidden="true"></span><span><b>Au téléphone avec un parent en ville</b></span></li><li><span class="case" aria-hidden="true"></span><span><b>Demander de l&#x27;aide ; proposer son aide</b></span></li></ul>
+
+  <h2 id="textes">6. Textes oraux</h2>
+  <p class="chapeau">Console → « Texte oral » : transcription, traduction, contexte d'emploi, enregistrement complet (jusqu'à 6 minutes), et la case « Ne pas diffuser » si le texte est réservé.</p>
+  <ul class="cases"><li><span class="case" aria-hidden="true"></span><span><b>Contes (avec le contexte où on les raconte)</b></span></li><li><span class="case" aria-hidden="true"></span><span><b>Proverbes (sens, situation d&#x27;emploi)</b></span></li><li><span class="case" aria-hidden="true"></span><span><b>Devinettes</b></span></li><li><span class="case" aria-hidden="true"></span><span><b>Chants (avec l&#x27;accord des auteurs ou gardiens)</b></span></li><li><span class="case" aria-hidden="true"></span><span><b>Récits de vie et souvenirs</b></span></li><li><span class="case" aria-hidden="true"></span><span><b>Dialogues de la vie quotidienne</b></span></li><li><span class="case" aria-hidden="true"></span><span><b>Paroles cérémonielles (seulement si leur diffusion est permise)</b></span></li></ul>
+
+  <h2 id="histoire">7. Histoire</h2>
+  <p class="chapeau">Console → « Récit historique » : en français, avec des sources précises. Distinguer ce que disent les travaux et ce qui relève de la tradition orale.</p>
+  <ul class="cases"><li><span class="case" aria-hidden="true"></span><span><b>Origine et histoire de la langue et de ses variétés</b></span></li><li><span class="case" aria-hidden="true"></span><span><b>Histoire du peuple dan (yacouba) et du peuple toura</b></span></li><li><span class="case" aria-hidden="true"></span><span><b>Histoire de Man, de Biankouma, de Sipilou et des autres villes de la communauté</b></span></li><li><span class="case" aria-hidden="true"></span><span><b>Grandes figures et personnages historiques</b></span></li><li><span class="case" aria-hidden="true"></span><span><b>Traditions et fêtes (ce qui peut être dit publiquement)</b></span></li><li><span class="case" aria-hidden="true"></span><span><b>Écriture de la langue : histoire de l&#x27;alphabet et des premiers écrits</b></span></li><li><span class="case" aria-hidden="true"></span><span><b>La langue aujourd&#x27;hui : diaspora, médias, école</b></span></li></ul>
+
+  <h2 id="carte">8. Carte linguistique</h2>
+  <p class="chapeau">Console → « Lieu » : nom, nature (village, ville…), variété parlée, position touchée sur la carte, source.</p>
+  <ul class="cases"><li><span class="case" aria-hidden="true"></span><span><b>Régions et départements où la langue est parlée (dan : Tonkpi ; toura : département de Biankouma)</b></span></li><li><span class="case" aria-hidden="true"></span><span><b>Sous-préfectures et grandes villes</b></span></li><li><span class="case" aria-hidden="true"></span><span><b>Villages, avec la variété parlée dans chacun</b></span></li><li><span class="case" aria-hidden="true"></span><span><b>Zones où la langue est minoritaire ou en contact avec d&#x27;autres langues</b></span></li><li><span class="case" aria-hidden="true"></span><span><b>Quartiers de la diaspora (Abidjan, Yamoussoukro…)</b></span></li></ul>
+
+  <h2 id="voix">9. Voix et consentement</h2>
+  <ul class="cases"><li><span class="case" aria-hidden="true"></span><span><b>Consentement éclairé de chaque locuteur, avant l&#x27;enregistrement (diffusion publique, crédit souhaité)</b></span></li><li><span class="case" aria-hidden="true"></span><span><b>Pseudonyme par défaut ; nom réel seulement avec accord écrit</b></span></li><li><span class="case" aria-hidden="true"></span><span><b>Variété ou village d&#x27;origine noté pour chaque voix</b></span></li><li><span class="case" aria-hidden="true"></span><span><b>Diversité : au moins une voix de femme, une d&#x27;homme, et des âges différents pour chaque mot</b></span></li><li><span class="case" aria-hidden="true"></span><span><b>Pièce calme, micro à 20 cm, mot dit deux fois avec une pause</b></span></li><li><span class="case" aria-hidden="true"></span><span><b>Textes réservés marqués « ne pas diffuser » dans la console</b></span></li></ul>
+
+  <h2 id="saisie">10. Où saisir chaque donnée</h2>
+  <table><thead><tr><th>Donnée</th><th>Dans la console</th><th>Apparaît sur le site</th></tr></thead><tbody>
+    <tr><td>Mot, sens, exemples, voix</td><td>Entrée lexicale</td><td>Lexique, parcours, exercices, révision</td></tr>
+    <tr><td>Son, ton, paires minimales</td><td>Fiche phonologique</td><td>Unités « Sons et tons » (bande 0)</td></tr>
+    <tr><td>Règle de grammaire ou d'orthographe</td><td>Point de grammaire</td><td>Unités du programme</td></tr>
+    <tr><td>Scène de la vie réelle</td><td>Situation de communication</td><td>Conversation guidée</td></tr>
+    <tr><td>Conte, proverbe, chant, récit</td><td>Texte oral</td><td>Unités « Parole et récit »</td></tr>
+    <tr><td>Histoire de la langue, du peuple, d'une ville</td><td>Récit historique</td><td>Page Histoire</td></tr>
+    <tr><td>Village, ville, zone</td><td>Lieu</td><td>Carte linguistique</td></tr>
+  </tbody></table>
+
+  <h2 id="biblio">11. Ouvrages à consulter</h2>
+  <ul class="cases"><li><span class="case" aria-hidden="true"></span><span>Bearth, Thomas. 1968. Étude instrumentale des tons du toura (Côte d&#x27;Ivoire).</span></li><li><span class="case" aria-hidden="true"></span><span>Bearth, Thomas. 1971. L&#x27;énoncé toura (Côte d&#x27;Ivoire). Norman : Summer Institute of Linguistics.</span></li><li><span class="case" aria-hidden="true"></span><span>Bearth, Thomas. 1983. Le toura : esquisse grammaticale. Abidjan : SIL.</span></li><li><span class="case" aria-hidden="true"></span><span>Comrie, B., Haspelmath, M. &amp; Bickel, B. 2008. The Leipzig Glossing Rules. Max Planck Institute for Evolutionary Anthropology.</span></li><li><span class="case" aria-hidden="true"></span><span>Halaoui, N., et al. 1983. Atlas des langues mandé-sud de Côte d&#x27;Ivoire. Abidjan : ILA / ACCT.</span></li><li><span class="case" aria-hidden="true"></span><span>Himmelmann, Nikolaus P. 1998. Documentary and descriptive linguistics. Linguistics 36.</span></li><li><span class="case" aria-hidden="true"></span><span>Idiatov, Dmitry. 2008. Dictionnaire toura-français.</span></li><li><span class="case" aria-hidden="true"></span><span>Idiatov, Dmitry. La détermination des limites des mots : l&#x27;exemple de l&#x27;orthographe toura. Mandenkan 41.</span></li><li><span class="case" aria-hidden="true"></span><span>Idiatov, Dmitry. 2017. Mande languages. Introduction (prépublication HAL halshs-01481642).</span></li><li><span class="case" aria-hidden="true"></span><span>Khachaturyan, Maria. 2021. A typological portrait of Mano, Southern Mande. Linguistic Typology.</span></li><li><span class="case" aria-hidden="true"></span><span>UNESCO, groupe d&#x27;experts ad hoc. 2003. Language Vitality and Endangerment.</span></li><li><span class="case" aria-hidden="true"></span><span>Vydrin, Valentin. 2016. Tonal inflection in Mande languages: The cases of Bamana and Dan-Gwɛɛtaa. In Tone and Inflection.</span></li><li><span class="case" aria-hidden="true"></span><span>Vydrin, Valentin. 2021. Esquisse de grammaire du dan de l&#x27;Est (dialecte de Gouèta). Mandenkan 64, 3-80.</span></li><li><span class="case" aria-hidden="true"></span><span>Vydrin, Valentin &amp; Mongnan, Alphonse. 2008. Dictionnaire dan-français (dan de l&#x27;Est), avec une esquisse de grammaire.</span></li></ul>
+  <p class="source">Bibliographie complète : docs/STRUCTURE-PEDAGOGIQUE.md. Fiche générée depuis content/curriculum/programme.json.</p>
+</main>
+</body>
+</html>
