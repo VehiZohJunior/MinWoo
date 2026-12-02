@@ -1,0 +1,5 @@
+User-agent: *
+Allow: /
+Disallow: /MinWoo/comite/
+
+Sitemap: https://vehizohjunior.github.io/MinWoo/sitemap.xml

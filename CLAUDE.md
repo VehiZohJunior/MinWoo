@@ -80,6 +80,10 @@ Photos en fond, mélange de toutes les couleurs kita en même temps hors céléb
 - Bloc « Référence scientifique » (statut, sources, validation, mise à jour, citer cette page) : referenceScientifique() de js/cadre.js, sur langue, programme, lexique, histoire, carte, librairie.
 - Fiche d'identité de la langue (langue.html) : codes vérifiés le 2026-12-02 : dan = ISO 639-3 dnj, Glottolog dann1241 (variété de l'Est east2794) ; toura = neb, tour1242 ; classification Glottolog Mandé > Mandé oriental > Mandé du Sud-Est > Mano-Dan > Guro-Dan > Dan-Toura.
 - Page comite-scientifique.html : comité « en constitution » ; ne jamais y inscrire un membre sans son accord.
+- **Adresse e-mail jamais en clair** (anti-spam) : liens `<a href="mentions-legales.html#editeur" data-courriel="nom|domaine" data-sujet="...">`, texte visible `<span data-courriel-texte="nom|domaine">` ; activerCourriels() de js/cadre.js assemble l'adresse.
+- **Mesure d'audience** : Cloudflare Web Analytics (gratuit, sans cookie), chargé seulement après « Accepter » dans le bandeau ; jeton public dans `JETON_AUDIENCE` (js/cadre.js) ; vide = ni bandeau ni mesure. Politique : confidentialite.html#mesure.
+- **Un seul appel à l'action principal** par page vitrine : « Commencer à apprendre » (bouton plein) ; les autres actions en bouton secondaire ou lien.
+- Pages légales : confidentialite.html, conditions-generales.html, mentions-legales.html ; robots.txt (ignoré par les moteurs tant que le site n'est pas à la racine d'un domaine) et sitemap.xml à tenir à jour.
 
 ## Service IA (Cloudflare Worker `ia/`)
 

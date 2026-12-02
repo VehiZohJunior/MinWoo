@@ -165,5 +165,67 @@ function plierSections() {
   addEventListener('beforeprint', () => plis.forEach((d) => { d.open = true; }));
 }
 
+// Anti-spam : l'adresse e-mail n'est jamais écrite en clair dans les pages.
+// Les liens portent data-courriel="nom|domaine" (et data-sujet) ; elle est assemblée ici, dans le navigateur.
+function activerCourriels() {
+  const adresse = (v) => v.split('|').join('@');
+  document.querySelectorAll('a[data-courriel]').forEach((a) => {
+    a.href = 'mailto:' + adresse(a.dataset.courriel) + (a.dataset.sujet ? '?subject=' + a.dataset.sujet : '');
+  });
+  document.querySelectorAll('[data-courriel-texte]').forEach((s) => { s.textContent = adresse(s.dataset.courrielTexte); });
+}
+
+// Mesure d'audience : Cloudflare Web Analytics (gratuit, sans cookie, sans donnée personnelle).
+// Le script n'est chargé qu'après un « Accepter » ; le choix reste sur l'appareil.
+// Tant que JETON_AUDIENCE est vide, rien n'est chargé et aucun bandeau n'apparaît.
+const JETON_AUDIENCE = '';
+const CLE_AUDIENCE = 'mindewoo-mesure-audience';
+
+function lireChoixAudience() {
+  try { return localStorage.getItem(CLE_AUDIENCE); } catch { return null; }
+}
+
+function chargerMesure() {
+  if (document.querySelector('script[src*="cloudflareinsights"]')) return;
+  const s = document.createElement('script');
+  s.defer = true;
+  s.src = 'https://static.cloudflareinsights.com/beacon.min.js?token=' + encodeURIComponent(JETON_AUDIENCE) + '&spa=false';
+  document.body.append(s);
+}
+
+function bandeauAudience() {
+  if (document.querySelector('.bandeau-audience')) return;
+  const lien = document.querySelector('.site-pied a[href$="confidentialite.html"]');
+  const politique = (lien ? lien.getAttribute('href') : 'confidentialite.html') + '#mesure';
+  const b = document.createElement('section');
+  b.className = 'bandeau-audience';
+  b.setAttribute('aria-label', "Mesure d'audience");
+  b.innerHTML = `<p><b>Compter les visites, sans vous suivre.</b> Avec votre accord, MinDéWoo compte les pages vues
+    avec Cloudflare Web Analytics : sans cookie et sans donnée personnelle. <a href="${politique}">En savoir plus</a></p>
+    <div class="bandeau-audience-choix"><button type="button" class="btn btn-secondaire" data-choix="non">Refuser</button>
+    <button type="button" class="btn btn-secondaire" data-choix="oui">Accepter</button></div>`;
+  b.addEventListener('click', (e) => {
+    const choix = e.target.closest('[data-choix]')?.dataset.choix;
+    if (!choix) return;
+    try { localStorage.setItem(CLE_AUDIENCE, choix); } catch { /* navigation privée : on ne retient pas */ }
+    if (choix === 'oui') chargerMesure();
+    b.remove();
+  });
+  document.body.append(b);
+}
+
+function mesureAudience() {
+  if (!JETON_AUDIENCE) return;
+  document.querySelectorAll('[data-reglage-audience]').forEach((btn) => {
+    btn.hidden = false;
+    btn.addEventListener('click', bandeauAudience);
+  });
+  const choix = lireChoixAudience();
+  if (choix === 'oui') chargerMesure();
+  else if (choix !== 'non') bandeauAudience();
+}
+
 preparerMenu();
 plierSections();
+activerCourriels();
+mesureAudience();

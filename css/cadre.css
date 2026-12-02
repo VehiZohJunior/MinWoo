@@ -119,3 +119,13 @@
 .pli > .pli-corps { padding: 0 0 var(--espace-6); }
 .pli > .pli-corps > :first-child { margin-top: 0; }
 @media print { .pli > summary::after, .outils-plis { display: none; } }
+
+/* Bandeau de mesure d'audience : deux choix de même poids, refuser aussi simple qu'accepter */
+.bandeau-audience { position: fixed; z-index: 60; left: var(--espace-4); right: var(--espace-4); bottom: var(--espace-4); max-width: 520px; padding: var(--espace-5); border: 1px solid var(--bordure); border-radius: var(--rayon-lg); background: var(--surface-elevee); color: var(--texte); box-shadow: var(--ombre-md); font-size: var(--taille-sm); }
+.bandeau-audience p { margin: 0 0 var(--espace-4); }
+.bandeau-audience b { font-family: var(--police-titres); font-weight: 600; }
+.bandeau-audience a { color: var(--texte); text-underline-offset: 3px; }
+.bandeau-audience-choix { display: flex; flex-wrap: wrap; gap: var(--espace-3); }
+.bandeau-audience-choix .btn { flex: 1 1 140px; padding: 10px 18px; }
+.site-pied-bas button[data-reglage-audience] { padding: 0; border: 0; background: none; font: inherit; font-size: var(--taille-xs); color: var(--bleu-delave-clair); text-decoration: underline; cursor: pointer; }
+@media print { .bandeau-audience { display: none; } }

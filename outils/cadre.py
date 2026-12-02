@@ -10,7 +10,7 @@ from pathlib import Path
 import re
 
 RACINE = Path(__file__).resolve().parent.parent
-VERSION = '17'
+VERSION = '18'
 DATE_SITE = '2 décembre 2026'
 
 # Menu : (titre du groupe, [(libellé, chemin depuis la racine, dépend de la langue choisie)])
@@ -46,6 +46,7 @@ MENU = [
         ('Contribuer', '#contribuer', False),
         ('Espace du comité (connexion)', 'comite/', False),
         ('Confidentialité', 'confidentialite.html', False),
+        ('Conditions générales', 'conditions-generales.html', False),
         ('Mentions légales', 'mentions-legales.html', False),
     ]),
 ]
@@ -64,6 +65,7 @@ PAGES = {
     'a-propos.html': ['Le projet', 'À propos'],
     'comite-scientifique.html': ['Le projet', 'Comité scientifique'],
     'confidentialite.html': ['Le projet', 'Confidentialité'],
+    'conditions-generales.html': ['Le projet', 'Conditions générales'],
     'mentions-legales.html': ['Le projet', 'Mentions légales'],
     'app/index.html': ['Apprendre', 'Choisir une langue'],
     'app/programme.html': ['Apprendre', 'Programme'],
@@ -124,7 +126,7 @@ def entete(page):
     <button class="site-menu-btn" type="button" aria-expanded="false" aria-controls="site-nav">Menu</button>
     <nav class="site-nav" id="site-nav" aria-label="Navigation principale">
       <ul class="site-groupes">{''.join(groupes)}</ul>
-      <a class="btn btn-primaire site-cta" href="{p}app/">Apprendre une langue</a>
+      <a class="btn btn-primaire site-cta" href="{p}app/">Commencer à apprendre</a>
     </nav>
   </div>
 {ariane}
@@ -152,7 +154,7 @@ def pied(page):
   </div>
   <div class="site-pied-bas">
     <span>© 2026 MinDéWoo · Éditeur : VEHI ZOH</span>
-    <span>Données réutilisables en citant MinDéWoo, sans usage commercial · <a href="{p}chercheurs.html">Conditions</a></span>
+    <span>Données réutilisables en citant MinDéWoo, sans usage commercial · <a href="{p}conditions-generales.html">Conditions générales</a><button type="button" data-reglage-audience hidden> · Mesure d'audience</button></span>
     <span>Version du site : {DATE_SITE}</span>
   </div>
 </footer>
