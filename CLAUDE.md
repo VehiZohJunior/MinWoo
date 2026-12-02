@@ -14,7 +14,7 @@ Le fondateur a choisi une direction de marque très simple et professionnelle (r
 
 **Signe de marque : les trois tons** (`.tons`, trois barres en escalier haut-moyen-bas). Métaphore réelle : en dan et en toura, la hauteur de la voix (le ton) change le sens d'un mot. Le logo = symbole marine carré avec les trois tons en ciel + « MinDéWoo » (nom officiel, casse conservée). Le symbole est écrit par `outils/cadre.py` (constante `SYMBOLE`).
 
-**Pliage : seuls les grands titres sont visibles.** Accueil : modules `<details class="module">` (titre seul, contenu au clic). Pages de contenu (`main.prose`) : `js/cadre.js` transforme chaque `h2` en pli (`details.pli`), avec « Tout déplier », ouverture automatique sur un lien `#ancre`, tout ouvert à l'impression. Bloc « Référence scientifique » : plié aussi. Page d'une langue : tuiles réduites au titre + état (la description reste dans `title`).
+**Pliage : seuls les grands titres sont visibles.** Accueil : héros photo, langues, contribuer ; PAS de bloc de modules répétant le menu (retiré le 2026-12-02 à la demande du fondateur : doublon du menu et du pied de page). Pages de contenu (`main.prose`) : `js/cadre.js` transforme chaque `h2` en pli (`details.pli`), avec « Tout déplier », ouverture automatique sur un lien `#ancre`, tout ouvert à l'impression. Bloc « Référence scientifique » : plié aussi. Page d'une langue : tuiles réduites au titre + état (la description reste dans `title`).
 
 ## Ne jamais faire (leçon apprise, voir historique du projet)
 
