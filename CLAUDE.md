@@ -38,7 +38,7 @@ Fichiers sources : `css/tokens.css`, `css/patterns.css` (bandeau ciel/crème, da
 
 ## Motifs (pas de photo, sauf le paysage de l'accueil)
 
-- Exception voulue par le fondateur (2026-12-02) : le paysage de montagne en fond du héros de l'accueil (images/accueil-paysage-*). En-tête transparent au-dessus, voiles --photo-ciel ; sur téléphone la photo passe sous le texte.
+- Exception voulue par le fondateur (2026-12-02) : la dent de Man en fond du héros de l'accueil (images/dent-de-man-*, photo Milequem Diarassouba, CC BY-SA 4.0, Wikimedia Commons : crédit obligatoire dans la légende et les mentions légales). Dent de Man = 881 m, emblème de Man ; ce n'est PAS le plus haut sommet du Tonkpi (mont Tonkpi ≈ 1 189 m). En-tête transparent au-dessus, voiles --photo-ciel ; sur téléphone la photo passe sous le texte.
 
 - `.motif-tisse` — conservé comme nom, c'est désormais le **bandeau de marque** : aplat ciel puis crème (haut du pied de page, haut de carte).
 - `.motif-kita` — damier marine/ciel, réservé aux célébrations.

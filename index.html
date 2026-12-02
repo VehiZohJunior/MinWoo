@@ -22,7 +22,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@400;500;600;700&family=Noto+Sans:wght@400;500;700&display=swap" rel="stylesheet">
-<link rel="preload" as="image" type="image/webp" imagesrcset="images/accueil-paysage-460.webp 460w, images/accueil-paysage-920.webp 920w, images/accueil-paysage-1380.webp 1380w" imagesizes="100vw">
+<link rel="preload" as="image" type="image/webp" imagesrcset="images/dent-de-man-800.webp 800w, images/dent-de-man-1400.webp 1400w, images/dent-de-man-2400.webp 2400w" imagesizes="100vw">
 <link rel="stylesheet" href="css/tokens.css">
 <link rel="stylesheet" href="css/patterns.css">
 <link rel="stylesheet" href="css/components.css">
@@ -47,7 +47,7 @@
   html.heros-actif .site-entete:not(.defile):not(:has(.site-nav.ouvert)) { background: transparent; border-bottom-color: transparent; }
   .heros > .conteneur { width: 100%; }
   .heros-fond { position: absolute; inset: 0; z-index: -1; margin: 0; }
-  .heros-fond img { display: block; width: 100%; height: 100%; object-fit: cover; object-position: 26% 12%; }
+  .heros-fond img { display: block; width: 100%; height: 100%; object-fit: cover; object-position: 30% 40%; }
   /* Voiles : le ciel de la photo se fond dans le ciel du site, le bas dans la page */
   .heros-fond::after { content: ''; position: absolute; inset: 0; background:
     linear-gradient(180deg, var(--photo-ciel) 0, transparent 24%),
@@ -58,13 +58,16 @@
   .heros .accroche { font-size: var(--taille-lg); color: var(--texte); max-width: 36ch; margin: 0 0 var(--espace-6); }
   .heros-legende { position: absolute; left: max(var(--espace-5), calc((100% - 1180px) / 2 + var(--espace-5))); bottom: calc(12% + var(--espace-4)); display: flex; align-items: center; gap: 12px; max-width: 32ch; margin: 0; padding: 10px 16px 10px 12px; border-radius: var(--rayon-md); background: color-mix(in srgb, var(--marine) 80%, transparent); -webkit-backdrop-filter: blur(6px); backdrop-filter: blur(6px); color: var(--coton); font-size: var(--taille-xs); line-height: 1.4; }
   .heros-legende .tons { flex: none; width: 26px; height: 20px; color: var(--ciel); }
+  .heros-legende small { display: block; margin-top: 2px; opacity: 0.85; }
+  .heros-legende a { color: inherit; }
   @media (max-width: 899px) {
-    main > .heros { flex-direction: column; align-items: stretch; min-height: 0; padding-bottom: 0; }
+    main > .heros.bande { flex-direction: column; align-items: stretch; min-height: 0; padding-bottom: 0; }
     .heros-contenu { margin-left: 0; }
-    .heros-fond { position: relative; inset: auto; z-index: 0; order: 2; margin-top: var(--espace-6); aspect-ratio: 460 / 301; }
+    .heros-fond { position: relative; inset: auto; z-index: 0; order: 2; margin-top: var(--espace-6); aspect-ratio: 1200 / 774; }
     .heros-fond img { object-position: center; }
     .heros-fond::after { background: linear-gradient(180deg, var(--photo-ciel) 0, transparent 30%), linear-gradient(0deg, var(--bg) 0, transparent 14%); }
-    .heros-legende { display: none; }
+    .heros-legende { position: static; order: 3; max-width: none; padding: var(--espace-3) var(--espace-5); border-radius: 0; background: var(--bg); -webkit-backdrop-filter: none; backdrop-filter: none; color: var(--texte-att); }
+    .heros-legende .tons { display: none; }
   }
 
   /* ---------- Les langues ---------- */
@@ -147,8 +150,8 @@
 <main>
   <section class="bande heros">
     <picture class="heros-fond">
-      <source type="image/webp" srcset="images/accueil-paysage-460.webp 460w, images/accueil-paysage-920.webp 920w, images/accueil-paysage-1380.webp 1380w" sizes="100vw">
-      <img src="images/accueil-paysage-460.jpg" width="460" height="301" alt="Paysage de montagnes et de forêts sous un ciel clair" fetchpriority="high">
+      <source type="image/webp" srcset="images/dent-de-man-800.webp 800w, images/dent-de-man-1400.webp 1400w, images/dent-de-man-2400.webp 2400w" sizes="100vw">
+      <img src="images/dent-de-man-1200.jpg" width="1200" height="774" alt="La dent de Man, pic rocheux au-dessus des collines boisées de la région de Man" fetchpriority="high">
     </picture>
     <div class="conteneur">
       <div class="heros-contenu">
@@ -161,7 +164,7 @@
         </div>
       </div>
     </div>
-    <p class="heros-legende"><span class="tons" aria-hidden="true"><i></i><i></i><i></i></span>En dan et en toura, la hauteur de la voix, le ton, change le sens d'un mot.</p>
+    <p class="heros-legende"><span class="tons" aria-hidden="true"><i></i><i></i><i></i></span><span>La dent de Man (881 m), emblème de Man, région du Tonkpi.<small>Photo : Milequem Diarassouba, <a href="https://creativecommons.org/licenses/by-sa/4.0/deed.fr" rel="license">CC BY-SA 4.0</a></small></span></p>
   </section>
 
   <section class="bande" id="langues">
