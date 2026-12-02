@@ -1,0 +1,221 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>MinDéWoo — Librairie</title>
+<meta name="description" content="La librairie de MinDéWoo : livres, articles, thèses et manuels des chercheurs sur chaque langue, rangés par thème, gratuits ou en vente.">
+<link rel="canonical" href="https://vehizohjunior.github.io/MinWoo/app/librairie.html">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="MinDéWoo">
+<meta property="og:locale" content="fr_FR">
+<meta property="og:title" content="MinDéWoo — Librairie">
+<meta property="og:description" content="La librairie de MinDéWoo : livres, articles, thèses et manuels des chercheurs sur chaque langue, rangés par thème, gratuits ou en vente.">
+<meta property="og:url" content="https://vehizohjunior.github.io/MinWoo/app/librairie.html">
+<meta property="og:image" content="https://vehizohjunior.github.io/MinWoo/app/icones/partage.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="MinDéWoo : apprendre, documenter et transmettre le yacouba (dan) et le toura">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="manifest" href="manifest.webmanifest">
+<meta name="theme-color" content="#171B2E">
+<link rel="icon" type="image/png" href="icones/favicon-48.png">
+<link rel="apple-touch-icon" href="icones/apple-touch-icon.png">
+<meta name="apple-mobile-web-app-title" content="MinDéWoo">
+<script type="module" src="pwa.js?v=15"></script>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,500;9..144,600;9..144,700&family=Noto+Sans:wght@400;500;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../css/tokens.css">
+<link rel="stylesheet" href="../css/patterns.css">
+<link rel="stylesheet" href="../css/components.css?v=15">
+<style>
+  :focus-visible { outline: 3px solid var(--braise); outline-offset: 2px; }
+  .entete { display: flex; align-items: center; gap: var(--espace-3); padding: var(--espace-4) var(--espace-5); max-width: 760px; margin: 0 auto; }
+  .retour { font-size: 1.3rem; color: var(--texte-att); text-decoration: none; line-height: 1; }
+  .titre-page { font-family: var(--police-titres); font-size: var(--taille-lg); font-weight: 600; flex: 1; }
+  .scene { max-width: 760px; margin: 0 auto; padding: 0 var(--espace-5) var(--espace-8); }
+  .scene h1 { font-size: var(--taille-2xl); margin: var(--espace-3) 0 var(--espace-2); }
+  .chapeau { color: var(--texte-att); margin: 0 0 var(--espace-5); }
+  h2 { font-size: var(--taille-xl); margin: var(--espace-7) 0 var(--espace-2); }
+  .sous-titre { color: var(--texte-att); font-size: var(--taille-sm); margin: 0 0 var(--espace-4); }
+
+  /* Annonce d'ouverture */
+  .ouverture { display: flex; gap: var(--espace-4); align-items: flex-start; padding: var(--espace-4) var(--espace-5); border-radius: var(--rayon-lg); background: var(--surface); border: 1.5px dashed var(--bordure); }
+  .ouverture b { display: block; font-family: var(--police-titres); font-size: var(--taille-lg); margin-bottom: 2px; }
+  .ouverture p { margin: 0; font-size: var(--taille-sm); color: var(--texte-att); }
+  .pastille { flex: none; margin-top: 6px; width: 12px; height: 12px; border-radius: 50%; background: var(--braise); box-shadow: 0 0 0 4px var(--surface-elevee), 0 0 0 5.5px var(--braise); }
+
+  /* Rayons : chaque thème est une étagère ; les dos de livres en pointillés sont les places à remplir */
+  .rayons { display: grid; gap: var(--espace-3); grid-template-columns: repeat(auto-fill, minmax(220px, 1fr)); }
+  .rayon { display: flex; flex-direction: column; padding: var(--espace-4) var(--espace-4) 0; border-radius: var(--rayon-lg); background: var(--surface-elevee); border: 1.5px solid var(--bordure); overflow: hidden; }
+  .rayon b { font-family: var(--police-titres); font-size: var(--taille-lg); }
+  .rayon > span { font-size: var(--taille-sm); color: var(--texte-att); margin-top: 2px; }
+  .rayon .compte { margin-top: var(--espace-3); font-size: var(--taille-xs); font-weight: 700; letter-spacing: 0.05em; text-transform: uppercase; color: var(--texte-att); }
+  .etagere { display: flex; align-items: flex-end; gap: 5px; height: 58px; margin-top: var(--espace-3); padding: 0 2px; border-bottom: 6px solid var(--raphia); }
+  .dos { flex: none; width: 14px; border-radius: 2px 2px 0 0; border: 1.5px dashed var(--bordure); border-bottom: none; }
+  .dos.plein { border: none; background: repeating-linear-gradient(180deg, var(--indigo-tisse) 0 9px, var(--coton) 9px 11px, var(--braise) 11px 15px, var(--coton) 15px 17px); }
+
+  /* Fiches de documents */
+  .livre { position: relative; display: grid; grid-template-columns: 34px 1fr; gap: var(--espace-4); padding: var(--espace-4) var(--espace-5) var(--espace-4) var(--espace-4); margin-bottom: var(--espace-3); border-radius: var(--rayon-lg); background: var(--surface-elevee); border: 1.5px solid var(--bordure); }
+  .livre .tranche { border-radius: 3px; min-height: 96px; background: repeating-linear-gradient(180deg, var(--encre) 0 14px, var(--coton) 14px 16px, var(--braise) 16px 22px, var(--coton) 22px 24px); }
+  .livre .rayon-nom { font-size: var(--taille-xs); font-weight: 700; letter-spacing: 0.06em; text-transform: uppercase; color: var(--texte-att); }
+  .livre h3 { font-size: var(--taille-lg); margin: 4px 0 4px; line-height: 1.25; }
+  .livre .auteur { margin: 0; font-size: var(--taille-sm); }
+  .livre .editeur { margin: 2px 0 0; font-size: var(--taille-xs); color: var(--texte-att); }
+  .livre .bas { display: flex; flex-wrap: wrap; align-items: center; gap: var(--espace-2) var(--espace-3); margin-top: var(--espace-3); }
+  .prix { font-size: var(--taille-xs); font-weight: 700; letter-spacing: 0.05em; text-transform: uppercase; padding: 4px 10px; border-radius: var(--rayon-full); border: 1.5px solid var(--or-parure); color: var(--texte); }
+  .livre a.lien { font-size: var(--taille-sm); font-weight: 700; color: var(--braise-texte); }
+  .vide { background: var(--surface); border-radius: var(--rayon-lg); padding: var(--espace-5); color: var(--texte-att); text-align: center; }
+  .vide a { color: var(--texte-att); }
+
+  /* Étapes d'achat */
+  .etapes { list-style: none; margin: 0; padding: 0; display: grid; gap: var(--espace-3); grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); counter-reset: etape; }
+  .etapes li { counter-increment: etape; padding: var(--espace-4); border-radius: var(--rayon-lg); background: var(--surface-elevee); border: 1.5px solid var(--bordure); }
+  .etapes li::before { content: counter(etape); display: grid; place-items: center; width: 30px; height: 30px; margin-bottom: var(--espace-2); border-radius: 50%; background: var(--braise); color: var(--coton); font-family: var(--police-titres); font-weight: 700; }
+  .etapes b { display: block; margin-bottom: 2px; }
+  .etapes span { font-size: var(--taille-sm); color: var(--texte-att); }
+  .formats { display: flex; flex-wrap: wrap; gap: var(--espace-2); margin: var(--espace-4) 0 0; padding: 0; list-style: none; }
+  .formats li { padding: 6px 12px; border-radius: var(--rayon-full); border: 1.5px solid var(--bordure); background: var(--surface-elevee); font-size: var(--taille-sm); }
+  .note { margin: var(--espace-3) 0 0; font-size: var(--taille-xs); color: var(--texte-att); }
+
+  /* Espace auteurs */
+  .auteurs { margin-top: var(--espace-7); border-radius: var(--rayon-xl); overflow: hidden; background: var(--encre); color: var(--coton); border: 1.5px solid var(--bordure); }
+  .auteurs .motif-tisse { height: 10px; }
+  .auteurs .corps { padding: var(--espace-5); }
+  .auteurs h2 { color: var(--coton); margin: 0 0 var(--espace-2); }
+  .auteurs p { color: var(--bleu-delave-clair); margin: 0 0 var(--espace-4); }
+  .auteurs ul { margin: 0 0 var(--espace-5); padding-left: 1.2em; }
+  .auteurs li { margin-bottom: 6px; }
+  .auteurs .btn { display: inline-flex; }
+</style>
+</head>
+<body>
+<div class="motif-tisse"></div>
+<div class="entete">
+  <a class="retour" id="retour" href="langue.html" aria-label="Retour à la page de la langue">←</a>
+  <span class="titre-page">Librairie</span>
+</div>
+
+<main class="scene">
+  <h1 id="titre">Librairie</h1>
+  <p class="chapeau">Les livres, articles, thèses et manuels des chercheurs sur la langue, rangés par thème.
+  Certains sont gratuits, d'autres seront en vente : chaque achat soutient leurs auteurs.</p>
+
+  <div class="ouverture" role="status">
+    <span class="pastille" aria-hidden="true"></span>
+    <div>
+      <b>La librairie ouvre bientôt</b>
+      <p>Les chercheurs déposent leurs premiers documents. Le comité scientifique vérifie chacun d'eux avant sa mise en rayon.</p>
+    </div>
+  </div>
+
+  <section aria-labelledby="t-rayons">
+    <h2 id="t-rayons">Les rayons</h2>
+    <p class="sous-titre">Chaque thème a son étagère. Les places en pointillés attendent les prochains documents.</p>
+    <div class="rayons" id="rayons"></div>
+  </section>
+
+  <section aria-labelledby="t-libre">
+    <h2 id="t-libre">Déjà en accès libre</h2>
+    <p class="sous-titre">Des ouvrages de référence publiés en accès libre par leurs éditeurs. Ils se lisent gratuitement sur le site de l'éditeur.</p>
+    <div id="libres"></div>
+  </section>
+
+  <section aria-labelledby="t-acheter">
+    <h2 id="t-acheter">Comment obtenir un document</h2>
+    <ol class="etapes">
+      <li><b>Choisir</b><span>Parcourez les rayons et lisez la fiche : auteur, résumé, nombre de pages, prix ou gratuit.</span></li>
+      <li><b>Obtenir</b><span>Un document gratuit se télécharge tout de suite. Un document payant se commande et se paie par Mobile Money.</span></li>
+      <li><b>Lire</b><span>Le document vous est remis en PDF, à garder sur votre téléphone ou votre ordinateur.</span></li>
+    </ol>
+    <ul class="formats" aria-label="Types de documents">
+      <li>Livres</li><li>Articles scientifiques</li><li>Thèses et mémoires</li><li>Manuels d'enseignement</li><li>Dossiers thématiques</li>
+    </ul>
+    <p class="note">La vente en ligne ouvrira prochainement. Aucun paiement n'est demandé pour l'instant.</p>
+  </section>
+
+  <section class="auteurs" aria-labelledby="t-auteurs">
+    <div class="motif-tisse"></div>
+    <div class="corps">
+      <h2 id="t-auteurs">Vous êtes chercheur ou auteur ?</h2>
+      <p>Mettez vos travaux à la disposition du public, des étudiants et des communautés.</p>
+      <ul>
+        <li>Vous choisissez : gratuit ou payant.</li>
+        <li>Pour un document payant, votre part est fixée avec vous, par écrit.</li>
+        <li>Votre nom et votre institution sont affichés sur chaque fiche.</li>
+        <li>Rien n'est mis en rayon sans votre accord écrit ni sans la vérification du comité scientifique.</li>
+      </ul>
+      <a class="btn btn-primaire" href="mailto:zohjunior@gmail.com?subject=D%C3%A9poser%20un%20document%20dans%20la%20Librairie%20MinD%C3%A9Woo">Proposer un document</a>
+    </div>
+  </section>
+</main>
+
+<script type="module">
+  import { LANGUES, langueChoisie, esc } from './donnees.js?v=15';
+
+  const RAYONS = [
+    { id: 'grammaire', titre: 'Grammaire et syntaxe', texte: 'Description de la langue, de la phrase et de ses formes.' },
+    { id: 'sons', titre: 'Sons et tons', texte: 'Phonétique, phonologie, notation des tons.' },
+    { id: 'lexique', titre: 'Dictionnaires et lexique', texte: 'Dictionnaires, glossaires, vocabulaires thématiques.' },
+    { id: 'histoire', titre: 'Histoire et territoire', texte: 'Le peuple, ses villes, ses villages et son passé.' },
+    { id: 'oral', titre: 'Contes et littérature orale', texte: 'Contes, chants, proverbes, récits recueillis.' },
+    { id: 'culture', titre: 'Culture et société', texte: 'Anthropologie, vie sociale, arts et savoirs.' },
+    { id: 'enseigner', titre: 'Apprendre et enseigner', texte: 'Manuels, méthodes, alphabétisation.' },
+    { id: 'theses', titre: 'Thèses et mémoires', texte: 'Travaux universitaires sur la langue.' },
+  ];
+
+  // Ouvrages en accès libre chez leur éditeur (liens vérifiés le 2 décembre 2026). Aucun n'est hébergé ni vendu par MinDéWoo.
+  const LIBRES = {
+    dan: [
+      { rayon: 'grammaire', titre: 'Esquisse de grammaire du dan de l\'Est (dialecte de Gouèta)', auteur: 'Valentin Vydrin', annee: 2021,
+        editeur: 'Mandenkan 64, p. 3-80 · LLACAN (CNRS, Inalco) · OpenEdition',
+        lire: 'https://journals.openedition.org/mandenkan/2406', pdf: 'https://journals.openedition.org/mandenkan/pdf/2406' },
+      { rayon: 'lexique', titre: 'Dictionnaire dan de l\'Est-français, suivi d\'un index français-dan', auteur: 'Valentin Vydrin', annee: 2021,
+        editeur: 'Mandenkan 65, p. 3-332 · LLACAN (CNRS, Inalco) · OpenEdition',
+        lire: 'https://journals.openedition.org/mandenkan/2541', pdf: 'https://journals.openedition.org/mandenkan/pdf/2541' },
+    ],
+    toura: [],
+  };
+
+  const langue = langueChoisie();
+  const L = LANGUES[langue];
+  const nomComplet = langue === 'dan' ? 'yacouba (dan)' : 'toura';
+  document.title = `MinDéWoo — Librairie du ${L.nom.toLowerCase()}`;
+  document.getElementById('retour').href = `langue.html?langue=${langue}`;
+  document.getElementById('titre').textContent = `Librairie du ${nomComplet}`;
+
+  const libres = LIBRES[langue] || [];
+  const hauteurs = [44, 52, 38, 48, 56, 42, 50];
+  document.getElementById('rayons').innerHTML = RAYONS.map((r) => {
+    const n = libres.filter((d) => d.rayon === r.id).length;
+    const dos = hauteurs.map((h, i) => `<span class="dos${i < n ? ' plein' : ''}" style="height:${h}px"></span>`).join('');
+    return `<div class="rayon">
+      <b>${r.titre}</b><span>${r.texte}</span>
+      <span class="compte">${n ? `${n} en accès libre` : 'Bientôt'}</span>
+      <div class="etagere" aria-hidden="true">${dos}</div>
+    </div>`;
+  }).join('');
+
+  const nomRayon = Object.fromEntries(RAYONS.map((r) => [r.id, r.titre]));
+  document.getElementById('libres').innerHTML = libres.length
+    ? libres.map((d) => `
+      <article class="livre">
+        <span class="tranche" aria-hidden="true"></span>
+        <div>
+          <span class="rayon-nom">${esc(nomRayon[d.rayon])}</span>
+          <h3>${esc(d.titre)}</h3>
+          <p class="auteur">${esc(d.auteur)}, ${d.annee}</p>
+          <p class="editeur">${esc(d.editeur)}</p>
+          <div class="bas">
+            <span class="prix">Gratuit</span>
+            <a class="lien" href="${d.lire}" target="_blank" rel="noopener">Lire en ligne ↗</a>
+            <a class="lien" href="${d.pdf}" target="_blank" rel="noopener">PDF ↗</a>
+          </div>
+        </div>
+      </article>`).join('')
+    : `<div class="vide">Aucun ouvrage en accès libre n'a encore été vérifié pour le ${nomComplet}.
+       Les ouvrages de référence sont listés dans l'<a href="../chercheurs.html#ouvrages">espace chercheurs</a>.</div>`;
+</script>
+</body>
+</html>

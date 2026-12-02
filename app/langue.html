@@ -4,13 +4,13 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>MinDéWoo — Langue</title>
-<meta name="description" content="Tout pour une langue mandé-sud de Côte d&#x27;Ivoire : parcours, lexique validé, histoire, carte, conversation guidée, ateliers musique et cinéma.">
+<meta name="description" content="Tout pour une langue mandé-sud de Côte d&#x27;Ivoire : parcours, lexique validé, histoire, carte, librairie, conversation guidée, ateliers musique et cinéma.">
 <link rel="canonical" href="https://vehizohjunior.github.io/MinWoo/app/langue.html">
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="MinDéWoo">
 <meta property="og:locale" content="fr_FR">
 <meta property="og:title" content="MinDéWoo — Langue">
-<meta property="og:description" content="Tout pour une langue mandé-sud de Côte d&#x27;Ivoire : parcours, lexique validé, histoire, carte, conversation guidée, ateliers musique et cinéma.">
+<meta property="og:description" content="Tout pour une langue mandé-sud de Côte d&#x27;Ivoire : parcours, lexique validé, histoire, carte, librairie, conversation guidée, ateliers musique et cinéma.">
 <meta property="og:url" content="https://vehizohjunior.github.io/MinWoo/app/langue.html">
 <meta property="og:image" content="https://vehizohjunior.github.io/MinWoo/app/icones/partage.png">
 <meta property="og:image:width" content="1200">
@@ -22,13 +22,13 @@
 <link rel="icon" type="image/png" href="icones/favicon-48.png">
 <link rel="apple-touch-icon" href="icones/apple-touch-icon.png">
 <meta name="apple-mobile-web-app-title" content="MinDéWoo">
-<script type="module" src="pwa.js?v=14"></script>
+<script type="module" src="pwa.js?v=15"></script>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,500;9..144,600;9..144,700&family=Noto+Sans:wght@400;500;700&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="../css/tokens.css">
 <link rel="stylesheet" href="../css/patterns.css">
-<link rel="stylesheet" href="../css/components.css?v=14">
+<link rel="stylesheet" href="../css/components.css?v=15">
 <style>
   :focus-visible { outline: 3px solid var(--braise); outline-offset: 2px; }
   .entete { display: flex; align-items: center; gap: var(--espace-3); padding: var(--espace-4) var(--espace-5); max-width: 760px; margin: 0 auto; }
@@ -95,7 +95,7 @@
 </main>
 
 <script type="module">
-  import { LANGUES, langueChoisie, lexique, contenu, jouable, lireProgres, programme, esc } from './donnees.js?v=14';
+  import { LANGUES, langueChoisie, lexique, contenu, jouable, lireProgres, programme, esc } from './donnees.js?v=15';
 
   const langue = langueChoisie();
   const L = LANGUES[langue];
@@ -135,6 +135,7 @@
   document.getElementById('decouvrir').innerHTML = [
     { href: `histoire.html${q}`, titre: 'Histoire', texte: `La langue, son peuple et ses grandes villes, avec les sources.`, etat: histoire.entrees.length ? `${histoire.entrees.length} récit${histoire.entrees.length > 1 ? 's' : ''}` : 'Fiche de la langue' },
     { href: `carte.html${q}`, titre: 'Carte linguistique', texte: 'Régions, départements, villes et villages où l\'on parle la langue.', etat: lieux.entrees.length ? `${lieux.entrees.length} lieu${lieux.entrees.length > 1 ? 'x' : ''} validé${lieux.entrees.length > 1 ? 's' : ''}` : 'Repères administratifs' },
+    { href: `librairie.html${q}`, titre: 'Librairie', texte: 'Livres, articles, thèses et manuels des chercheurs, rangés par thème.', etat: 'Ouverture prochaine' },
   ].map(module).join('');
 
   document.getElementById('creer').innerHTML = [
