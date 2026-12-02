@@ -63,6 +63,11 @@
   .site-groupe-btn[aria-expanded="true"] + .site-liens { display: block; }
   .site-groupe:last-child .site-liens { left: auto; right: 0; }
 }
+/* Écrans moyens : les 8 pilules restent sur une seule ligne */
+@media (min-width: 1000px) and (max-width: 1199px) {
+  .site-groupes { gap: 6px; }
+  .site-groupe-btn.pilule { padding: 7px 11px; font-size: 0.875rem; gap: 4px; }
+}
 
 /* Téléphone et tablette : bouton Menu, groupes en accordéon */
 @media (max-width: 999px) {

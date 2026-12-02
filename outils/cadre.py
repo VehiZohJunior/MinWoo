@@ -32,6 +32,7 @@ MENU = [
         ('Atelier cinéma', 'app/cinema.html', True),
     ]),
     ('Librairie', 'app/librairie.html', True),
+    ("Messagerie Lian'n", 'app/messagerie.html', False),
     ("Parler à l'IA MinDéWoo", 'app/parler-ia.html', False),
     ('Recherche', [
         ('Fondements scientifiques', 'fondements.html', False),
@@ -78,6 +79,7 @@ PAGES = {
     'app/musique.html': [LANGUE, 'Atelier musique'],
     'app/cinema.html': [LANGUE, 'Atelier cinéma'],
     'app/parler-ia.html': ["Parler à l'IA MinDéWoo"],
+    'app/messagerie.html': ["Messagerie Lian'n"],
 }
 
 

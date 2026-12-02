@@ -1,0 +1,508 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>MinDéWoo — Messagerie Lian'n</title>
+<meta name="description" content="Messagerie Lian'n : les causeries de MinDéWoo, un salon public par langue pour échanger en yacouba (dan) et en toura. Gratuit ; votre e-mail n'est jamais montré.">
+<link rel="canonical" href="https://vehizohjunior.github.io/MinWoo/app/messagerie.html">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="MinDéWoo">
+<meta property="og:locale" content="fr_FR">
+<meta property="og:title" content="MinDéWoo — Messagerie Lian'n">
+<meta property="og:description" content="Messagerie Lian'n : les causeries de MinDéWoo, un salon public par langue pour échanger en yacouba (dan) et en toura. Gratuit ; votre e-mail n'est jamais montré.">
+<meta property="og:url" content="https://vehizohjunior.github.io/MinWoo/app/messagerie.html">
+<meta property="og:image" content="https://vehizohjunior.github.io/MinWoo/app/icones/partage.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="MinDéWoo : apprendre, documenter et transmettre le yacouba (dan) et le toura">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="manifest" href="manifest.webmanifest">
+<meta name="theme-color" content="#1F3868">
+<link rel="icon" type="image/png" href="icones/favicon-48.png">
+<link rel="apple-touch-icon" href="icones/apple-touch-icon.png">
+<meta name="apple-mobile-web-app-title" content="MinDéWoo">
+<script type="module" src="pwa.js?v=25"></script>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Outfit:wght@400;500;600;700&family=Noto+Sans:wght@400;500;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../css/tokens.css">
+<link rel="stylesheet" href="../css/patterns.css">
+<link rel="stylesheet" href="../css/components.css?v=25">
+<style>
+  :focus-visible { outline: 3px solid var(--braise); outline-offset: 2px; }
+  .scene { max-width: 820px; margin: 0 auto; padding: 0 var(--espace-5) var(--espace-8); }
+  .scene h1 { font-size: var(--taille-2xl); margin: var(--espace-5) 0 var(--espace-2); }
+  .chapeau { color: var(--texte-att); margin: 0 0 var(--espace-4); }
+  .regles { display: flex; flex-wrap: wrap; gap: var(--espace-2); margin: 0 0 var(--espace-5); padding: 0; list-style: none; }
+  .regles li { padding: 6px 12px; border-radius: var(--rayon-full); background: var(--surface); font-size: var(--taille-xs); color: var(--texte-att); }
+  .visuellement-cache { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
+  .lien-bouton { padding: 0; border: 0; background: none; font: inherit; color: var(--texte-att); text-decoration: underline; cursor: pointer; }
+  .lien-bouton:hover { color: var(--texte); }
+  .chargement { color: var(--texte-att); padding: var(--espace-6) 0; }
+
+  /* Carte d'entrée (connexion, inscription, vérification, pseudo) */
+  .entree { max-width: 460px; padding: var(--espace-5); border: 1.5px solid var(--bordure); border-radius: var(--rayon-xl); background: var(--surface-elevee); }
+  .entree h2 { margin: 0 0 var(--espace-2); font-size: var(--taille-xl); }
+  .entree p { color: var(--texte-att); margin: 0 0 var(--espace-4); }
+  .onglets-entree { display: flex; gap: var(--espace-2); margin-bottom: var(--espace-4); }
+  .onglets-entree button { flex: 1; padding: 10px; border: 1.5px solid var(--bordure); border-radius: var(--rayon-full); background: var(--bg); color: var(--texte); font: inherit; font-weight: 600; cursor: pointer; }
+  .onglets-entree button[aria-selected="true"] { border-color: var(--pilule-violet); box-shadow: 0 0 0 3px var(--pilule-halo); }
+  .champ { display: flex; flex-direction: column; gap: 6px; margin-bottom: var(--espace-3); }
+  .champ label { font-weight: 600; font-size: var(--taille-sm); }
+  .champ small { color: var(--texte-att); font-size: var(--taille-xs); }
+  .champ input { padding: 12px 14px; border: 1.5px solid var(--bordure); border-radius: var(--rayon-lg); background: var(--surface-elevee); color: var(--texte); font: inherit; }
+  .champ input:focus { border-color: var(--pilule-violet); outline: none; box-shadow: 0 0 0 3px var(--pilule-halo); }
+  .accord { display: flex; gap: var(--espace-2); align-items: flex-start; font-size: var(--taille-sm); margin: var(--espace-2) 0 var(--espace-4); }
+  .accord input { margin-top: 4px; }
+  .actions { display: flex; flex-wrap: wrap; gap: var(--espace-3); align-items: center; }
+  .actions .pilule { padding: 12px 22px; }
+  .message-erreur { color: var(--erreur); font-size: var(--taille-sm); margin: 0 0 var(--espace-3); }
+  .message-info { color: var(--texte); font-size: var(--taille-sm); margin: 0 0 var(--espace-3); }
+
+  /* Les causeries */
+  .barre-compte { display: flex; flex-wrap: wrap; justify-content: space-between; gap: var(--espace-2) var(--espace-4); align-items: center; margin-bottom: var(--espace-3); font-size: var(--taille-sm); color: var(--texte-att); }
+  .barre-compte b { color: var(--texte); }
+  .barre-compte .liens { display: flex; flex-wrap: wrap; gap: var(--espace-3); }
+  .salons { display: flex; gap: var(--espace-2); margin-bottom: var(--espace-3); }
+  .salons .pilule { padding: 10px 18px; }
+  .salons .pilule[aria-selected="true"] { box-shadow: 0 0 0 3px var(--pilule-halo); }
+  .salons .pilule[aria-selected="false"] { opacity: 0.72; }
+  .causerie { display: flex; flex-direction: column; border: 1.5px solid var(--bordure); border-radius: var(--rayon-xl); background: var(--surface-elevee); overflow: hidden; }
+  .fil { display: flex; flex-direction: column; gap: var(--espace-4); min-height: 320px; max-height: min(62vh, 640px); overflow-y: auto; padding: var(--espace-5); }
+  .vide { color: var(--texte-att); text-align: center; margin: auto; max-width: 34ch; }
+  .msg { display: flex; gap: var(--espace-3); align-items: flex-start; max-width: 88%; }
+  .msg.moi { align-self: flex-end; flex-direction: row-reverse; }
+  .initiale { flex: none; display: grid; place-items: center; width: 36px; height: 36px; border-radius: 50%; border: 2px solid transparent; color: var(--pilule-texte); font-family: var(--police-titres); font-weight: 700; font-size: var(--taille-sm);
+    background: linear-gradient(var(--pilule-fond), var(--pilule-fond)) padding-box, linear-gradient(135deg, var(--pilule-bleu), var(--pilule-violet), var(--pilule-rose)) border-box; }
+  .corps { display: flex; flex-direction: column; gap: 4px; min-width: 0; }
+  .msg.moi .corps { align-items: flex-end; }
+  .entete-msg { font-size: var(--taille-xs); color: var(--texte-att); }
+  .entete-msg b { color: var(--texte); font-family: var(--police-titres); }
+  .bulle { padding: var(--espace-3) var(--espace-4); border-radius: var(--rayon-lg); background: var(--surface); line-height: 1.6; white-space: pre-wrap; overflow-wrap: anywhere; border-top-left-radius: 4px; }
+  .msg.moi .bulle { background: var(--pilule-fond); color: var(--pilule-texte); border-top-left-radius: var(--rayon-lg); border-top-right-radius: 4px; }
+  .msg.masque .bulle { background: transparent; border: 1.5px dashed var(--bordure); color: var(--texte-att); }
+  .outils-msg { display: flex; flex-wrap: wrap; gap: var(--espace-3); font-size: var(--taille-xs); }
+  .ecrire { display: flex; gap: var(--espace-3); align-items: flex-end; padding: var(--espace-4) var(--espace-5); border-top: 1px solid var(--bordure); background: var(--bg); }
+  .ecrire textarea { flex: 1; min-height: 48px; max-height: 180px; resize: none; padding: 12px 16px; border: 1.5px solid var(--bordure); border-radius: var(--rayon-lg); background: var(--surface-elevee); color: var(--texte); font: inherit; line-height: 1.5; }
+  .ecrire textarea:focus { border-color: var(--pilule-violet); outline: none; box-shadow: 0 0 0 3px var(--pilule-halo); }
+  .ecrire .pilule { padding: 12px 22px; }
+  .ecrire .pilule:disabled { opacity: 0.55; cursor: wait; }
+  .bas { display: flex; flex-wrap: wrap; justify-content: space-between; gap: var(--espace-2) var(--espace-4); margin-top: var(--espace-3); font-size: var(--taille-xs); color: var(--texte-att); }
+
+  /* Modération (comité) */
+  .moderation { margin-top: var(--espace-6); padding: var(--espace-5); border: 1.5px dashed var(--bordure); border-radius: var(--rayon-xl); }
+  .moderation h2 { margin: 0 0 var(--espace-3); font-size: var(--taille-lg); }
+  .signalement { padding: var(--espace-3) 0; border-top: 1px solid var(--bordure); font-size: var(--taille-sm); }
+  .signalement blockquote { margin: var(--espace-2) 0; padding-left: var(--espace-3); border-left: 3px solid var(--pilule-violet); white-space: pre-wrap; overflow-wrap: anywhere; }
+
+  .regles-causerie { margin-top: var(--espace-6); }
+  .regles-causerie summary { cursor: pointer; font-weight: 600; }
+  .regles-causerie ul { color: var(--texte-att); }
+
+  dialog { max-width: min(440px, calc(100vw - 32px)); padding: var(--espace-5); border: 1.5px solid var(--bordure); border-radius: var(--rayon-xl); background: var(--surface-elevee); color: var(--texte); }
+  dialog::backdrop { background: rgba(10, 21, 43, 0.55); }
+  dialog h2 { margin: 0 0 var(--espace-3); font-size: var(--taille-lg); }
+  dialog p { color: var(--texte-att); }
+  @media (max-width: 560px) {
+    .fil { padding: var(--espace-4); max-height: 58vh; }
+    .ecrire { padding: var(--espace-3); }
+    .ecrire .pilule { padding: 12px 16px; }
+    .msg { max-width: 100%; }
+  }
+</style>
+<link rel="stylesheet" href="../css/cadre.css?v=25">
+</head>
+<body>
+
+<!-- cadre:entete -->
+<a class="site-saut" href="#contenu">Aller au contenu</a>
+<header class="site-entete">
+  <div class="site-barre">
+    <a class="marque site-marque" href="../" aria-label="MinDéWoo, accueil"><span class="symbole" aria-hidden="true"><span class="tons"><i></i><i></i><i></i></span></span><span class="nom">MinDé<span class="accent">Woo</span></span></a>
+    <button class="site-menu-btn" type="button" aria-expanded="false" aria-controls="site-nav">Menu</button>
+    <nav class="site-nav" id="site-nav" aria-label="Navigation principale">
+      <ul class="site-groupes"><li class="site-groupe"><button class="site-groupe-btn pilule" type="button" aria-expanded="false" aria-controls="site-g0">Apprendre</button><ul class="site-liens" id="site-g0"><li><a href="../app/">Choisir une langue</a></li><li><a href="../app/programme.html">Programme</a></li><li><a href="../app/lexique.html" data-cadre-l>Lexique</a></li><li><a href="../app/profil.html">Mon profil</a></li></ul></li><li class="site-groupe"><button class="site-groupe-btn pilule" type="button" aria-expanded="false" aria-controls="site-g1">Découvrir</button><ul class="site-liens" id="site-g1"><li><a href="../app/histoire.html" data-cadre-l>Histoire</a></li><li><a href="../app/carte.html" data-cadre-l>Carte linguistique</a></li></ul></li><li class="site-groupe"><button class="site-groupe-btn pilule" type="button" aria-expanded="false" aria-controls="site-g2">Pratiquer</button><ul class="site-liens" id="site-g2"><li><a href="../app/conversation.html" data-cadre-l>Conversation guidée</a></li><li><a href="../app/musique.html" data-cadre-l>Atelier musique</a></li><li><a href="../app/cinema.html" data-cadre-l>Atelier cinéma</a></li></ul></li><li class="site-groupe"><a class="site-groupe-btn site-direct pilule" href="../app/librairie.html" data-cadre-l>Librairie</a></li><li class="site-groupe"><a class="site-groupe-btn site-direct pilule" href="../app/messagerie.html">Messagerie Lian&#x27;n</a></li><li class="site-groupe"><a class="site-groupe-btn site-direct pilule" href="../app/parler-ia.html">Parler à l&#x27;IA MinDéWoo</a></li><li class="site-groupe"><button class="site-groupe-btn pilule" type="button" aria-expanded="false" aria-controls="site-g6">Recherche</button><ul class="site-liens" id="site-g6"><li><a href="../fondements.html">Fondements scientifiques</a></li><li><a href="../chercheurs.html">Espace chercheurs</a></li><li><a href="../charte-ia.html">Charte de l&#x27;IA</a></li></ul></li><li class="site-groupe"><button class="site-groupe-btn pilule" type="button" aria-expanded="false" aria-controls="site-g7">Le projet</button><ul class="site-liens" id="site-g7"><li><a href="../a-propos.html">À propos</a></li><li><a href="../comite-scientifique.html">Comité scientifique</a></li><li><a href="../#contribuer">Contribuer</a></li><li><a href="../comite/">Espace du comité (connexion)</a></li><li><a href="../confidentialite.html">Confidentialité</a></li><li><a href="../conditions-generales.html">Conditions générales</a></li><li><a href="../mentions-legales.html">Mentions légales</a></li></ul></li></ul>
+      <a class="btn pilule site-cta" href="../app/">Commencer à apprendre</a>
+    </nav>
+  </div>
+
+  <nav class="site-ariane" aria-label="Fil d'Ariane"><ol><li><a href="../">Accueil</a></li><li><span aria-current="page">Messagerie Lian&#x27;n</span></li></ol></nav>
+</header>
+<span id="contenu" tabindex="-1"></span>
+<script type="module" src="../js/cadre.js?v=25"></script>
+<!-- /cadre:entete -->
+
+<main class="scene">
+  <h1>Messagerie Lian'n</h1>
+  <p class="chapeau">Les causeries de MinDéWoo : un salon public par langue, pour échanger et s'entraîner ensemble
+  en yacouba et en toura.</p>
+  <ul class="regles" aria-label="Ce qu'il faut savoir">
+    <li>Gratuit</li>
+    <li>Salons publics, un par langue</li>
+    <li>Votre e-mail n'est jamais montré</li>
+    <li>Texte pour commencer : les messages vocaux viendront plus tard</li>
+  </ul>
+
+  <div id="zone" aria-live="polite"><p class="chargement">Chargement…</p></div>
+
+  <details class="regles-causerie" id="regles">
+    <summary>Les règles des causeries</summary>
+    <ul>
+      <li>On se respecte : pas d'insulte, pas de moquerie, rien qui oppose des villages, des ethnies ou des religions.</li>
+      <li>On ne donne pas d'informations personnelles : ni numéro de téléphone, ni adresse.</li>
+      <li>Un message vous gêne ? Cliquez sur « Signaler » : le comité le lit. Le comité peut masquer un message ; l'administrateur peut exclure un compte.</li>
+      <li>Vous pouvez effacer vos messages et supprimer votre compte à tout moment.</li>
+    </ul>
+    <p>Détails : <a href="../conditions-generales.html#lianne">conditions générales</a> et <a href="../confidentialite.html">confidentialité</a>.</p>
+  </details>
+</main>
+
+<dialog id="boite"></dialog>
+
+<script type="module">
+  const estLocal = ['localhost', '127.0.0.1'].includes(location.hostname);
+  const S = estLocal && new URLSearchParams(location.search).has('apercu')
+    ? await import('./lianne-apercu.js') : await import('./lianne-service.js?v=25');
+
+  const SALONS = { dan: 'Yacouba (dan)', toura: 'Toura' };
+  const CLE_CACHES = 'mindewoo-lianne-caches';
+  const CLE_PSEUDO = 'mindewoo-lianne-pseudo';
+  const zone = document.getElementById('zone');
+  const boite = document.getElementById('boite');
+  const esc = (s) => String(s ?? '').replace(/[&<>"']/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
+  const $ = (s) => zone.querySelector(s);
+  const lire = (k, d) => { try { return JSON.parse(localStorage.getItem(k)) ?? d; } catch { return d; } };
+  const ecrireLocal = (k, v) => { try { localStorage.setItem(k, JSON.stringify(v)); } catch { /* navigation privée */ } };
+
+  const etat = { u: null, profil: null, role: null, exclu: false, salon: null, arreter: null, messages: [], caches: new Set(lire(CLE_CACHES, [])) };
+  etat.salon = (() => { try { const l = localStorage.getItem('mindewoo-langue'); return SALONS[l] ? l : 'dan'; } catch { return 'dan'; } })();
+
+  function heure(d) {
+    if (!d) return 'à l\'instant';
+    const auj = new Date().toDateString() === d.toDateString();
+    const h = d.toLocaleTimeString('fr-FR', { hour: '2-digit', minute: '2-digit' });
+    return auj ? `à ${h}` : `le ${d.toLocaleDateString('fr-FR', { day: 'numeric', month: 'short' })} à ${h}`;
+  }
+  async function occupe(bouton, travail, zoneMsg) {
+    const t = bouton.textContent; bouton.disabled = true; bouton.textContent = 'Patientez…';
+    try { return await travail(); } catch (e) { console.error(e); if (zoneMsg) { zoneMsg.textContent = S.messageErreur(e); zoneMsg.hidden = false; } return undefined; }
+    finally { if (bouton.isConnected) { bouton.disabled = false; bouton.textContent = t; } }
+  }
+  function arreterEcoute() { if (etat.arreter) { etat.arreter(); etat.arreter = null; } }
+
+  // ------------------------------------------------------------ Connexion / inscription
+  function vueEntree(onglet = 'connexion') {
+    arreterEcoute();
+    const inscription = onglet === 'inscription';
+    zone.innerHTML = `
+    <section class="entree">
+      <div class="onglets-entree" role="tablist">
+        <button type="button" role="tab" aria-selected="${!inscription}" data-onglet="connexion">Se connecter</button>
+        <button type="button" role="tab" aria-selected="${inscription}" data-onglet="inscription">Créer un compte</button>
+      </div>
+      <form id="f-entree" novalidate>
+        ${inscription ? `<div class="champ"><label for="e-pseudo">Votre pseudo</label>
+          <input id="e-pseudo" maxlength="30" autocomplete="nickname" required>
+          <small>C'est le seul nom que les autres verront. Évitez votre nom complet.</small></div>` : ''}
+        <div class="champ"><label for="e-email">Adresse e-mail</label>
+          <input id="e-email" type="email" autocomplete="${inscription ? 'email' : 'username'}" required></div>
+        <div class="champ"><label for="e-mdp">Mot de passe</label>
+          <input id="e-mdp" type="password" minlength="8" autocomplete="${inscription ? 'new-password' : 'current-password'}" required>
+          ${inscription ? '<small>8 caractères au moins.</small>' : ''}</div>
+        ${inscription ? `<label class="accord"><input type="checkbox" id="e-accord">
+          <span>J'accepte les règles des causeries et les <a href="../conditions-generales.html#lianne">conditions générales</a>.</span></label>` : ''}
+        <p class="message-erreur" id="e-erreur" role="alert" hidden></p>
+        <p class="message-info" id="e-info" role="status" hidden></p>
+        <div class="actions">
+          <button class="pilule" type="submit">${inscription ? 'Créer mon compte' : 'Entrer dans les causeries'}</button>
+          ${inscription ? '' : '<button class="lien-bouton" type="button" id="e-oubli">Mot de passe oublié ?</button>'}
+        </div>
+        ${S.APERCU ? '<p class="message-info">Mode aperçu : n\'importe quel e-mail et mot de passe.</p>' : ''}
+      </form>
+    </section>`;
+    const err = $('#e-erreur'); const info = $('#e-info');
+    const montrer = (m) => { err.textContent = m; err.hidden = !m; };
+    zone.querySelectorAll('[data-onglet]').forEach((b) => { b.onclick = () => vueEntree(b.dataset.onglet); });
+    $('#f-entree').onsubmit = (ev) => {
+      ev.preventDefault(); montrer('');
+      const email = $('#e-email').value.trim(); const mdp = $('#e-mdp').value;
+      if (!email || !mdp) return montrer('Indiquez votre e-mail et votre mot de passe.');
+      if (inscription) {
+        const pseudo = $('#e-pseudo').value.trim();
+        if (pseudo.length < 2) return montrer('Choisissez un pseudo de 2 caractères au moins.');
+        if (mdp.length < 8) return montrer('Mot de passe trop court : 8 caractères au moins.');
+        if (!$('#e-accord').checked) return montrer('Cochez la case pour accepter les règles.');
+        ecrireLocal(CLE_PSEUDO, pseudo);
+        return occupe(ev.submitter, () => S.inscrire(email, mdp), err);
+      }
+      return occupe(ev.submitter, () => S.connecter(email, mdp), err);
+    };
+    const oubli = $('#e-oubli');
+    if (oubli) oubli.onclick = async () => {
+      const email = $('#e-email').value.trim();
+      if (!email) return montrer("Écrivez d'abord votre adresse e-mail, puis cliquez de nouveau ici.");
+      try { await S.reinitialiserMdp(email); montrer(''); info.textContent = "Si ce compte existe, un e-mail pour choisir un nouveau mot de passe vient d'être envoyé."; info.hidden = false; }
+      catch (e) { montrer(S.messageErreur(e)); }
+    };
+  }
+
+  function vueVerification() {
+    arreterEcoute();
+    zone.innerHTML = `
+    <section class="entree">
+      <h2>Vérifiez votre adresse e-mail</h2>
+      <p>Un lien vient d'être envoyé à <b>${esc(etat.u.email)}</b>. Ouvrez l'e-mail (regardez aussi dans les courriers
+      indésirables), cliquez sur le lien, puis revenez ici.</p>
+      <p class="message-erreur" id="v-erreur" role="alert" hidden></p>
+      <p class="message-info" id="v-info" role="status" hidden></p>
+      <div class="actions">
+        <button class="pilule" type="button" id="v-fait">J'ai cliqué sur le lien</button>
+        <button class="lien-bouton" type="button" id="v-renvoyer">Renvoyer le lien</button>
+        <button class="lien-bouton" type="button" id="v-sortir">Se déconnecter</button>
+      </div>
+    </section>`;
+    const err = $('#v-erreur'); const info = $('#v-info');
+    $('#v-fait').onclick = (ev) => occupe(ev.currentTarget, async () => {
+      if (await S.verificationFaite()) { etat.u = { ...etat.u, verifie: true }; return entrer(); }
+      err.textContent = 'Pas encore vérifiée. Cliquez sur le lien reçu par e-mail, puis réessayez.'; err.hidden = false;
+    }, err);
+    $('#v-renvoyer').onclick = (ev) => occupe(ev.currentTarget, async () => { await S.envoyerVerification(); info.textContent = 'Nouveau lien envoyé.'; info.hidden = false; }, err);
+    $('#v-sortir').onclick = () => S.deconnecter();
+  }
+
+  function vuePseudo() {
+    zone.innerHTML = `
+    <section class="entree">
+      <h2>Choisissez votre pseudo</h2>
+      <p>C'est le seul nom que les autres verront dans les causeries. Évitez votre nom complet.</p>
+      <form id="f-pseudo">
+        <div class="champ"><label for="p-pseudo">Pseudo</label><input id="p-pseudo" maxlength="30" value="${esc(lire(CLE_PSEUDO, ''))}" required></div>
+        <p class="message-erreur" id="p-erreur" role="alert" hidden></p>
+        <div class="actions"><button class="pilule" type="submit">Entrer dans les causeries</button></div>
+      </form>
+    </section>`;
+    const err = $('#p-erreur');
+    $('#f-pseudo').onsubmit = (ev) => {
+      ev.preventDefault();
+      const pseudo = $('#p-pseudo').value.trim();
+      if (pseudo.length < 2) { err.textContent = 'Deux caractères au moins.'; err.hidden = false; return; }
+      occupe(ev.submitter, async () => { await S.creerProfil(etat.u.uid, pseudo); try { localStorage.removeItem(CLE_PSEUDO); } catch { /* */ } await entrer(); }, err);
+    };
+  }
+
+  function vueExclu() {
+    arreterEcoute();
+    zone.innerHTML = `<section class="entree"><h2>Accès suspendu</h2>
+      <p>Ce compte a été exclu des causeries par l'administrateur. Pour en parler : <a href="../mentions-legales.html#contact">contact</a>.</p>
+      <div class="actions"><button class="lien-bouton" type="button" id="x-suppr">Supprimer mon compte</button>
+      <button class="lien-bouton" type="button" id="x-sortir">Se déconnecter</button></div></section>`;
+    $('#x-sortir').onclick = () => S.deconnecter();
+    $('#x-suppr').onclick = () => dialogueSuppression();
+  }
+
+  // ------------------------------------------------------------ Les causeries
+  function vueCauseries() {
+    zone.innerHTML = `
+    <div class="barre-compte">
+      <span>Vous êtes <b>${esc(etat.profil.pseudo)}</b>${etat.role ? ` · ${etat.role === 'admin' ? 'administrateur' : 'comité'}` : ''}</span>
+      <span class="liens">
+        <button class="lien-bouton" type="button" id="c-pseudo">Changer de pseudo</button>
+        <button class="lien-bouton" type="button" id="c-sortir">Se déconnecter</button>
+        <button class="lien-bouton" type="button" id="c-suppr">Supprimer mon compte</button>
+      </span>
+    </div>
+    <div class="salons" role="tablist" aria-label="Salons">
+      ${Object.entries(SALONS).map(([l, n]) => `<button class="pilule" type="button" role="tab" data-salon="${l}" aria-selected="${l === etat.salon}">${n}</button>`).join('')}
+    </div>
+    <section class="causerie" aria-label="Causerie">
+      <div class="fil" id="fil" role="log" aria-live="polite"><p class="vide">Chargement de la causerie…</p></div>
+      <form class="ecrire" id="f-msg">
+        <label class="visuellement-cache" for="saisie">Votre message</label>
+        <textarea id="saisie" rows="1" maxlength="500" placeholder="Votre message…" required></textarea>
+        <button class="pilule" type="submit" id="envoyer">Envoyer</button>
+      </form>
+    </section>
+    <div class="bas"><span id="statut" role="status"></span><span>500 caractères au plus par message.</span></div>
+    ${etat.role ? '<section class="moderation" id="moderation"><h2>Signalements (comité)</h2><div id="liste-sig"><button class="lien-bouton" type="button" id="m-charger">Afficher les signalements</button></div></section>' : ''}`;
+    zone.querySelectorAll('[data-salon]').forEach((b) => { b.onclick = () => { etat.salon = b.dataset.salon; zone.querySelectorAll('[data-salon]').forEach((x) => x.setAttribute('aria-selected', x === b)); ecouter(); }; });
+    $('#c-sortir').onclick = () => S.deconnecter();
+    $('#c-suppr').onclick = () => dialogueSuppression();
+    $('#c-pseudo').onclick = () => dialoguePseudo();
+    const saisie = $('#saisie');
+    const ajuster = () => { saisie.style.height = 'auto'; saisie.style.height = Math.min(saisie.scrollHeight, 180) + 'px'; };
+    saisie.addEventListener('input', ajuster);
+    saisie.addEventListener('keydown', (e) => { if (e.key === 'Enter' && !e.shiftKey) { e.preventDefault(); $('#f-msg').requestSubmit(); } });
+    $('#f-msg').onsubmit = async (ev) => {
+      ev.preventDefault();
+      const texte = saisie.value.trim();
+      const bouton = $('#envoyer');
+      if (!texte || bouton.disabled) return;
+      bouton.disabled = true; $('#statut').textContent = '';
+      try { await S.envoyer(etat.salon, etat.profil, texte); saisie.value = ''; ajuster(); }
+      catch (e) { console.error(e); $('#statut').textContent = S.messageErreur(e); }
+      finally { bouton.disabled = false; saisie.focus(); }
+    };
+    $('#fil').addEventListener('click', actionMessage);
+    const m = $('#m-charger'); if (m) m.onclick = () => chargerSignalements();
+    ecouter();
+  }
+
+  function ecouter() {
+    arreterEcoute();
+    const fil = $('#fil');
+    fil.innerHTML = '<p class="vide">Chargement de la causerie…</p>';
+    etat.arreter = S.ecouterSalon(etat.salon, (liste) => { etat.messages = liste; dessinerFil(); },
+      (e) => { console.error(e); fil.innerHTML = `<p class="vide">${esc(S.messageErreur(e))}</p>`; });
+  }
+
+  function dessinerFil() {
+    const fil = $('#fil'); if (!fil) return;
+    const enBas = fil.scrollHeight - fil.scrollTop - fil.clientHeight < 80;
+    const visibles = etat.messages.filter((m) => !etat.caches.has(m.uid) && (!m.masque || etat.role || m.uid === etat.u.uid));
+    if (!visibles.length) {
+      fil.innerHTML = `<p class="vide">La causerie ${etat.salon === 'dan' ? 'en yacouba' : 'en toura'} commence ici. Saluez les autres pour ouvrir l'échange.</p>`;
+      return;
+    }
+    fil.innerHTML = visibles.map((m) => {
+      const moi = m.uid === etat.u.uid;
+      const outils = [
+        moi ? `<button class="lien-bouton" data-action="effacer" data-id="${esc(m.id)}">Effacer</button>` : `<button class="lien-bouton" data-action="signaler" data-id="${esc(m.id)}">Signaler</button>`,
+        moi ? '' : `<button class="lien-bouton" data-action="cacher" data-uid="${esc(m.uid)}" data-pseudo="${esc(m.pseudo)}">Ne plus voir</button>`,
+        etat.role ? `<button class="lien-bouton" data-action="${m.masque ? 'retablir' : 'masquer'}" data-id="${esc(m.id)}">${m.masque ? 'Rétablir' : 'Masquer'}</button>` : '',
+        etat.role === 'admin' && !moi ? `<button class="lien-bouton" data-action="exclure" data-uid="${esc(m.uid)}" data-pseudo="${esc(m.pseudo)}">Exclure</button>` : '',
+      ].join('');
+      return `<div class="msg${moi ? ' moi' : ''}${m.masque ? ' masque' : ''}">
+        <span class="initiale" aria-hidden="true">${esc((m.pseudo || '?').trim().charAt(0).toUpperCase())}</span>
+        <div class="corps">
+          <span class="entete-msg"><b>${esc(m.pseudo)}</b> ${heure(m.le)}${m.masque ? ' · masqué par le comité' : ''}</span>
+          <div class="bulle">${esc(m.texte)}</div>
+          <span class="outils-msg">${outils}</span>
+        </div></div>`;
+    }).join('');
+    if (enBas || !fil.dataset.vu) { fil.scrollTop = fil.scrollHeight; fil.dataset.vu = '1'; }
+  }
+
+  async function actionMessage(ev) {
+    const b = ev.target.closest('[data-action]'); if (!b) return;
+    const { action, id, uid, pseudo } = b.dataset;
+    const statut = $('#statut');
+    try {
+      if (action === 'effacer') { if (confirm('Effacer ce message ?')) await S.effacerMessage(etat.salon, id); }
+      else if (action === 'signaler') dialogueSignalement(id);
+      else if (action === 'cacher') {
+        if (confirm(`Ne plus voir les messages de ${pseudo} sur cet appareil ?`)) { etat.caches.add(uid); ecrireLocal(CLE_CACHES, [...etat.caches]); dessinerFil(); }
+      } else if (action === 'masquer' || action === 'retablir') await S.masquer(etat.salon, id, etat.u.uid, action === 'masquer');
+      else if (action === 'exclure') dialogueExclusion(uid, pseudo);
+    } catch (e) { console.error(e); statut.textContent = S.messageErreur(e); }
+  }
+
+  // ------------------------------------------------------------ Boîtes de dialogue
+  function ouvrir(html, surValider) {
+    boite.innerHTML = `<form method="dialog" id="d-form">${html}
+      <p class="message-erreur" id="d-erreur" role="alert" hidden></p>
+      <div class="actions"><button class="pilule" type="submit" value="ok">Confirmer</button>
+      <button class="lien-bouton" type="button" id="d-annuler">Annuler</button></div></form>`;
+    const err = boite.querySelector('#d-erreur');
+    boite.querySelector('#d-annuler').onclick = () => boite.close();
+    boite.querySelector('#d-form').onsubmit = (ev) => {
+      ev.preventDefault();
+      occupe(ev.submitter, async () => { await surValider(boite); boite.close(); }, err);
+    };
+    boite.showModal();
+  }
+  function dialogueSignalement(id) {
+    ouvrir(`<h2>Signaler ce message</h2><p>Le comité le lira. Vous pouvez dire pourquoi (facultatif).</p>
+      <div class="champ"><label for="d-motif">Motif</label><input id="d-motif" maxlength="300"></div>`,
+    async (d) => { await S.signaler(etat.salon, id, d.querySelector('#d-motif').value.trim(), etat.u.uid); $('#statut').textContent = 'Merci : le message a été signalé au comité.'; });
+  }
+  function dialoguePseudo() {
+    ouvrir(`<h2>Changer de pseudo</h2><p>Les messages déjà écrits gardent l'ancien pseudo.</p>
+      <div class="champ"><label for="d-pseudo">Nouveau pseudo</label><input id="d-pseudo" maxlength="30" value="${esc(etat.profil.pseudo)}"></div>`,
+    async (d) => {
+      const p = d.querySelector('#d-pseudo').value.trim();
+      if (p.length < 2) throw new Error('Deux caractères au moins.');
+      await S.changerPseudo(etat.u.uid, p); etat.profil = { ...etat.profil, pseudo: p }; vueCauseries();
+    });
+  }
+  function dialogueExclusion(uid, pseudo) {
+    ouvrir(`<h2>Exclure ${esc(pseudo)}</h2><p>Cette personne ne pourra plus lire ni écrire dans les causeries. Vous pourrez annuler plus tard dans la console Firebase.</p>
+      <div class="champ"><label for="d-motif">Motif (obligatoire)</label><input id="d-motif" maxlength="300" required></div>`,
+    async (d) => {
+      const motif = d.querySelector('#d-motif').value.trim();
+      if (!motif) throw new Error('Indiquez le motif.');
+      await S.exclure(uid, motif, etat.u.uid); $('#statut').textContent = `${pseudo} est exclu des causeries.`;
+    });
+  }
+  function dialogueSuppression() {
+    ouvrir(`<h2>Supprimer mon compte</h2><p>Vos messages, votre pseudo et votre compte seront effacés. On ne peut pas revenir en arrière.</p>
+      <div class="champ"><label for="d-mdp">Votre mot de passe, pour confirmer</label><input id="d-mdp" type="password" autocomplete="current-password"></div>`,
+    async (d) => { arreterEcoute(); await S.supprimerCompte(d.querySelector('#d-mdp').value); });
+  }
+
+  async function chargerSignalements() {
+    const zoneSig = $('#liste-sig');
+    zoneSig.innerHTML = '<p class="chargement">Chargement…</p>';
+    try {
+      const liste = await S.listerSignalements();
+      if (!liste.length) { zoneSig.innerHTML = '<p>Aucun signalement en attente.</p>'; return; }
+      zoneSig.innerHTML = liste.map((r) => `<div class="signalement">
+        <span>${esc(SALONS[r.langue])} · ${heure(r.le)}${r.motif ? ` · motif : ${esc(r.motif)}` : ''}</span>
+        ${r.message ? `<blockquote><b>${esc(r.message.pseudo)}</b> : ${esc(r.message.texte)}</blockquote>` : '<p>Message déjà effacé.</p>'}
+        <span class="outils-msg">
+          ${r.message && !r.message.masque ? `<button class="lien-bouton" data-sig="masquer" data-langue="${esc(r.langue)}" data-id="${esc(r.messageId)}" data-r="${esc(r.id)}">Masquer le message</button>` : ''}
+          <button class="lien-bouton" data-sig="classer" data-r="${esc(r.id)}">Classer le signalement</button>
+        </span></div>`).join('');
+      zoneSig.onclick = async (ev) => {
+        const b = ev.target.closest('[data-sig]'); if (!b) return;
+        try {
+          if (b.dataset.sig === 'masquer') await S.masquer(b.dataset.langue, b.dataset.id, etat.u.uid, true);
+          await S.classerSignalement(b.dataset.r);
+          chargerSignalements();
+        } catch (e) { console.error(e); $('#statut').textContent = S.messageErreur(e); }
+      };
+    } catch (e) { console.error(e); zoneSig.innerHTML = `<p>${esc(S.messageErreur(e))}</p>`; }
+  }
+
+  // ------------------------------------------------------------ Démarrage
+  async function entrer() {
+    if (!etat.u) return vueEntree();
+    if (!etat.u.verifie) return vueVerification();
+    zone.innerHTML = '<p class="chargement">Ouverture des causeries…</p>';
+    try {
+      etat.exclu = await S.estExclu(etat.u.uid);
+      if (etat.exclu) return vueExclu();
+      etat.profil = await S.lireProfil(etat.u.uid);
+      etat.role = await S.roleComite(etat.u.email);
+    } catch (e) { console.error(e); zone.innerHTML = `<p class="message-erreur">${esc(S.messageErreur(e))}</p>`; return; }
+    if (!etat.profil) return vuePseudo();
+    return vueCauseries();
+  }
+  S.surConnexion((u) => { etat.u = u; etat.profil = null; etat.role = null; entrer(); });
+</script>
+
+<!-- cadre:pied -->
+<footer class="site-pied">
+  <div class="motif-tisse" aria-hidden="true"></div>
+  <div class="site-pied-grille">
+    <div class="site-pied-marque">
+      <a class="marque" href="../" aria-label="MinDéWoo, accueil"><span class="symbole" aria-hidden="true"><span class="tons"><i></i><i></i><i></i></span></span><span class="nom">MinDé<span class="accent">Woo</span></span></a>
+      <p>Les langues mandé-sud de Côte d'Ivoire : yacouba (dan, ISO 639-3 dnj) et toura (neb). Chaque contenu en langue porte le visa du comité scientifique.</p>
+    </div>
+    <ul class="site-pied-liens" aria-label="Informations légales">
+      <li><a class="pilule" href="../confidentialite.html">Confidentialité</a></li>
+      <li><a class="pilule" href="../conditions-generales.html">Conditions générales</a></li>
+      <li><a class="pilule" href="../mentions-legales.html">Mentions légales</a></li>
+      <li hidden data-reglage-audience-li><button class="pilule" type="button" data-reglage-audience hidden>Mesure d'audience</button></li>
+    </ul>
+  </div>
+  <div class="site-pied-bas">
+    <div class="site-pied-bas-ligne">
+      <span>© 2026 MinDéWoo · Éditeur : VEHI ZOH</span>
+      <span>Version du site : 2 décembre 2026</span>
+    </div>
+  </div>
+</footer>
+<!-- /cadre:pied -->
+</body>
+</html>

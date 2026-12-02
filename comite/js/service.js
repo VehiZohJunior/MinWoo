@@ -4,7 +4,7 @@
 
 import { initializeApp } from 'https://www.gstatic.com/firebasejs/12.6.0/firebase-app.js';
 import {
-  getAuth, onAuthStateChanged, signInWithEmailAndPassword, signOut, sendPasswordResetEmail,
+  getAuth, onAuthStateChanged, signInWithEmailAndPassword, signOut, sendPasswordResetEmail, sendEmailVerification,
 } from 'https://www.gstatic.com/firebasejs/12.6.0/firebase-auth.js';
 import {
   getFirestore, doc, getDoc, getDocs, setDoc, updateDoc, deleteDoc, addDoc, collection,
@@ -23,7 +23,16 @@ const enDate = (t) => (t && typeof t.toDate === 'function' ? t.toDate() : t || n
 
 // --- Connexion ---
 export function surConnexion(rappel) {
-  return onAuthStateChanged(auth, (u) => rappel(u ? { email: emailDe(u), uid: u.uid } : null));
+  return onAuthStateChanged(auth, (u) => rappel(u ? { email: emailDe(u), uid: u.uid, verifie: u.emailVerified } : null));
+}
+// Adresse e-mail à vérifier une fois (exigé par les règles : voir firestore.rules, principe 5).
+export const envoyerVerification = () => sendEmailVerification(auth.currentUser);
+export async function verificationFaite() {
+  const u = auth.currentUser;
+  if (!u) return false;
+  await u.reload();
+  if (u.emailVerified) await u.getIdToken(true); // le jeton doit porter la vérification
+  return u.emailVerified;
 }
 export const connecter = (email, mdp) => signInWithEmailAndPassword(auth, email.trim(), mdp);
 export const deconnecter = () => signOut(auth);

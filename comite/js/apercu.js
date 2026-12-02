@@ -71,6 +71,8 @@ export async function connecter(email) {
   memoire.moi = { email: e, uid: e };
   rappelConnexion(memoire.moi);
 }
+export async function envoyerVerification() { return attendre(true); }
+export async function verificationFaite() { return attendre(true); }
 export async function deconnecter() { memoire.moi = null; rappelConnexion(null); }
 export async function reinitialiserMdp() { return attendre(true); }
 

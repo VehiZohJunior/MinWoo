@@ -93,6 +93,7 @@ async function router() {
   window.scrollTo(0, 0);
   if (enregistreurActif) { enregistreurActif.annuler(); enregistreurActif = null; }
   if (!etat.utilisateur) return vueConnexion();
+  if (etat.utilisateur.verifie === false) return vueVerification();
   if (!etat.membre || !etat.membre.actif) return vueSansAcces();
   dessinerEntete();
   const [, route, id, action] = location.hash.split('/');
@@ -157,6 +158,39 @@ function vueConnexion() {
       notifier('Si ce compte existe, un e-mail pour choisir un nouveau mot de passe vient d\'être envoyé.', 'succes');
     } catch (e) { montrer(S.messageErreur(e)); }
   };
+}
+
+function vueVerification() {
+  dessinerEntete();
+  vue.innerHTML = `
+  <section class="page page-connexion">
+    <div class="carte-connexion"><div class="motif-tisse" aria-hidden="true"></div>
+    <div class="carte-connexion-corps">
+      <p class="surtitre">Une seule fois</p>
+      <h1>Vérifiez votre adresse e-mail</h1>
+      <p class="aide">Pour protéger le comité, chaque membre confirme une fois son adresse
+      (${esc(etat.utilisateur.email)}). Cliquez sur « Recevoir le lien », ouvrez l'e-mail reçu
+      (regardez aussi dans les courriers indésirables), cliquez sur le lien, puis revenez ici.</p>
+      <button class="btn btn-primaire btn-large" id="v-envoyer" type="button">Recevoir le lien</button>
+      <button class="btn btn-secondaire" id="v-fait" type="button">J'ai cliqué sur le lien</button>
+      <button class="lien-discret" id="v-sortir" type="button">Se déconnecter</button>
+    </div></div>
+  </section>`;
+  $('#v-envoyer').onclick = (ev) => occupe(ev.currentTarget, async () => {
+    await S.envoyerVerification();
+    notifier('E-mail envoyé. Ouvrez-le et cliquez sur le lien.', 'succes');
+  });
+  $('#v-fait').onclick = (ev) => occupe(ev.currentTarget, async () => {
+    if (await S.verificationFaite()) {
+      etat.utilisateur = { ...etat.utilisateur, verifie: true };
+      try { etat.membre = await S.lireMembre(etat.utilisateur.email); } catch { etat.membre = null; }
+      notifier('Adresse vérifiée. Merci.', 'succes');
+      router();
+    } else {
+      notifier("Pas encore vérifiée. Cliquez sur le lien reçu par e-mail, puis réessayez.", 'erreur');
+    }
+  });
+  $('#v-sortir').onclick = () => S.deconnecter();
 }
 
 async function vueSansAcces() {

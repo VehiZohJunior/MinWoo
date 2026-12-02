@@ -9,6 +9,10 @@ rules_version = '2';
 //     l'a validée (visa). L'auteur ne peut jamais valider sa propre fiche.
 //  3. Une voix n'est acceptée qu'avec le consentement du locuteur, sous un pseudonyme.
 //  4. Le premier compte connecté devient administrateur, une seule fois (document config/amorce).
+//  5. Un membre du comité doit avoir VÉRIFIÉ son adresse e-mail (lien reçu par e-mail) : l'inscription
+//     publique de la Messagerie Lian'n ne permet donc pas de se faire passer pour un futur membre.
+//  6. Messagerie Lian'n : salons publics par langue, lisibles et ouverts aux comptes vérifiés seulement ;
+//     un message toutes les 4 secondes au plus ; le comité masque, l'administrateur exclut.
 
 service cloud.firestore {
   match /databases/{database}/documents {
@@ -17,13 +21,14 @@ service cloud.firestore {
     function monEmail() { return request.auth.token.email.lower(); }
     function cheminMembre(mail) { return /databases/$(database)/documents/membres/$(mail); }
     function moi() { return get(cheminMembre(monEmail())).data; }
-    function estMembre() { return connecte() && exists(cheminMembre(monEmail())) && moi().actif == true; }
+    function verifie() { return connecte() && request.auth.token.email_verified == true; }
+    function estMembre() { return verifie() && exists(cheminMembre(monEmail())) && moi().actif == true; }
     function estAdmin() { return estMembre() && moi().role == 'admin'; }
     function texte(v, max) { return v is string && v.size() <= max; }
 
     // ---------------------------------------------------------------- Amorce (premier administrateur)
     match /config/amorce {
-      allow read: if connecte();
+      allow read: if estMembre() || (connecte() && resource == null);
       allow create: if connecte()
         && request.resource.data.keys().hasOnly(['admin', 'le'])
         && request.resource.data.admin == monEmail()
@@ -177,6 +182,75 @@ service cloud.firestore {
         allow delete: if estMembre()
           && ((fiche().saisiPar == monEmail() && fiche().statut != 'valide') || estAdmin());
       }
+    }
+
+    // ---------------------------------------------------------------- Messagerie Lian'n
+    // Profils (pseudo seulement : jamais l'e-mail), salons « dan » et « toura », signalements, exclusions.
+    function banni() { return exists(/databases/$(database)/documents/bannis/$(request.auth.uid)); }
+    function participant() { return verifie() && !banni(); }
+    function cheminProfil(uid) { return /databases/$(database)/documents/profils/$(uid); }
+    function pseudoValide(p) { return p is string && p.size() >= 2 && p.size() <= 30; }
+    function salonValide(l) { return l in ['dan', 'toura']; }
+
+    match /profils/{uid} {
+      allow read: if verifie() && (uid == request.auth.uid || estMembre());
+      allow create: if participant() && uid == request.auth.uid
+        && request.resource.data.keys().hasOnly(['pseudo', 'creeLe', 'dernierMessage'])
+        && pseudoValide(request.resource.data.pseudo)
+        && request.resource.data.creeLe == request.time
+        && request.resource.data.dernierMessage == request.time;
+      // Changer de pseudo, ou noter l'heure du dernier message (4 secondes d'écart au moins).
+      allow update: if participant() && uid == request.auth.uid && (
+        (request.resource.data.diff(resource.data).affectedKeys().hasOnly(['pseudo'])
+          && pseudoValide(request.resource.data.pseudo))
+        || (request.resource.data.diff(resource.data).affectedKeys().hasOnly(['dernierMessage'])
+          && request.resource.data.dernierMessage == request.time
+          && request.time > resource.data.dernierMessage + duration.value(4, 's')));
+      allow delete: if verifie() && uid == request.auth.uid;
+    }
+
+    match /salons/{langue}/messages/{id} {
+      function profilApres() { return getAfter(cheminProfil(request.auth.uid)).data; }
+      allow read: if salonValide(langue) && participant();
+      // Le message est écrit dans le même lot que la mise à jour de « dernierMessage » du profil.
+      allow create: if salonValide(langue) && participant()
+        && request.resource.data.keys().hasOnly(['uid', 'pseudo', 'texte', 'le', 'masque'])
+        && request.resource.data.uid == request.auth.uid
+        && request.resource.data.pseudo == profilApres().pseudo
+        && texte(request.resource.data.texte, 500) && request.resource.data.texte.size() > 0
+        && request.resource.data.le == request.time
+        && request.resource.data.masque == false
+        && profilApres().dernierMessage == request.time;
+      // Un membre du comité masque ou rétablit un message.
+      allow update: if salonValide(langue) && estMembre()
+        && request.resource.data.diff(resource.data).affectedKeys().hasOnly(['masque', 'masquePar'])
+        && request.resource.data.masque is bool
+        && request.resource.data.masquePar == request.auth.uid;
+      // L'auteur efface son message ; l'administrateur aussi.
+      allow delete: if verifie() && (resource.data.uid == request.auth.uid || estAdmin());
+    }
+
+    match /signalements/{id} {
+      allow create: if participant()
+        && request.resource.data.keys().hasOnly(['langue', 'messageId', 'motif', 'par', 'le'])
+        && salonValide(request.resource.data.langue)
+        && texte(request.resource.data.messageId, 40) && request.resource.data.messageId.size() > 0
+        && texte(request.resource.data.motif, 300)
+        && request.resource.data.par == request.auth.uid
+        && request.resource.data.le == request.time;
+      allow read, delete: if estMembre();
+      allow update: if false;
+    }
+
+    match /bannis/{uid} {
+      allow read: if (verifie() && uid == request.auth.uid) || estMembre();
+      allow create: if estAdmin()
+        && request.resource.data.keys().hasOnly(['par', 'le', 'motif'])
+        && request.resource.data.par == request.auth.uid
+        && request.resource.data.le == request.time
+        && texte(request.resource.data.motif, 300);
+      allow delete: if estAdmin();
+      allow update: if false;
     }
 
     // Tout le reste est fermé.
