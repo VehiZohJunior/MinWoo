@@ -10,15 +10,13 @@ from pathlib import Path
 import re
 
 RACINE = Path(__file__).resolve().parent.parent
-VERSION = '21'
+VERSION = '22'
 DATE_SITE = '2 décembre 2026'
 
 # Menu : (titre du groupe, [(libellé, chemin depuis la racine, dépend de la langue choisie)])
 MENU = [
     ('Apprendre', [
         ('Choisir une langue', 'app/', False),
-        ('Yacouba (dan)', 'app/langue.html?langue=dan', False),
-        ('Toura', 'app/langue.html?langue=toura', False),
         ('Programme', 'app/programme.html', False),
         ('Lexique', 'app/lexique.html', True),
         ('Mon profil', 'app/profil.html', False),
@@ -36,8 +34,6 @@ MENU = [
     ('Recherche', [
         ('Fondements scientifiques', 'fondements.html', False),
         ('Espace chercheurs', 'chercheurs.html', False),
-        ('Données à télécharger', 'chercheurs.html#donnees', False),
-        ('Bibliographie', 'chercheurs.html#ouvrages', False),
         ("Charte de l'IA", 'charte-ia.html', False),
     ]),
     ('Le projet', [
@@ -138,10 +134,6 @@ def entete(page):
 
 def pied(page):
     p = prefixe(page)
-    colonnes = ''.join(
-        f'<div><p class="site-pied-titre">{escape(titre)}</p><ul>'
-        + ''.join(f'<li><a href="{escape(lien(p, c))}"{" data-cadre-l" if l else ""}>{escape(t)}</a></li>' for t, c, l in liens)
-        + '</ul></div>' for titre, liens in MENU)
     return f'''<!-- cadre:pied -->
 <footer class="site-pied">
   <div class="motif-tisse" aria-hidden="true"></div>
@@ -150,11 +142,10 @@ def pied(page):
       <a class="marque" href="{p or './'}" aria-label="MinDéWoo, accueil">{SYMBOLE}<span class="nom">MinDé<span class="accent">Woo</span></span></a>
       <p>Les langues mandé-sud de Côte d'Ivoire : yacouba (dan, ISO 639-3 dnj) et toura (neb). Chaque contenu en langue porte le visa du comité scientifique.</p>
     </div>
-    {colonnes}
   </div>
   <div class="site-pied-bas">
     <span>© 2026 MinDéWoo · Éditeur : VEHI ZOH</span>
-    <span>Données réutilisables en citant MinDéWoo, sans usage commercial · <a href="{p}conditions-generales.html">Conditions générales</a><button type="button" data-reglage-audience hidden> · Mesure d'audience</button></span>
+    <span><a href="{p}confidentialite.html">Confidentialité</a> · <a href="{p}conditions-generales.html">Conditions générales</a> · <a href="{p}mentions-legales.html">Mentions légales</a><button type="button" data-reglage-audience hidden> · Mesure d'audience</button></span>
     <span>Version du site : {DATE_SITE}</span>
   </div>
 </footer>

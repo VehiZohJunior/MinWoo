@@ -14,7 +14,7 @@ Le fondateur a choisi une direction de marque très simple et professionnelle (r
 
 **Signe de marque : les trois tons** (`.tons`, trois barres en escalier haut-moyen-bas). Métaphore réelle : en dan et en toura, la hauteur de la voix (le ton) change le sens d'un mot. Le logo = symbole marine carré avec les trois tons en ciel + « MinDéWoo » (nom officiel, casse conservée). Le symbole est écrit par `outils/cadre.py` (constante `SYMBOLE`).
 
-**Pliage : seuls les grands titres sont visibles.** Accueil : héros photo, langues, contribuer ; PAS de bloc de modules répétant le menu (retiré le 2026-12-02 à la demande du fondateur : doublon du menu et du pied de page). Pages de contenu (`main.prose`) : `js/cadre.js` transforme chaque `h2` en pli (`details.pli`), avec « Tout déplier », ouverture automatique sur un lien `#ancre`, tout ouvert à l'impression. Bloc « Référence scientifique » : plié aussi. Page d'une langue : tuiles réduites au titre + état (la description reste dans `title`).
+**Pliage : seuls les grands titres sont visibles.** Accueil : héros photo, puis contribuer ; PAS de bloc de modules ni de cartes « Choisir une langue », et pas de bouton « Commencer à apprendre » dans l'en-tête de l'accueil (le héros l'a déjà) : retirés le 2026-12-02 à la demande du fondateur (doublons). Pages de contenu (`main.prose`) : `js/cadre.js` transforme chaque `h2` en pli (`details.pli`), avec « Tout déplier », ouverture automatique sur un lien `#ancre`, tout ouvert à l'impression. Bloc « Référence scientifique » : plié aussi. Page d'une langue : tuiles réduites au titre + état (la description reste dans `title`).
 
 ## Ne jamais faire (leçon apprise, voir historique du projet)
 
@@ -80,7 +80,14 @@ Photos en fond, mélange de toutes les couleurs kita en même temps hors céléb
 - Menu en 5 parties (Apprendre, Découvrir, Pratiquer, Recherche, Le projet), fil d'Ariane et pied de page identiques sur toutes les pages publiques (sauf exercice et réussite, écrans immersifs, et la console du comité).
 - Le HTML est écrit entre les repères <!-- cadre:entete --> / <!-- cadre:pied --> par **outils/cadre.py** : pour changer le menu, modifier ce script puis le relancer (jamais à la main dans les pages). Styles : css/cadre.css ; comportement : js/cadre.js.
 - Bloc « Référence scientifique » (statut, sources, validation, mise à jour, citer cette page) : referenceScientifique() de js/cadre.js, sur langue, programme, lexique, histoire, carte, librairie.
-- Fiche d'identité de la langue (langue.html) : codes vérifiés le 2026-12-02 : dan = ISO 639-3 dnj, Glottolog dann1241 (variété de l'Est east2794) ; toura = neb, tour1242 ; classification Glottolog Mandé > Mandé oriental > Mandé du Sud-Est > Mano-Dan > Guro-Dan > Dan-Toura.
+- **Zéro répétition (demande du fondateur, 2026-12-02)** : chaque information vit à UN seul endroit, les autres pages mettent une phrase + un lien. Endroits uniques :
+  fiche de la langue (identité + description) = app/histoire.html (données d'identité : IDENTITE dans app/donnees.js) ; villes = app/carte.html ;
+  double validation détaillée = comite-scientifique.html#validation ; bibliographie = fondements.html#references ;
+  règles de réutilisation = conditions-generales.html#contenus ; contact et signalement (dont retrait d'une voix) = mentions-legales.html#contact
+  (adresses propres gardées pour : rejoindre le comité, collaborer, droits RGPD, « Je veux contribuer »).
+  Pied de page : marque + phrase + Confidentialité · Conditions générales · Mentions légales (plus de colonnes de liens). Menu : pas de liens directs vers une langue ni vers des ancres de l'espace chercheurs.
+  Avant d'enlever une répétition, la montrer au fondateur.
+- Fiche d'identité de la langue (app/histoire.html, données dans app/donnees.js) : codes vérifiés le 2026-12-02 : dan = ISO 639-3 dnj, Glottolog dann1241 (variété de l'Est east2794) ; toura = neb, tour1242 ; classification Glottolog Mandé > Mandé oriental > Mandé du Sud-Est > Mano-Dan > Guro-Dan > Dan-Toura.
 - Page comite-scientifique.html : comité « en constitution » ; ne jamais y inscrire un membre sans son accord.
 - **Adresse e-mail jamais en clair** (anti-spam) : liens `<a href="mentions-legales.html#editeur" data-courriel="nom|domaine" data-sujet="...">`, texte visible `<span data-courriel-texte="nom|domaine">` ; activerCourriels() de js/cadre.js assemble l'adresse.
 - **Mesure d'audience** : Cloudflare Web Analytics (gratuit, sans cookie), chargé seulement après « Accepter » dans le bandeau ; jeton public dans `JETON_AUDIENCE` (js/cadre.js) ; vide = ni bandeau ni mesure. Politique : confidentialite.html#mesure.

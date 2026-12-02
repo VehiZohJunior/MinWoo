@@ -4,13 +4,13 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>MinDéWoo — Histoire</title>
-<meta name="description" content="Histoire de la langue, du peuple et des villes, rédigée en français avec ses sources et validée par le comité scientifique de MinDéWoo.">
+<meta name="description" content="Fiche de la langue (codes, classification, sons, tons, grammaire) et récits sur son histoire, en français, avec leurs sources, validés par le comité scientifique de MinDéWoo.">
 <link rel="canonical" href="https://vehizohjunior.github.io/MinWoo/app/histoire.html">
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="MinDéWoo">
 <meta property="og:locale" content="fr_FR">
 <meta property="og:title" content="MinDéWoo — Histoire">
-<meta property="og:description" content="Histoire de la langue, du peuple et des villes, rédigée en français avec ses sources et validée par le comité scientifique de MinDéWoo.">
+<meta property="og:description" content="Fiche de la langue (codes, classification, sons, tons, grammaire) et récits sur son histoire, en français, avec leurs sources, validés par le comité scientifique de MinDéWoo.">
 <meta property="og:url" content="https://vehizohjunior.github.io/MinWoo/app/histoire.html">
 <meta property="og:image" content="https://vehizohjunior.github.io/MinWoo/app/icones/partage.png">
 <meta property="og:image:width" content="1200">
@@ -22,13 +22,13 @@
 <link rel="icon" type="image/png" href="icones/favicon-48.png">
 <link rel="apple-touch-icon" href="icones/apple-touch-icon.png">
 <meta name="apple-mobile-web-app-title" content="MinDéWoo">
-<script type="module" src="pwa.js?v=21"></script>
+<script type="module" src="pwa.js?v=22"></script>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@400;500;600;700&family=Noto+Sans:wght@400;500;700&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="../css/tokens.css">
 <link rel="stylesheet" href="../css/patterns.css">
-<link rel="stylesheet" href="../css/components.css?v=21">
+<link rel="stylesheet" href="../css/components.css?v=22">
 <style>
   :focus-visible { outline: 3px solid var(--braise); outline-offset: 2px; }
   .entete { display: flex; align-items: center; gap: var(--espace-3); padding: var(--espace-4) var(--espace-5); max-width: 760px; margin: 0 auto; }
@@ -56,11 +56,10 @@
   .recit .sources { margin: var(--espace-4) 0 0; padding-top: var(--espace-3); border-top: 1px dashed var(--bordure); font-size: var(--taille-xs); color: var(--texte-att); white-space: pre-line; }
   .visa { color: var(--or-parure); font-weight: 700; }
   .vide { background: var(--surface); border-radius: var(--rayon-lg); padding: var(--espace-5); color: var(--texte-att); text-align: center; }
-  .villes { display: flex; flex-wrap: wrap; gap: var(--espace-2); }
-  .villes a { padding: 8px 14px; border-radius: var(--rayon-full); border: 1.5px solid var(--bordure); text-decoration: none; color: var(--texte); background: var(--surface-elevee); font-size: var(--taille-sm); }
-  .villes a:hover { border-color: var(--braise); }
+  .fiche a { color: var(--braise-texte); }
+  .fiche .code { font-family: ui-monospace, Consolas, monospace; font-weight: 700; }
 </style>
-<link rel="stylesheet" href="../css/cadre.css?v=21">
+<link rel="stylesheet" href="../css/cadre.css?v=22">
 </head>
 <body>
 <!-- cadre:entete -->
@@ -70,7 +69,7 @@
     <a class="marque site-marque" href="../" aria-label="MinDéWoo, accueil"><span class="symbole" aria-hidden="true"><span class="tons"><i></i><i></i><i></i></span></span><span class="nom">MinDé<span class="accent">Woo</span></span></a>
     <button class="site-menu-btn" type="button" aria-expanded="false" aria-controls="site-nav">Menu</button>
     <nav class="site-nav" id="site-nav" aria-label="Navigation principale">
-      <ul class="site-groupes"><li class="site-groupe"><button class="site-groupe-btn" type="button" aria-expanded="false" aria-controls="site-g0">Apprendre</button><ul class="site-liens" id="site-g0"><li><a href="../app/">Choisir une langue</a></li><li><a href="../app/langue.html?langue=dan">Yacouba (dan)</a></li><li><a href="../app/langue.html?langue=toura">Toura</a></li><li><a href="../app/programme.html">Programme</a></li><li><a href="../app/lexique.html" data-cadre-l>Lexique</a></li><li><a href="../app/profil.html">Mon profil</a></li></ul></li><li class="site-groupe"><button class="site-groupe-btn" type="button" aria-expanded="false" aria-controls="site-g1">Découvrir</button><ul class="site-liens" id="site-g1"><li><a href="../app/histoire.html" data-cadre-l>Histoire</a></li><li><a href="../app/carte.html" data-cadre-l>Carte linguistique</a></li><li><a href="../app/librairie.html" data-cadre-l>Librairie</a></li></ul></li><li class="site-groupe"><button class="site-groupe-btn" type="button" aria-expanded="false" aria-controls="site-g2">Pratiquer</button><ul class="site-liens" id="site-g2"><li><a href="../app/conversation.html" data-cadre-l>Conversation guidée</a></li><li><a href="../app/musique.html" data-cadre-l>Atelier musique</a></li><li><a href="../app/cinema.html" data-cadre-l>Atelier cinéma</a></li></ul></li><li class="site-groupe"><button class="site-groupe-btn" type="button" aria-expanded="false" aria-controls="site-g3">Recherche</button><ul class="site-liens" id="site-g3"><li><a href="../fondements.html">Fondements scientifiques</a></li><li><a href="../chercheurs.html">Espace chercheurs</a></li><li><a href="../chercheurs.html#donnees">Données à télécharger</a></li><li><a href="../chercheurs.html#ouvrages">Bibliographie</a></li><li><a href="../charte-ia.html">Charte de l&#x27;IA</a></li></ul></li><li class="site-groupe"><button class="site-groupe-btn" type="button" aria-expanded="false" aria-controls="site-g4">Le projet</button><ul class="site-liens" id="site-g4"><li><a href="../a-propos.html">À propos</a></li><li><a href="../comite-scientifique.html">Comité scientifique</a></li><li><a href="../#contribuer">Contribuer</a></li><li><a href="../comite/">Espace du comité (connexion)</a></li><li><a href="../confidentialite.html">Confidentialité</a></li><li><a href="../conditions-generales.html">Conditions générales</a></li><li><a href="../mentions-legales.html">Mentions légales</a></li></ul></li></ul>
+      <ul class="site-groupes"><li class="site-groupe"><button class="site-groupe-btn" type="button" aria-expanded="false" aria-controls="site-g0">Apprendre</button><ul class="site-liens" id="site-g0"><li><a href="../app/">Choisir une langue</a></li><li><a href="../app/programme.html">Programme</a></li><li><a href="../app/lexique.html" data-cadre-l>Lexique</a></li><li><a href="../app/profil.html">Mon profil</a></li></ul></li><li class="site-groupe"><button class="site-groupe-btn" type="button" aria-expanded="false" aria-controls="site-g1">Découvrir</button><ul class="site-liens" id="site-g1"><li><a href="../app/histoire.html" data-cadre-l>Histoire</a></li><li><a href="../app/carte.html" data-cadre-l>Carte linguistique</a></li><li><a href="../app/librairie.html" data-cadre-l>Librairie</a></li></ul></li><li class="site-groupe"><button class="site-groupe-btn" type="button" aria-expanded="false" aria-controls="site-g2">Pratiquer</button><ul class="site-liens" id="site-g2"><li><a href="../app/conversation.html" data-cadre-l>Conversation guidée</a></li><li><a href="../app/musique.html" data-cadre-l>Atelier musique</a></li><li><a href="../app/cinema.html" data-cadre-l>Atelier cinéma</a></li></ul></li><li class="site-groupe"><button class="site-groupe-btn" type="button" aria-expanded="false" aria-controls="site-g3">Recherche</button><ul class="site-liens" id="site-g3"><li><a href="../fondements.html">Fondements scientifiques</a></li><li><a href="../chercheurs.html">Espace chercheurs</a></li><li><a href="../charte-ia.html">Charte de l&#x27;IA</a></li></ul></li><li class="site-groupe"><button class="site-groupe-btn" type="button" aria-expanded="false" aria-controls="site-g4">Le projet</button><ul class="site-liens" id="site-g4"><li><a href="../a-propos.html">À propos</a></li><li><a href="../comite-scientifique.html">Comité scientifique</a></li><li><a href="../#contribuer">Contribuer</a></li><li><a href="../comite/">Espace du comité (connexion)</a></li><li><a href="../confidentialite.html">Confidentialité</a></li><li><a href="../conditions-generales.html">Conditions générales</a></li><li><a href="../mentions-legales.html">Mentions légales</a></li></ul></li></ul>
       <a class="btn btn-primaire site-cta" href="../app/">Commencer à apprendre</a>
     </nav>
   </div>
@@ -78,7 +77,7 @@
   <nav class="site-ariane" aria-label="Fil d'Ariane"><ol><li><a href="../">Accueil</a></li><li><a href="../app/langue.html" data-cadre-langue>Langue</a></li><li><span aria-current="page">Histoire</span></li></ol></nav>
 </header>
 <span id="contenu" tabindex="-1"></span>
-<script type="module" src="../js/cadre.js?v=21"></script>
+<script type="module" src="../js/cadre.js?v=22"></script>
 <!-- /cadre:entete -->
 
 <main class="scene">
@@ -92,11 +91,6 @@
     <p class="source" id="source-fiche"></p>
   </section>
 
-  <section aria-labelledby="t-villes">
-    <h2 id="t-villes">Grandes villes de la communauté</h2>
-    <div id="villes"></div>
-  </section>
-
   <section aria-labelledby="t-recits">
     <h2 id="t-recits">Récits et histoire</h2>
     <div id="recits"></div>
@@ -104,8 +98,8 @@
 </main>
 
 <script type="module">
-  import { referenceScientifique } from '../js/cadre.js?v=21';
-  import { LANGUES, langueChoisie, contenu, programme, esc } from './donnees.js?v=21';
+  import { referenceScientifique } from '../js/cadre.js?v=22';
+  import { LANGUES, IDENTITE, langueChoisie, lexique, contenu, programme, esc } from './donnees.js?v=22';
 
   const THEMES = { langue: 'La langue', peuple: 'Le peuple', ville: 'Une ville', tradition: 'Traditions', personnage: 'Un personnage' };
   const langue = langueChoisie();
@@ -113,31 +107,34 @@
   document.title = `MinDéWoo — Histoire du ${L.nom.toLowerCase()}`;
   document.getElementById('titre').textContent = langue === 'dan' ? 'Histoire du yacouba (dan)' : 'Histoire du toura';
 
-  const [prog, histoire, lieux] = await Promise.all([programme(), contenu(langue, 'histoire.json'), contenu(langue, 'lieux.json')]);
+  const [prog, histoire, { entrees }] = await Promise.all([programme(), contenu(langue, 'histoire.json'), lexique(langue)]);
   const f = (prog.specificites || {})[langue] || {};
+  const I = IDENTITE[langue];
+  // Fiche unique de la langue : identité (registres internationaux), puis description (ouvrages cités).
   const lignes = [
-    ['Nom', f.nom], ['Locuteurs', f.locuteurs], ['Où on la parle', f.region], ['Normes de référence', f.normes],
-    ['Dialectes', f.dialectes], ['Tons', f.tons], ['Écriture', f.ecriture], ['Sons', [f.voyelles, f.consonnes].filter(Boolean).join(' ; ')],
-    ['Grammaire', f.grammaire],
+    ['Noms', esc(I.noms)],
+    ['Codes', `ISO 639-3 : <a class="code" href="https://iso639-3.sil.org/code/${I.iso}" target="_blank" rel="noopener">${I.iso}</a> (${esc(I.isoNom)})
+      · Glottolog : <a class="code" href="https://glottolog.org/resource/languoid/id/${I.glotto}" target="_blank" rel="noopener">${I.glotto}</a> (${esc(I.glottoNom)})`],
+    ['Classification', `Mandé › Mandé oriental › Mandé du Sud-Est › Mano-Dan › Guro-Dan › Dan-Toura (Glottolog).
+      Ce groupe est appelé « mandé-sud » sur ce site, selon l'usage des études ivoiriennes.`],
+    ['Locuteurs', esc(f.locuteurs || '')], ['Où on la parle', esc(f.region || '')],
+    ['Variété de référence', I.variete], ['Normes de référence', esc(f.normes || '')],
+    ['Dialectes', esc(f.dialectes || '')], ['Tons', esc(f.tons || '')], ['Écriture', esc(f.ecriture || '')],
+    ['Sons', esc([f.voyelles, f.consonnes].filter(Boolean).join(' ; '))], ['Grammaire', esc(f.grammaire || '')],
+    ['Corpus MinDéWoo', entrees.length ? `${entrees.length} mot${entrees.length > 1 ? 's' : ''} validé${entrees.length > 1 ? 's' : ''} par le comité` : 'En constitution : aucune donnée encore validée'],
   ].filter(([, v]) => v);
-  document.getElementById('fiche').innerHTML = lignes.map(([t, v]) => `<div class="ligne"><dt>${t}</dt><dd>${esc(v)}</dd></div>`).join('');
+  document.getElementById('fiche').innerHTML = lignes.map(([t, v]) => `<div class="ligne"><dt>${t}</dt><dd>${v}</dd></div>`).join('');
   document.getElementById('source-fiche').textContent = f.source ? `Sources : ${f.source}` : '';
-
-  // Villes : celles validées par le comité sur la carte ; sinon les chefs-lieux cités par les sources.
-  const villesValidees = lieux.entrees.filter((l) => ['ville', 'chef-lieu'].includes(l.nature));
-  const villes = villesValidees.length
-    ? villesValidees.map((v) => v.nom)
-    : (langue === 'dan' ? ['Man', 'Biankouma', 'Sipilou'] : ['Biankouma']);
-  document.getElementById('villes').innerHTML = `<div class="villes">${villes.map((v) =>
-    `<a href="carte.html?langue=${langue}&lieu=${encodeURIComponent(v)}">${esc(v)}</a>`).join('')}</div>
-    <p class="source">${villesValidees.length ? 'Lieux validés par le comité.' : 'Chefs-lieux des départements indiqués dans la fiche ci-dessus. Le comité ajoutera les autres villes et les villages.'}</p>`;
 
   const recits = histoire.entrees.filter((r) => r.texte);
   referenceScientifique({
     titre: langue === 'dan' ? 'Histoire du yacouba (dan)' : 'Histoire du toura',
     statut: recits.length ? `Fiche sourcée ; ${recits.length} récit${recits.length > 1 ? 's' : ''} validé${recits.length > 1 ? 's' : ''} par le comité` : 'Fiche sourcée ; récits en préparation',
     valide: recits.length > 0,
-    sources: [esc(f.source || ''), 'Récits : sources indiquées sous chaque récit, visa du comité scientifique.', 'Villes : chefs-lieux de département (OpenStreetMap) et lieux validés par le comité.'],
+    sources: [
+      `Registre ISO 639-3, SIL International : <a href="https://iso639-3.sil.org/code/${I.iso}" target="_blank" rel="noopener">${I.iso}</a>.`,
+      `Glottolog (Hammarström, Forkel, Haspelmath et Bank), Max Planck Institute for Evolutionary Anthropology : <a href="https://glottolog.org/resource/languoid/id/${I.glotto}" target="_blank" rel="noopener">${I.glotto}</a>.`,
+      esc(f.source || ''), 'Récits : sources indiquées sous chaque récit, visa du comité scientifique.'],
   });
   document.getElementById('recits').innerHTML = recits.length
     ? recits.map((r) => `
@@ -159,11 +156,10 @@ ${r.tracabilite?.saisiPar ? `Rédigé par ${esc(r.tracabilite.saisiPar)}` : ''}$
       <a class="marque" href="../" aria-label="MinDéWoo, accueil"><span class="symbole" aria-hidden="true"><span class="tons"><i></i><i></i><i></i></span></span><span class="nom">MinDé<span class="accent">Woo</span></span></a>
       <p>Les langues mandé-sud de Côte d'Ivoire : yacouba (dan, ISO 639-3 dnj) et toura (neb). Chaque contenu en langue porte le visa du comité scientifique.</p>
     </div>
-    <div><p class="site-pied-titre">Apprendre</p><ul><li><a href="../app/">Choisir une langue</a></li><li><a href="../app/langue.html?langue=dan">Yacouba (dan)</a></li><li><a href="../app/langue.html?langue=toura">Toura</a></li><li><a href="../app/programme.html">Programme</a></li><li><a href="../app/lexique.html" data-cadre-l>Lexique</a></li><li><a href="../app/profil.html">Mon profil</a></li></ul></div><div><p class="site-pied-titre">Découvrir</p><ul><li><a href="../app/histoire.html" data-cadre-l>Histoire</a></li><li><a href="../app/carte.html" data-cadre-l>Carte linguistique</a></li><li><a href="../app/librairie.html" data-cadre-l>Librairie</a></li></ul></div><div><p class="site-pied-titre">Pratiquer</p><ul><li><a href="../app/conversation.html" data-cadre-l>Conversation guidée</a></li><li><a href="../app/musique.html" data-cadre-l>Atelier musique</a></li><li><a href="../app/cinema.html" data-cadre-l>Atelier cinéma</a></li></ul></div><div><p class="site-pied-titre">Recherche</p><ul><li><a href="../fondements.html">Fondements scientifiques</a></li><li><a href="../chercheurs.html">Espace chercheurs</a></li><li><a href="../chercheurs.html#donnees">Données à télécharger</a></li><li><a href="../chercheurs.html#ouvrages">Bibliographie</a></li><li><a href="../charte-ia.html">Charte de l&#x27;IA</a></li></ul></div><div><p class="site-pied-titre">Le projet</p><ul><li><a href="../a-propos.html">À propos</a></li><li><a href="../comite-scientifique.html">Comité scientifique</a></li><li><a href="../#contribuer">Contribuer</a></li><li><a href="../comite/">Espace du comité (connexion)</a></li><li><a href="../confidentialite.html">Confidentialité</a></li><li><a href="../conditions-generales.html">Conditions générales</a></li><li><a href="../mentions-legales.html">Mentions légales</a></li></ul></div>
   </div>
   <div class="site-pied-bas">
     <span>© 2026 MinDéWoo · Éditeur : VEHI ZOH</span>
-    <span>Données réutilisables en citant MinDéWoo, sans usage commercial · <a href="../conditions-generales.html">Conditions générales</a><button type="button" data-reglage-audience hidden> · Mesure d'audience</button></span>
+    <span><a href="../confidentialite.html">Confidentialité</a> · <a href="../conditions-generales.html">Conditions générales</a> · <a href="../mentions-legales.html">Mentions légales</a><button type="button" data-reglage-audience hidden> · Mesure d'audience</button></span>
     <span>Version du site : 2 décembre 2026</span>
   </div>
 </footer>

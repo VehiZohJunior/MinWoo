@@ -35,9 +35,6 @@
   .bande-marine { background: var(--bande-marine); color: var(--coton); }
   .etiquette { display: inline-block; font-family: var(--police-titres); font-size: var(--taille-sm); font-weight: 500; color: var(--texte); margin: 0 0 var(--espace-4); }
   .etiquette::before { content: ''; display: inline-block; width: 22px; height: 2px; margin-right: 10px; vertical-align: middle; background: currentColor; }
-  .tete { display: flex; flex-wrap: wrap; align-items: flex-end; justify-content: space-between; gap: var(--espace-4); margin-bottom: var(--espace-7); }
-  .tete h2 { font-size: clamp(2rem, 4.4vw, 3.2rem); line-height: 1.02; letter-spacing: -0.035em; margin: 0; max-width: 16ch; }
-  .tete a { font-family: var(--police-titres); font-weight: 500; color: var(--texte); text-underline-offset: 5px; }
 
   /* ---------- Héros : le paysage en fond, la page d'abord transparente ---------- */
   .actions { display: flex; flex-wrap: wrap; gap: var(--espace-3); }
@@ -70,18 +67,8 @@
     .heros-legende .tons { display: none; }
   }
 
-  /* ---------- Les langues ---------- */
-  .langues { display: grid; gap: var(--espace-4); grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); }
-  .langue { display: flex; flex-direction: column; justify-content: space-between; gap: var(--espace-6); min-height: 260px; padding: var(--espace-6); border-radius: var(--rayon-xl); text-decoration: none; color: var(--texte); transition: transform var(--duree-base) var(--easing); }
-  a.langue:hover { transform: translateY(-4px); }
-  .langue.l-dan { background: var(--bande-ciel); }
-  .langue.l-toura { background: var(--bande-creme); }
-  .langue.venir { border: 1.5px dashed var(--bordure); color: var(--texte-att); }
-  .langue h3 { font-size: clamp(2rem, 3.6vw, 2.7rem); letter-spacing: -0.04em; line-height: 1; margin: 0; }
-  .langue h3 small { display: block; margin-top: 8px; font-family: var(--police-texte); font-size: var(--taille-sm); font-weight: 500; letter-spacing: 0; color: var(--texte-att); }
-  .langue .bas { display: flex; align-items: center; justify-content: space-between; gap: var(--espace-3); font-size: var(--taille-sm); }
-  .langue .fleche { display: grid; place-items: center; width: 44px; height: 44px; border-radius: 50%; background: var(--primaire); color: var(--sur-primaire); font-size: 1.2rem; flex: none; transition: transform var(--duree-base) var(--easing); }
-  a.langue:hover .fleche { transform: translateX(4px); }
+  /* Le bouton « Commencer à apprendre » du héros suffit : on masque celui de l'en-tête sur l'accueil. */
+  .site-entete .site-cta { display: none; }
 
   /* ---------- Contribuer ---------- */
   .contribuer { display: grid; gap: var(--espace-6); align-items: end; }
@@ -95,11 +82,9 @@
   body .site-pied { margin-top: 0; }
   @media (max-width: 640px) {
     main > .bande { padding: var(--espace-8) 0; }
-    .tete { margin-bottom: var(--espace-5); }
-    .langue { min-height: 0; padding: var(--espace-5); gap: var(--espace-5); }
   }
 </style>
-<link rel="stylesheet" href="css/cadre.css?v=21">
+<link rel="stylesheet" href="css/cadre.css?v=22">
 </head>
 <body>
 
@@ -110,14 +95,14 @@
     <a class="marque site-marque" href="./" aria-label="MinDéWoo, accueil"><span class="symbole" aria-hidden="true"><span class="tons"><i></i><i></i><i></i></span></span><span class="nom">MinDé<span class="accent">Woo</span></span></a>
     <button class="site-menu-btn" type="button" aria-expanded="false" aria-controls="site-nav">Menu</button>
     <nav class="site-nav" id="site-nav" aria-label="Navigation principale">
-      <ul class="site-groupes"><li class="site-groupe"><button class="site-groupe-btn" type="button" aria-expanded="false" aria-controls="site-g0">Apprendre</button><ul class="site-liens" id="site-g0"><li><a href="app/">Choisir une langue</a></li><li><a href="app/langue.html?langue=dan">Yacouba (dan)</a></li><li><a href="app/langue.html?langue=toura">Toura</a></li><li><a href="app/programme.html">Programme</a></li><li><a href="app/lexique.html" data-cadre-l>Lexique</a></li><li><a href="app/profil.html">Mon profil</a></li></ul></li><li class="site-groupe"><button class="site-groupe-btn" type="button" aria-expanded="false" aria-controls="site-g1">Découvrir</button><ul class="site-liens" id="site-g1"><li><a href="app/histoire.html" data-cadre-l>Histoire</a></li><li><a href="app/carte.html" data-cadre-l>Carte linguistique</a></li><li><a href="app/librairie.html" data-cadre-l>Librairie</a></li></ul></li><li class="site-groupe"><button class="site-groupe-btn" type="button" aria-expanded="false" aria-controls="site-g2">Pratiquer</button><ul class="site-liens" id="site-g2"><li><a href="app/conversation.html" data-cadre-l>Conversation guidée</a></li><li><a href="app/musique.html" data-cadre-l>Atelier musique</a></li><li><a href="app/cinema.html" data-cadre-l>Atelier cinéma</a></li></ul></li><li class="site-groupe"><button class="site-groupe-btn" type="button" aria-expanded="false" aria-controls="site-g3">Recherche</button><ul class="site-liens" id="site-g3"><li><a href="fondements.html">Fondements scientifiques</a></li><li><a href="chercheurs.html">Espace chercheurs</a></li><li><a href="chercheurs.html#donnees">Données à télécharger</a></li><li><a href="chercheurs.html#ouvrages">Bibliographie</a></li><li><a href="charte-ia.html">Charte de l&#x27;IA</a></li></ul></li><li class="site-groupe"><button class="site-groupe-btn" type="button" aria-expanded="false" aria-controls="site-g4">Le projet</button><ul class="site-liens" id="site-g4"><li><a href="a-propos.html">À propos</a></li><li><a href="comite-scientifique.html">Comité scientifique</a></li><li><a href="./#contribuer">Contribuer</a></li><li><a href="comite/">Espace du comité (connexion)</a></li><li><a href="confidentialite.html">Confidentialité</a></li><li><a href="conditions-generales.html">Conditions générales</a></li><li><a href="mentions-legales.html">Mentions légales</a></li></ul></li></ul>
+      <ul class="site-groupes"><li class="site-groupe"><button class="site-groupe-btn" type="button" aria-expanded="false" aria-controls="site-g0">Apprendre</button><ul class="site-liens" id="site-g0"><li><a href="app/">Choisir une langue</a></li><li><a href="app/programme.html">Programme</a></li><li><a href="app/lexique.html" data-cadre-l>Lexique</a></li><li><a href="app/profil.html">Mon profil</a></li></ul></li><li class="site-groupe"><button class="site-groupe-btn" type="button" aria-expanded="false" aria-controls="site-g1">Découvrir</button><ul class="site-liens" id="site-g1"><li><a href="app/histoire.html" data-cadre-l>Histoire</a></li><li><a href="app/carte.html" data-cadre-l>Carte linguistique</a></li><li><a href="app/librairie.html" data-cadre-l>Librairie</a></li></ul></li><li class="site-groupe"><button class="site-groupe-btn" type="button" aria-expanded="false" aria-controls="site-g2">Pratiquer</button><ul class="site-liens" id="site-g2"><li><a href="app/conversation.html" data-cadre-l>Conversation guidée</a></li><li><a href="app/musique.html" data-cadre-l>Atelier musique</a></li><li><a href="app/cinema.html" data-cadre-l>Atelier cinéma</a></li></ul></li><li class="site-groupe"><button class="site-groupe-btn" type="button" aria-expanded="false" aria-controls="site-g3">Recherche</button><ul class="site-liens" id="site-g3"><li><a href="fondements.html">Fondements scientifiques</a></li><li><a href="chercheurs.html">Espace chercheurs</a></li><li><a href="charte-ia.html">Charte de l&#x27;IA</a></li></ul></li><li class="site-groupe"><button class="site-groupe-btn" type="button" aria-expanded="false" aria-controls="site-g4">Le projet</button><ul class="site-liens" id="site-g4"><li><a href="a-propos.html">À propos</a></li><li><a href="comite-scientifique.html">Comité scientifique</a></li><li><a href="./#contribuer">Contribuer</a></li><li><a href="comite/">Espace du comité (connexion)</a></li><li><a href="confidentialite.html">Confidentialité</a></li><li><a href="conditions-generales.html">Conditions générales</a></li><li><a href="mentions-legales.html">Mentions légales</a></li></ul></li></ul>
       <a class="btn btn-primaire site-cta" href="app/">Commencer à apprendre</a>
     </nav>
   </div>
 
 </header>
 <span id="contenu" tabindex="-1"></span>
-<script type="module" src="js/cadre.js?v=21"></script>
+<script type="module" src="js/cadre.js?v=22"></script>
 <!-- /cadre:entete -->
 
 <main>
@@ -140,28 +125,6 @@
     <p class="heros-legende"><span class="tons" aria-hidden="true"><i></i><i></i><i></i></span><span>La dent de Man (881 m), emblème de Man, région du Tonkpi.<small>Photo : Milequem Diarassouba, <a href="https://creativecommons.org/licenses/by-sa/4.0/deed.fr" rel="license">CC BY-SA 4.0</a></small></span></p>
   </section>
 
-  <section class="bande" id="langues">
-    <div class="conteneur">
-      <div class="tete">
-        <div><p class="etiquette">Les langues</p><h2>Choisir une langue</h2></div>
-      </div>
-      <div class="langues">
-        <a class="langue l-dan" href="app/langue.html?langue=dan">
-          <h3>Yacouba<small>dan · Tonkpi, Côte d'Ivoire</small></h3>
-          <span class="bas"><span data-langue="dan">Corpus en cours de collecte</span><span class="fleche" aria-hidden="true">→</span></span>
-        </a>
-        <a class="langue l-toura" href="app/langue.html?langue=toura">
-          <h3>Toura<small>Biankouma, Côte d'Ivoire</small></h3>
-          <span class="bas"><span data-langue="toura">Corpus en cours de collecte</span><span class="fleche" aria-hidden="true">→</span></span>
-        </a>
-        <div class="langue venir" aria-disabled="true">
-          <h3>Gouro<small>Après la phase pilote</small></h3>
-          <span class="bas"><span>Bientôt</span></span>
-        </div>
-      </div>
-    </div>
-  </section>
-
   <section class="bande bande-marine" id="contribuer">
     <div class="conteneur contribuer">
       <div><p class="etiquette">Contribuer</p><h2>Vous parlez le yacouba ou le <span>toura</span> ?</h2></div>
@@ -181,11 +144,10 @@
       <a class="marque" href="./" aria-label="MinDéWoo, accueil"><span class="symbole" aria-hidden="true"><span class="tons"><i></i><i></i><i></i></span></span><span class="nom">MinDé<span class="accent">Woo</span></span></a>
       <p>Les langues mandé-sud de Côte d'Ivoire : yacouba (dan, ISO 639-3 dnj) et toura (neb). Chaque contenu en langue porte le visa du comité scientifique.</p>
     </div>
-    <div><p class="site-pied-titre">Apprendre</p><ul><li><a href="app/">Choisir une langue</a></li><li><a href="app/langue.html?langue=dan">Yacouba (dan)</a></li><li><a href="app/langue.html?langue=toura">Toura</a></li><li><a href="app/programme.html">Programme</a></li><li><a href="app/lexique.html" data-cadre-l>Lexique</a></li><li><a href="app/profil.html">Mon profil</a></li></ul></div><div><p class="site-pied-titre">Découvrir</p><ul><li><a href="app/histoire.html" data-cadre-l>Histoire</a></li><li><a href="app/carte.html" data-cadre-l>Carte linguistique</a></li><li><a href="app/librairie.html" data-cadre-l>Librairie</a></li></ul></div><div><p class="site-pied-titre">Pratiquer</p><ul><li><a href="app/conversation.html" data-cadre-l>Conversation guidée</a></li><li><a href="app/musique.html" data-cadre-l>Atelier musique</a></li><li><a href="app/cinema.html" data-cadre-l>Atelier cinéma</a></li></ul></div><div><p class="site-pied-titre">Recherche</p><ul><li><a href="fondements.html">Fondements scientifiques</a></li><li><a href="chercheurs.html">Espace chercheurs</a></li><li><a href="chercheurs.html#donnees">Données à télécharger</a></li><li><a href="chercheurs.html#ouvrages">Bibliographie</a></li><li><a href="charte-ia.html">Charte de l&#x27;IA</a></li></ul></div><div><p class="site-pied-titre">Le projet</p><ul><li><a href="a-propos.html">À propos</a></li><li><a href="comite-scientifique.html">Comité scientifique</a></li><li><a href="./#contribuer">Contribuer</a></li><li><a href="comite/">Espace du comité (connexion)</a></li><li><a href="confidentialite.html">Confidentialité</a></li><li><a href="conditions-generales.html">Conditions générales</a></li><li><a href="mentions-legales.html">Mentions légales</a></li></ul></div>
   </div>
   <div class="site-pied-bas">
     <span>© 2026 MinDéWoo · Éditeur : VEHI ZOH</span>
-    <span>Données réutilisables en citant MinDéWoo, sans usage commercial · <a href="conditions-generales.html">Conditions générales</a><button type="button" data-reglage-audience hidden> · Mesure d'audience</button></span>
+    <span><a href="confidentialite.html">Confidentialité</a> · <a href="conditions-generales.html">Conditions générales</a> · <a href="mentions-legales.html">Mentions légales</a><button type="button" data-reglage-audience hidden> · Mesure d'audience</button></span>
     <span>Version du site : 2 décembre 2026</span>
   </div>
 </footer>
@@ -204,14 +166,6 @@
     addEventListener('scroll', defile, { passive: true });
   }
 
-  // Nombre de mots déjà validés par le comité (si des contenus sont publiés).
-  for (const el of document.querySelectorAll('[data-langue]')) {
-    const dossier = el.dataset.langue === 'dan' ? 'yacouba' : 'toura';
-    fetch(`content/${dossier}/lexique.json`, { cache: 'no-cache' })
-      .then((r) => (r.ok ? r.json() : null))
-      .then((j) => { const n = j && Array.isArray(j.entrees) ? j.entrees.length : 0; if (n) el.textContent = `${n} mot${n > 1 ? 's' : ''} validé${n > 1 ? 's' : ''} par le comité`; })
-      .catch(() => {});
-  }
 </script>
 </body>
 </html>

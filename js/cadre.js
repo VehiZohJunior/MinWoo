@@ -98,7 +98,7 @@ export function referenceScientifique(o) {
     <dl>
       <div class="ligne"><dt>Statut</dt><dd><span class="statut${o.valide ? ' valide' : ''}">${echapper(o.statut)}</span></dd></div>
       <div class="ligne"><dt>Sources</dt><dd><ul>${o.sources.map((s) => `<li>${s}</li>`).join('')}</ul></dd></div>
-      <div class="ligne"><dt>Validation</dt><dd>${o.validation || 'Toute donnée en langue est saisie par un membre du comité scientifique, puis vérifiée par un second membre avant publication. <a href="../fondements.html">Méthode</a>'}</dd></div>
+      <div class="ligne"><dt>Validation</dt><dd>${o.validation || 'Toute donnée en langue est saisie par un membre du comité scientifique, puis vérifiée par un second membre avant publication. <a href="../comite-scientifique.html#validation">Méthode</a>'}</dd></div>
       <div class="ligne"><dt>Mise à jour</dt><dd>${echapper(o.maj || '2 décembre 2026')}</dd></div>
       <div class="ligne"><dt>Citer cette page</dt><dd><span class="citation" id="site-citation">${echapper(citation)}</span>
         <button class="copier" type="button" id="site-copier">Copier la référence</button></dd></div>

@@ -7,6 +7,13 @@ export const LANGUES = {
   toura: { nom: 'Toura', complet: 'Toura', dossier: 'toura', iso: 'neb' },
 };
 
+// Identité des langues : codes vérifiés le 2 décembre 2026 dans le registre ISO 639-3 (SIL International) et dans Glottolog.
+export const IDENTITE = {
+  dan: { noms: "Yacouba (nom courant en Côte d'Ivoire) ; dan (nom scientifique) ; gio (au Liberia)", iso: 'dnj', isoNom: 'Dan',
+    glotto: 'dann1241', glottoNom: 'Dan', variete: "Variété décrite par les sources de référence : dan de l'Est (Glottolog <span class=\"code\">east2794</span>)." },
+  toura: { noms: 'Toura', iso: 'neb', isoNom: "Toura (Côte d'Ivoire)", glotto: 'tour1242', glottoNom: "Toura (Côte d'Ivoire)", variete: '' },
+};
+
 export function langueChoisie() {
   const p = new URLSearchParams(location.search).get('langue');
   if (LANGUES[p]) { try { localStorage.setItem('mindewoo-langue', p); } catch { /* navigation privée */ } return p; }
