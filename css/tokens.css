@@ -13,6 +13,7 @@
   /* --- Braise : couleur signature MinWoo (usage sobre, jamais diluée) --- */
   --braise: #B7431E;
   --braise-sombre: #8F3417;
+  --braise-texte: var(--braise); /* braise employée comme couleur de TEXTE : éclaircie en mode sombre pour le contraste */
 
   /* --- Accents kita : réservés aux événements (10% de l'interface, jamais en continu) --- */
   --or-parure: #C08B3E;
@@ -79,6 +80,7 @@
     --surface-elevee: #23274a;
     --texte: var(--coton);
     --texte-att: #9AA2C9;
+    --braise-texte: #E8865E;
     --bordure: rgba(242,237,226,0.28);
     --ombre-sm: 0 2px 8px rgba(0,0,0,0.3);
     --ombre-md: 0 6px 20px rgba(0,0,0,0.4);
@@ -90,6 +92,7 @@
   --surface-elevee: #23274a;
   --texte: var(--coton);
   --texte-att: #9AA2C9;
+  --braise-texte: #E8865E;
   --bordure: rgba(242,237,226,0.28);
   --ombre-sm: 0 2px 8px rgba(0,0,0,0.3);
   --ombre-md: 0 6px 20px rgba(0,0,0,0.4);

@@ -147,13 +147,21 @@ methodes_html = "".join(f"<tr><th scope='row'>{E(a)}</th><td>{E(b)}</td><td>{E(c
 biblio_html = "".join(f"<li>{b}</li>" for b in biblio)
 nb_unites = sum(len(b["unites"]) for b in prog["bandes"])
 
-page = f'''<title>Référentiel MinWoo</title>
+page = f'''<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="robots" content="noindex">
+<title>MinDéWoo — Référentiel du comité scientifique</title>
+<meta name="description" content="Référentiel pédagogique et linguistique de MinDéWoo pour le comité scientifique : structure du programme, données publiées sur le yacouba (dan) et le toura, décisions à prendre, bibliographie.">
+<link rel="icon" type="image/png" href="../app/icones/favicon-48.png">
 <meta name="claude:viewport-fit-sides" content="cover">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,500;9..144,600;9..144,700&family=Noto+Sans:ital,wght@0,400;0,500;0,700;1,400&display=swap">
 <style>
-/* Mise en page : une colonne de lecture large, bandes tissées comme repères ; tokens repris du système de design MinWoo */
+/* Mise en page : une colonne de lecture large, bandes tissées comme repères ; tokens repris du système de design MinDéWoo */
 :root {{
   --encre: #171B2E; --indigo-tisse: #303566; --bleu-delave: #6E76A0; --coton: #F2EDE2;
   --ivoire: #E8DEC7; --raphia: #B7A582; --braise: #B7431E; --or: #C08B3E;
@@ -265,12 +273,14 @@ ol.biblio li {{ padding-left: 1.6em; text-indent: -1.6em; }}
 footer {{ font-size: 0.85rem; color: var(--texte-att); border-top: 1px solid var(--bordure); padding-top: 18px; }}
 @media (prefers-reduced-motion: reduce) {{ * {{ transition: none !important; }} }}
 </style>
+</head>
+<body>
 
 <div class="bandeau" aria-hidden="true"></div>
 <main class="page">
 
 <header class="entete">
-  <span class="etiquette">MinWoo · Comité scientifique · Document de travail v1.0 · 21 novembre 2026</span>
+  <span class="etiquette">MinDéWoo · Comité scientifique · Document de travail v1.0 · 21 novembre 2026</span>
   <h1>Référentiel pédagogique et linguistique</h1>
   <p class="chapo">Comment un débutant complet progresse, en dan ou en toura, depuis la toute première écoute jusqu'à pouvoir transmettre la langue à son tour. Ce document fixe l'architecture ; les mots, phrases et enregistrements viendront exclusivement du comité, après double validation.</p>
   <p class="chiffres"><span><b>6</b>bandes</span><span><b>{nb_unites}</b>unités</span><span><b>8</b>pistes</span><span><b>{len(prog["typesExercices"])}</b>types d'exercices</span><span><b>Pré-A1 → C1</b></span></p>
@@ -278,7 +288,7 @@ footer {{ font-size: 0.85rem; color: var(--texte-att); border-top: 1px solid var
     <b>Ce que nous attendons du comité</b>
     <p>Relire l'architecture, puis trancher les six décisions de la section 8. Aucune donnée de langue n'a été inventée : les seules formes citées proviennent de publications, avec leur référence.</p>
   </div>
-  <p class="liens"><a href="https://vehizohjunior.github.io/MinWoo/app/programme.html">Voir le programme dans l'application</a><a href="https://vehizohjunior.github.io/MinWoo/app/">Ouvrir l'application MinWoo</a></p>
+  <p class="liens"><a href="https://vehizohjunior.github.io/MinWoo/app/programme.html">Voir le programme dans l'application</a><a href="https://vehizohjunior.github.io/MinWoo/app/">Ouvrir l'application MinDéWoo</a></p>
 </header>
 
 <nav class="sommaire" aria-label="Sommaire">
@@ -372,7 +382,7 @@ footer {{ font-size: 0.85rem; color: var(--texte-att); border-top: 1px solid var
 </section>
 
 <section id="methodes">
-  <h2>9. Ce que MinWoo emprunte aux méthodes existantes</h2>
+  <h2>9. Ce que MinDéWoo emprunte aux méthodes existantes</h2>
   <div class="tableau"><table>
     <thead><tr><th scope="col">Modèle</th><th scope="col">Ce qu'on retient</th><th scope="col">Ce qu'on fait autrement</th></tr></thead>
     <tbody>{methodes_html}</tbody>
@@ -384,8 +394,10 @@ footer {{ font-size: 0.85rem; color: var(--texte-att); border-top: 1px solid var
   <ol class="biblio">{biblio_html}</ol>
 </section>
 
-<footer>MinWoo — plateforme d'apprentissage des langues mandé-sud de Côte d'Ivoire. Version lisible par l'application : content/curriculum/programme.json ; format des données : content/schema/modele-de-donnees.schema.json.</footer>
+<footer>MinDéWoo — plateforme d'apprentissage des langues mandé-sud de Côte d'Ivoire. Version lisible par l'application : content/curriculum/programme.json ; format des données : content/schema/modele-de-donnees.schema.json.</footer>
 </main>
+</body>
+</html>
 '''
 
 out = ROOT / "docs" / "referentiel-comite.html"

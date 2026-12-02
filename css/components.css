@@ -76,7 +76,7 @@ a { color: inherit; }
   padding: var(--espace-4) var(--espace-5);
 }
 .marque { font-family: var(--police-titres); font-weight: 700; font-size: 1.3rem; color: var(--texte); }
-.marque .accent { color: var(--braise); }
+.marque .accent { color: var(--braise-texte); }
 
 /* --- Carte « Installer MinDéWoo » (application installable) --- */
 .carte-installer {

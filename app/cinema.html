@@ -4,18 +4,31 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>MinDéWoo — Atelier cinéma</title>
+<meta name="description" content="Atelier cinéma : créer un court film dans la langue, avec ses personnages, ses voix et ses sous-titres.">
+<link rel="canonical" href="https://vehizohjunior.github.io/MinWoo/app/cinema.html">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="MinDéWoo">
+<meta property="og:locale" content="fr_FR">
+<meta property="og:title" content="MinDéWoo — Atelier cinéma">
+<meta property="og:description" content="Atelier cinéma : créer un court film dans la langue, avec ses personnages, ses voix et ses sous-titres.">
+<meta property="og:url" content="https://vehizohjunior.github.io/MinWoo/app/cinema.html">
+<meta property="og:image" content="https://vehizohjunior.github.io/MinWoo/app/icones/partage.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="MinDéWoo : apprendre, documenter et transmettre le yacouba (dan) et le toura">
+<meta name="twitter:card" content="summary_large_image">
 <link rel="manifest" href="manifest.webmanifest">
 <meta name="theme-color" content="#171B2E">
 <link rel="icon" type="image/png" href="icones/favicon-48.png">
 <link rel="apple-touch-icon" href="icones/apple-touch-icon.png">
 <meta name="apple-mobile-web-app-title" content="MinDéWoo">
-<script type="module" src="pwa.js?v=12"></script>
+<script type="module" src="pwa.js?v=13"></script>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,500;9..144,600;9..144,700&family=Noto+Sans:wght@400;500;700&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="../css/tokens.css">
 <link rel="stylesheet" href="../css/patterns.css">
-<link rel="stylesheet" href="../css/components.css?v=12">
+<link rel="stylesheet" href="../css/components.css?v=13">
 <style>
   :focus-visible { outline: 3px solid var(--braise); outline-offset: 2px; }
   .entete { display: flex; align-items: center; gap: var(--espace-3); padding: var(--espace-4) var(--espace-5); max-width: 760px; margin: 0 auto; }
@@ -50,7 +63,7 @@
   .replique { border-left: 4px solid var(--bordure); padding: var(--espace-2) 0 var(--espace-2) var(--espace-3); margin-top: var(--espace-3); }
   .voix-ligne { display: flex; flex-wrap: wrap; gap: var(--espace-2); align-items: center; margin-top: var(--espace-2); font-size: var(--taille-sm); }
   .voix-ligne audio { height: 36px; max-width: 220px; }
-  .bouton-voix { display: inline-flex; align-items: center; gap: 8px; font: inherit; font-size: var(--taille-sm); font-weight: 700; padding: 8px 14px; border-radius: var(--rayon-full); border: 1.5px solid var(--braise); background: var(--surface-elevee); color: var(--braise); cursor: pointer; }
+  .bouton-voix { display: inline-flex; align-items: center; gap: 8px; font: inherit; font-size: var(--taille-sm); font-weight: 700; padding: 8px 14px; border-radius: var(--rayon-full); border: 1.5px solid var(--braise); background: var(--surface-elevee); color: var(--braise-texte); cursor: pointer; }
   .bouton-voix.en-cours { background: var(--braise); color: var(--coton); }
   .bouton-voix::before { content: ''; width: 10px; height: 10px; border-radius: 50%; background: currentColor; }
   .apercu-film { display: block; width: 100%; max-height: 60vh; object-fit: contain; background: var(--encre); border-radius: var(--rayon-md); margin-top: var(--espace-4); }
@@ -58,7 +71,7 @@
   .barre-progres div { height: 100%; width: 0; background: var(--braise); transition: width 0.3s linear; }
   .aide-ia { margin-top: var(--espace-4); border: 1.5px dashed var(--bordure); border-radius: var(--rayon-lg); padding: var(--espace-3) var(--espace-4); }
   .aide-ia[open] { border-style: solid; background: var(--surface); }
-  .aide-ia summary { cursor: pointer; font-weight: 700; color: var(--braise); }
+  .aide-ia summary { cursor: pointer; font-weight: 700; color: var(--braise-texte); }
   .proposition-ia { margin-top: var(--espace-3); padding: var(--espace-4); border-radius: var(--rayon-md); background: var(--surface-elevee); border-left: 4px solid var(--or-parure); font-size: var(--taille-sm); line-height: 1.7; max-height: 420px; overflow-y: auto; }
   .proposition-ia .ia-titre { display: block; margin-top: var(--espace-2); font-family: var(--police-titres); font-size: var(--taille-base); }
   .note { font-size: var(--taille-xs); color: var(--texte-att); margin-top: var(--espace-3); }
@@ -86,8 +99,8 @@
     <label for="resume">L'histoire en quelques mots (en français)</label>
     <textarea id="resume" rows="3" maxlength="600"></textarea>
     <details class="aide-ia">
-      <summary>Besoin d'idées ? Demander un scénario à l'IA (en français)</summary>
-      <p class="aide">L'IA propose des scènes et des répliques <b>en français</b>. Elle n'écrit jamais dans la langue locale :
+      <summary>Besoin d'idées ? Demander un scénario à l'IA (en français)</summary>
+      <p class="aide">L'IA propose des scènes et des répliques <b>en français</b>. Elle n'écrit jamais dans la langue locale :
       ce sont des personnes qui parlent la langue qui diront les répliques.</p>
       <label for="iaPersos">Les personnages (facultatif)</label>
       <input id="iaPersos" maxlength="300" placeholder="ex. : une grand-mère, son petit-fils revenu d'Abidjan">
@@ -108,7 +121,7 @@
 
   <section class="etape" aria-labelledby="t3">
     <h2 id="t3"><span class="num">3</span> Les scènes</h2>
-    <p class="aide">Pour chaque scène : un fond (photo ou décor tissé), puis les répliques. Faites dire chaque réplique par une personne qui parle la langue :
+    <p class="aide">Pour chaque scène : un fond (photo ou décor tissé), puis les répliques. Faites dire chaque réplique par une personne qui parle la langue :
     sa voix est enregistrée ici. Sans voix, la réplique reste à l'écran le temps de la lire.</p>
     <div id="plans"></div>
     <button class="btn btn-secondaire btn-petit" type="button" id="ajouterPlan">+ Scène</button>
@@ -132,9 +145,9 @@
 </main>
 
 <script type="module">
-  import { LANGUES, langueChoisie, esc, noterActivite } from './donnees.js?v=12';
-  import { boite, fabriquerFilm, FORMATS_FILM, DECORS, COULEURS_PERSO, dureeSansVoix } from './studio-film.js?v=12';
-  import { aideEcriture, creerImage, texteLisible, mentionIa } from './ia.js?v=12';
+  import { LANGUES, langueChoisie, esc, noterActivite } from './donnees.js?v=13';
+  import { boite, fabriquerFilm, FORMATS_FILM, DECORS, COULEURS_PERSO, dureeSansVoix } from './studio-film.js?v=13';
+  import { aideEcriture, creerImage, texteLisible, mentionIa } from './ia.js?v=13';
 
   const langue = langueChoisie();
   const L = LANGUES[langue];
@@ -201,16 +214,16 @@
       <div class="plan" data-plan="${p}">
         <div class="plan-tete"><b>Scène ${p + 1}</b>${projet.plans.length > 1 ? `<button class="lien-discret" type="button" data-retirer-plan="${p}">Retirer la scène</button>` : ''}</div>
         <label>Lieu ou moment (s'affiche au début de la scène)</label>
-        <input data-champ="lieu" value="${esc(pl.lieu)}" maxlength="60" placeholder="ex. : Au marché, le matin">
+        <input data-champ="lieu" aria-label="Lieu ou moment de la scène ${p + 1}" value="${esc(pl.lieu)}" maxlength="60" placeholder="ex. : Au marché, le matin">
         <div class="grille-2">
-          <div><label>Décor tissé</label><select data-champ="decor">${Object.entries(DECORS).map(([k, d]) => `<option value="${k}"${k === pl.decor ? ' selected' : ''}>${d.nom}</option>`).join('')}</select></div>
+          <div><label>Décor tissé</label><select data-champ="decor" aria-label="Décor tissé de la scène ${p + 1}">${Object.entries(DECORS).map(([k, d]) => `<option value="${k}"${k === pl.decor ? ' selected' : ''}>${d.nom}</option>`).join('')}</select></div>
           <div><label>Ou une photo</label>
             <div class="rangee" style="margin-top:0"><button class="btn btn-secondaire btn-petit" type="button" data-photo>${pl.photo ? 'Changer la photo' : 'Choisir une photo'}</button>
             ${pl.photo ? '<button class="lien-discret" type="button" data-sans-photo>Retirer</button>' : ''}</div></div>
         </div>
         <label>Ou une image créée par l'IA : décrivez-la</label>
         <div class="rangee" style="margin-top:0">
-          <input data-champ="descriptionImage" value="${esc(pl.descriptionImage || '')}" maxlength="400" placeholder="ex. : un marché animé, le matin" style="flex:1 1 220px">
+          <input data-champ="descriptionImage" aria-label="Description de l'image de la scène ${p + 1}" value="${esc(pl.descriptionImage || '')}" maxlength="400" placeholder="ex. : un marché animé, le matin" style="flex:1 1 220px">
           <button class="btn btn-secondaire btn-petit" type="button" data-image-ia>Créer l'image</button>
         </div>
         <p class="aide" data-etat-ia style="margin:6px 0 0"></p>
@@ -218,13 +231,13 @@
         ${pl.repliques.map((r, k) => `
           <div class="replique" data-rep="${k}" style="border-left-color:var(${(projet.personnages[r.perso] || {}).couleur || '--bordure'})">
             <div class="grille-2">
-              <div><label>Qui parle ?</label><select data-perso>${projet.personnages.map((pe, i) => `<option value="${i}"${i === r.perso ? ' selected' : ''}>${esc(pe.nom || `Personnage ${i + 1}`)}</option>`).join('')}</select></div>
+              <div><label>Qui parle ?</label><select data-perso aria-label="Qui dit la réplique ${k + 1}">${projet.personnages.map((pe, i) => `<option value="${i}"${i === r.perso ? ' selected' : ''}>${esc(pe.nom || `Personnage ${i + 1}`)}</option>`).join('')}</select></div>
               <div></div>
             </div>
             <label>Réplique en ${esc(L.nom.toLowerCase())}</label>
-            <textarea data-champ-rep="texte" rows="2" lang="${L.iso}" spellcheck="false">${esc(r.texte)}</textarea>
+            <textarea data-champ-rep="texte" aria-label="Réplique ${k + 1} en ${esc(L.nom.toLowerCase())}" rows="2" lang="${L.iso}" spellcheck="false">${esc(r.texte)}</textarea>
             <label>Sous-titre en français</label>
-            <textarea data-champ-rep="traduction" rows="2">${esc(r.traduction)}</textarea>
+            <textarea data-champ-rep="traduction" aria-label="Sous-titre en français de la réplique ${k + 1}" rows="2">${esc(r.traduction)}</textarea>
             <div class="voix-ligne">
               ${peutEnregistrer ? `<button class="bouton-voix" type="button" data-enregistrer>${r.voix ? 'Réenregistrer la voix' : 'Enregistrer la voix'}</button>` : ''}
               ${r.voix ? `<audio controls data-ecoute="${r.id}"></audio><button class="lien-discret" type="button" data-sans-voix>Effacer la voix</button>` : '<span class="aide" style="margin:0">Pas encore de voix</span>'}

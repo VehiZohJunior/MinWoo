@@ -4,18 +4,31 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>MinDéWoo — Atelier musique</title>
+<meta name="description" content="Atelier musique : écrire et chanter dans la langue, avec un rythme, puis fabriquer un clip vidéo à partager.">
+<link rel="canonical" href="https://vehizohjunior.github.io/MinWoo/app/musique.html">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="MinDéWoo">
+<meta property="og:locale" content="fr_FR">
+<meta property="og:title" content="MinDéWoo — Atelier musique">
+<meta property="og:description" content="Atelier musique : écrire et chanter dans la langue, avec un rythme, puis fabriquer un clip vidéo à partager.">
+<meta property="og:url" content="https://vehizohjunior.github.io/MinWoo/app/musique.html">
+<meta property="og:image" content="https://vehizohjunior.github.io/MinWoo/app/icones/partage.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="MinDéWoo : apprendre, documenter et transmettre le yacouba (dan) et le toura">
+<meta name="twitter:card" content="summary_large_image">
 <link rel="manifest" href="manifest.webmanifest">
 <meta name="theme-color" content="#171B2E">
 <link rel="icon" type="image/png" href="icones/favicon-48.png">
 <link rel="apple-touch-icon" href="icones/apple-touch-icon.png">
 <meta name="apple-mobile-web-app-title" content="MinDéWoo">
-<script type="module" src="pwa.js?v=12"></script>
+<script type="module" src="pwa.js?v=13"></script>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,500;9..144,600;9..144,700&family=Noto+Sans:wght@400;500;700&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="../css/tokens.css">
 <link rel="stylesheet" href="../css/patterns.css">
-<link rel="stylesheet" href="../css/components.css?v=12">
+<link rel="stylesheet" href="../css/components.css?v=13">
 <style>
   :focus-visible { outline: 3px solid var(--braise); outline-offset: 2px; }
   .entete { display: flex; align-items: center; gap: var(--espace-3); padding: var(--espace-4) var(--espace-5); max-width: 720px; margin: 0 auto; }
@@ -41,7 +54,7 @@
   .mots button:hover { border-color: var(--braise); }
   .aide-ia { margin-top: var(--espace-4); border: 1.5px dashed var(--bordure); border-radius: var(--rayon-lg); padding: var(--espace-3) var(--espace-4); }
   .aide-ia[open] { border-style: solid; background: var(--surface); }
-  .aide-ia summary { cursor: pointer; font-weight: 700; color: var(--braise); }
+  .aide-ia summary { cursor: pointer; font-weight: 700; color: var(--braise-texte); }
   .proposition-ia { margin-top: var(--espace-3); padding: var(--espace-4); border-radius: var(--rayon-md); background: var(--surface-elevee); border-left: 4px solid var(--or-parure); font-size: var(--taille-sm); line-height: 1.7; max-height: 360px; overflow-y: auto; }
   .proposition-ia .ia-titre { display: block; margin-top: var(--espace-2); font-family: var(--police-titres); font-size: var(--taille-base); }
   .vignettes-ia { display: grid; grid-template-columns: repeat(auto-fill, minmax(90px, 1fr)); gap: var(--espace-2); margin-top: var(--espace-3); }
@@ -54,7 +67,7 @@
 
   .choix-rythme { display: grid; grid-template-columns: repeat(auto-fill, minmax(140px, 1fr)); gap: var(--espace-2); }
   .choix-rythme button { font: inherit; padding: var(--espace-3); border-radius: var(--rayon-md); border: 2px solid var(--bordure); background: var(--surface); color: var(--texte); cursor: pointer; font-weight: 500; }
-  .choix-rythme button[aria-pressed="true"] { border-color: var(--braise); background: var(--surface-elevee); color: var(--braise); }
+  .choix-rythme button[aria-pressed="true"] { border-color: var(--braise); background: var(--surface-elevee); color: var(--braise-texte); }
   .tempo { display: flex; align-items: center; gap: var(--espace-3); }
   .tempo output { font-family: var(--police-titres); font-weight: 700; font-size: var(--taille-lg); min-width: 4.5em; text-align: right; }
   .rangee { display: flex; flex-wrap: wrap; gap: var(--espace-3); margin-top: var(--espace-4); }
@@ -93,7 +106,7 @@
 
 <main class="scene">
   <h1 id="titre">Créer une chanson</h1>
-  <p class="chapeau">Écrivez vos paroles, choisissez un rythme, puis chantez : MinDéWoo assemble votre chanson.
+  <p class="chapeau">Écrivez vos paroles, choisissez un rythme, puis chantez : MinDéWoo assemble votre chanson.
   Tout se passe sur votre téléphone, gratuitement. Rien n'est envoyé.</p>
 
   <section class="etape" aria-labelledby="t1">
@@ -109,10 +122,10 @@
     </div>
     <div id="motsValides"></div>
     <details class="aide-ia">
-      <summary>Besoin d'idées ? Demander de l'aide à l'IA (en français)</summary>
-      <p class="aide">L'IA propose un texte <b>en français</b> : titre, couplets, refrain. Elle n'écrit jamais dans la langue locale :
+      <summary>Besoin d'idées ? Demander de l'aide à l'IA (en français)</summary>
+      <p class="aide">L'IA propose un texte <b>en français</b> : titre, couplets, refrain. Elle n'écrit jamais dans la langue locale :
       c'est une personne qui parle la langue qui fera la version chantée.</p>
-      <label for="iaTheme">De quoi parle la chanson ?</label>
+      <label for="iaTheme">De quoi parle la chanson ?</label>
       <input id="iaTheme" maxlength="300" placeholder="ex. : le retour au village après des années en ville">
       <div class="grille-2">
         <div><label for="iaAmbiance">Ambiance</label><input id="iaAmbiance" maxlength="120" placeholder="ex. : douce, joyeuse, nostalgique"></div>
@@ -122,7 +135,7 @@
       <p class="aide" id="iaEtat" aria-live="polite"></p>
       <div class="proposition-ia" id="iaResultat" hidden></div>
       <div class="rangee" id="iaActions" hidden>
-        <button class="btn btn-primaire" type="button" id="iaUtiliser">Mettre ce texte dans « Traduction en français »</button>
+        <button class="btn btn-primaire" type="button" id="iaUtiliser">Mettre ce texte dans « Traduction en français »</button>
       </div>
     </details>
   </section>
@@ -140,13 +153,13 @@
 
   <section class="etape" aria-labelledby="t3">
     <h2 id="t3"><span class="num">3</span> Le chant</h2>
-    <div class="ecouteurs"><span aria-hidden="true">🎧</span><span><b>Avec des écouteurs, c'est mieux</b> : vous entendez le rythme, et le micro n'enregistre que votre voix.</span></div>
+    <div class="ecouteurs"><span aria-hidden="true">🎧</span><span><b>Avec des écouteurs, c'est mieux</b> : vous entendez le rythme, et le micro n'enregistre que votre voix.</span></div>
     <div class="studio">
       <div class="prompteur" id="prompteur" aria-live="off"></div>
       <div class="commandes-studio">
         <button class="bouton-rec" id="rec" type="button" aria-label="Commencer l'enregistrement"><span></span></button>
         <span class="temps" id="temps">0:00</span>
-        <span class="etat-studio" id="etatStudio">Touchez le bouton : 4 coups de cloche, puis chantez.</span>
+        <span class="etat-studio" id="etatStudio">Touchez le bouton : 4 coups de cloche, puis chantez.</span>
       </div>
       <div class="volumes">
         <div><label for="volRythme">Volume du rythme</label><input id="volRythme" type="range" min="0" max="1" step="0.05" value="0.6"></div>
@@ -165,7 +178,7 @@
 
   <section class="etape" aria-labelledby="t4">
     <h2 id="t4"><span class="num">4</span> Le clip</h2>
-    <p class="aide">Une vidéo avec vos paroles qui défilent sur votre chanson. Elle est fabriquée sur votre téléphone : gardez l'écran allumé pendant la fabrication.</p>
+    <p class="aide">Une vidéo avec vos paroles qui défilent sur votre chanson. Elle est fabriquée sur votre téléphone : gardez l'écran allumé pendant la fabrication.</p>
     <div id="clipIndisponible" class="ecouteurs" hidden><span>Ce navigateur ne sait pas fabriquer de vidéo. Utilisez Chrome ou Firefox récents.</span></div>
     <div id="clipOutils">
       <label for="sourceSon">La chanson</label>
@@ -201,7 +214,7 @@
         <button class="btn btn-secondaire" type="button" id="repartir" hidden>Répartir automatiquement</button>
       </div>
       <div class="studio" id="zoneCalage" hidden>
-        <p class="etat-studio" style="margin:0 0 var(--espace-2)">Touchez « Ligne suivante » au moment où chaque ligne commence.</p>
+        <p class="etat-studio" style="margin:0 0 var(--espace-2)">Touchez « Ligne suivante » au moment où chaque ligne commence.</p>
         <div class="prompteur" id="ligneCalage" style="min-height:80px"></div>
         <button class="btn btn-primaire" type="button" id="ligneSuivante" style="width:100%">Ligne suivante</button>
       </div>
@@ -223,10 +236,10 @@
 </main>
 
 <script type="module">
-  import { LANGUES, langueChoisie, lexique, esc, noterActivite } from './donnees.js?v=12';
-  import { RYTHMES, NOTES, creerAccompagnement } from './studio-rythme.js?v=12';
-  import { FORMATS, clipPossible, fabriquerClip } from './studio-clip.js?v=12';
-  import { aideEcriture, creerImage, texteLisible, mentionIa } from './ia.js?v=12';
+  import { LANGUES, langueChoisie, lexique, esc, noterActivite } from './donnees.js?v=13';
+  import { RYTHMES, NOTES, creerAccompagnement } from './studio-rythme.js?v=13';
+  import { FORMATS, clipPossible, fabriquerClip } from './studio-clip.js?v=13';
+  import { aideEcriture, creerImage, texteLisible, mentionIa } from './ia.js?v=13';
 
   const langue = langueChoisie();
   const L = LANGUES[langue];

@@ -4,19 +4,32 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>MinDéWoo — Carte linguistique</title>
+<meta name="description" content="Carte linguistique : les villages, villes et quartiers de la diaspora où l&#x27;on parle la langue, chaque lieu validé avec sa source.">
+<link rel="canonical" href="https://vehizohjunior.github.io/MinWoo/app/carte.html">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="MinDéWoo">
+<meta property="og:locale" content="fr_FR">
+<meta property="og:title" content="MinDéWoo — Carte linguistique">
+<meta property="og:description" content="Carte linguistique : les villages, villes et quartiers de la diaspora où l&#x27;on parle la langue, chaque lieu validé avec sa source.">
+<meta property="og:url" content="https://vehizohjunior.github.io/MinWoo/app/carte.html">
+<meta property="og:image" content="https://vehizohjunior.github.io/MinWoo/app/icones/partage.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="MinDéWoo : apprendre, documenter et transmettre le yacouba (dan) et le toura">
+<meta name="twitter:card" content="summary_large_image">
 <link rel="manifest" href="manifest.webmanifest">
 <meta name="theme-color" content="#171B2E">
 <link rel="icon" type="image/png" href="icones/favicon-48.png">
 <link rel="apple-touch-icon" href="icones/apple-touch-icon.png">
 <meta name="apple-mobile-web-app-title" content="MinDéWoo">
-<script type="module" src="pwa.js?v=12"></script>
+<script type="module" src="pwa.js?v=13"></script>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,500;9..144,600;9..144,700&family=Noto+Sans:wght@400;500;700&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/leaflet/1.9.4/leaflet.min.css">
 <link rel="stylesheet" href="../css/tokens.css">
 <link rel="stylesheet" href="../css/patterns.css">
-<link rel="stylesheet" href="../css/components.css?v=12">
+<link rel="stylesheet" href="../css/components.css?v=13">
 <style>
   :focus-visible { outline: 3px solid var(--braise); outline-offset: 2px; }
   .entete { display: flex; align-items: center; gap: var(--espace-3); padding: var(--espace-4) var(--espace-5); max-width: 960px; margin: 0 auto; }
@@ -52,7 +65,7 @@
 </div>
 
 <main class="scene">
-  <h1 id="titre">Où parle-t-on la langue ?</h1>
+  <h1 id="titre">Où parle-t-on la langue ?</h1>
   <p class="chapeau" id="chapeau"></p>
   <div id="carte" role="region" aria-label="Carte interactive"></div>
   <div class="legende">
@@ -68,7 +81,7 @@
 
 <script src="https://cdnjs.cloudflare.com/ajax/libs/leaflet/1.9.4/leaflet.min.js"></script>
 <script type="module">
-  import { LANGUES, langueChoisie, contenu, programme, esc } from './donnees.js?v=12';
+  import { LANGUES, langueChoisie, contenu, programme, esc } from './donnees.js?v=13';
 
   const NATURES = { region: 'Région', departement: 'Département', 'chef-lieu': 'Chef-lieu', ville: 'Ville', 'sous-prefecture': 'Sous-préfecture', village: 'Village', quartier: 'Quartier (diaspora)' };
   const langue = langueChoisie();

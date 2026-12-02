@@ -138,6 +138,8 @@ PAGE = f'''<!DOCTYPE html>
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <meta name="robots" content="noindex">
 <title>MinDéWoo — Fiche de recherche</title>
+<meta name="description" content="Fiche de recherche de MinDéWoo : toutes les données scientifiques à recueillir pour le yacouba (dan) et le toura, et les décisions du comité.">
+<link rel="icon" type="image/png" href="../app/icones/favicon-48.png">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,600;9..144,700&family=Noto+Sans:wght@400;500;700&display=swap" rel="stylesheet">
@@ -158,6 +160,7 @@ PAGE = f'''<!DOCTYPE html>
   ul.cases li {{ display: flex; gap: 10px; align-items: flex-start; padding: 5px 0; break-inside: avoid; }}
   .case {{ width: 15px; height: 15px; border: 1.5px solid var(--texte-att); border-radius: 3px; flex-shrink: 0; margin-top: 4px; display: inline-block; vertical-align: -2px; }}
   table {{ width: 100%; border-collapse: collapse; font-size: var(--taille-sm); }}
+  .defile {{ overflow-x: auto; max-width: 100%; }}
   th, td {{ text-align: left; padding: 8px; border-bottom: 1px solid var(--bordure); vertical-align: top; }}
   th {{ font-size: var(--taille-xs); text-transform: uppercase; letter-spacing: 0.05em; color: var(--texte-att); }}
   .unite {{ border: 1px solid var(--bordure); border-radius: var(--rayon-md); padding: var(--espace-3) var(--espace-4); margin: var(--espace-3) 0; background: var(--surface-elevee); break-inside: avoid; }}
@@ -203,9 +206,9 @@ PAGE = f'''<!DOCTYPE html>
   <ul class="cases">{"".join(case(t, d) for t, d in DECISIONS)}</ul>
 
   <h2 id="lancement">2. Objectifs pour le lancement</h2>
-  <table><thead><tr><th></th><th>Objectif</th><th>Contenu</th><th>Remarque</th></tr></thead><tbody>
+  <div class="defile"><table><thead><tr><th></th><th>Objectif</th><th>Contenu</th><th>Remarque</th></tr></thead><tbody>
   {"".join(f'<tr><td><span class="case"></span></td><td><b>{e(a)}</b></td><td>{e(b)}</td><td>{e(c)}</td></tr>' for a, b, c in LANCEMENT)}
-  </tbody></table>
+  </tbody></table></div>
 
   <h2 id="langues">3. Ce que disent les sources (à vérifier et documenter)</h2>
   <p class="chapeau">Faits déjà cités dans MinDéWoo d'après les publications. Chacun doit être confirmé par le comité et illustré par des fiches enregistrées.</p>
@@ -236,7 +239,7 @@ PAGE = f'''<!DOCTYPE html>
   <ul class="cases">{"".join(case(v) for v in VOIX)}</ul>
 
   <h2 id="saisie">10. Où saisir chaque donnée</h2>
-  <table><thead><tr><th>Donnée</th><th>Dans la console</th><th>Apparaît sur le site</th></tr></thead><tbody>
+  <div class="defile"><table><thead><tr><th>Donnée</th><th>Dans la console</th><th>Apparaît sur le site</th></tr></thead><tbody>
     <tr><td>Mot, sens, exemples, voix</td><td>Entrée lexicale</td><td>Lexique, parcours, exercices, révision</td></tr>
     <tr><td>Son, ton, paires minimales</td><td>Fiche phonologique</td><td>Unités « Sons et tons » (bande 0)</td></tr>
     <tr><td>Règle de grammaire ou d'orthographe</td><td>Point de grammaire</td><td>Unités du programme</td></tr>
@@ -244,7 +247,7 @@ PAGE = f'''<!DOCTYPE html>
     <tr><td>Conte, proverbe, chant, récit</td><td>Texte oral</td><td>Unités « Parole et récit »</td></tr>
     <tr><td>Histoire de la langue, du peuple, d'une ville</td><td>Récit historique</td><td>Page Histoire</td></tr>
     <tr><td>Village, ville, zone</td><td>Lieu</td><td>Carte linguistique</td></tr>
-  </tbody></table>
+  </tbody></table></div>
 
   <h2 id="biblio">11. Ouvrages à consulter</h2>
   <ul class="cases">{biblio()}</ul>

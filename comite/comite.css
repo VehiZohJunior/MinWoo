@@ -49,7 +49,7 @@ main:focus { outline: none; }
 .discret { color: var(--texte-att); font-weight: 400; font-size: var(--taille-sm); }
 .vide, .chargement { color: var(--texte-att); padding: var(--espace-5) 0; }
 .retour { display: inline-block; margin-bottom: var(--espace-4); color: var(--texte-att); text-decoration: none; font-weight: 500; }
-.retour:hover { color: var(--braise); }
+.retour:hover { color: var(--braise-texte); }
 .compteur { color: var(--texte-att); font-size: var(--taille-sm); }
 .grand-chiffre { font-family: var(--police-titres); font-size: var(--taille-3xl); font-weight: 700; margin: 0; line-height: 1; }
 
@@ -81,7 +81,7 @@ legend { font-family: var(--police-titres); font-weight: 600; padding: 0 8px; }
 .btn-danger:hover { filter: brightness(0.92); }
 .btn:disabled { opacity: 0.45; cursor: not-allowed; transform: none; }
 .lien-discret { background: none; border: none; padding: 8px 0; font: inherit; font-size: var(--taille-sm); color: var(--texte-att); text-decoration: underline; cursor: pointer; }
-.lien-discret:hover { color: var(--braise); }
+.lien-discret:hover { color: var(--braise-texte); }
 .lien-discret.danger:hover { color: var(--corail-alerte); }
 .rangee-boutons { display: flex; flex-wrap: wrap; gap: var(--espace-3); align-items: center; margin-top: var(--espace-4); }
 .carte-formulaire { background: var(--surface); border-radius: var(--rayon-lg); padding: var(--espace-5); box-shadow: var(--ombre-sm); margin-bottom: var(--espace-4); }
@@ -187,7 +187,7 @@ legend { font-family: var(--police-titres); font-weight: 600; padding: 0 8px; }
 
 .enregistreur { margin-top: var(--espace-4); border: 1.5px dashed var(--bordure); border-radius: var(--rayon-lg); padding: var(--espace-3) var(--espace-4); }
 .enregistreur[open] { border-style: solid; background: var(--surface); }
-.enregistreur summary { cursor: pointer; font-weight: 700; color: var(--braise); padding: 6px 0; }
+.enregistreur summary { cursor: pointer; font-weight: 700; color: var(--braise-texte); padding: 6px 0; }
 .enregistreur fieldset { background: var(--surface-elevee); margin-top: var(--espace-3); }
 .studio { background: var(--encre); color: var(--coton); border-radius: var(--rayon-lg); padding: var(--espace-4); }
 .onde { display: block; width: 100%; height: 80px; color: var(--or-parure); background: var(--indigo-tisse); border-radius: var(--rayon-md); }

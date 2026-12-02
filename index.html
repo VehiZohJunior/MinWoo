@@ -5,6 +5,20 @@
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>MinDéWoo — Apprendre et préserver le yacouba et le toura</title>
 <meta name="description" content="MinDéWoo : apprendre, documenter et transmettre les langues mandé-sud de Côte d'Ivoire (yacouba/dan, toura, puis gouro). Mots enregistrés par des locuteurs natifs et validés par un comité scientifique.">
+<link rel="icon" type="image/png" href="app/icones/favicon-48.png">
+<link rel="apple-touch-icon" href="app/icones/apple-touch-icon.png">
+<link rel="canonical" href="https://vehizohjunior.github.io/MinWoo/">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="MinDéWoo">
+<meta property="og:locale" content="fr_FR">
+<meta property="og:title" content="MinDéWoo — Apprendre et préserver le yacouba et le toura">
+<meta property="og:description" content="MinDéWoo : apprendre, documenter et transmettre les langues mandé-sud de Côte d&#x27;Ivoire (yacouba/dan, toura, puis gouro). Mots enregistrés par des locuteurs natifs et validés par un comité scientifique.">
+<meta property="og:url" content="https://vehizohjunior.github.io/MinWoo/">
+<meta property="og:image" content="https://vehizohjunior.github.io/MinWoo/app/icones/partage.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="MinDéWoo : apprendre, documenter et transmettre le yacouba (dan) et le toura">
+<meta name="twitter:card" content="summary_large_image">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,500;9..144,600;9..144,700&family=Noto+Sans:wght@400;500;700&display=swap" rel="stylesheet">
@@ -37,7 +51,7 @@
   @media (min-width: 900px) { .heros { grid-template-columns: 1.15fr 0.85fr; } }
   .surtitre { font-size: var(--taille-xs); font-weight: 700; letter-spacing: 0.1em; text-transform: uppercase; color: var(--texte-att); margin: 0 0 var(--espace-3); }
   .heros h1 { font-size: clamp(2.2rem, 5.4vw, 3.6rem); line-height: 1.05; margin: 0 0 var(--espace-4); font-weight: 600; }
-  .heros h1 em { font-style: italic; color: var(--braise); }
+  .heros h1 em { font-style: italic; color: var(--braise-texte); }
   .heros .accroche { font-size: var(--taille-lg); color: var(--texte-att); max-width: 52ch; margin: 0 0 var(--espace-5); }
   .actions { display: flex; flex-wrap: wrap; gap: var(--espace-3); }
 
@@ -71,7 +85,7 @@
   .langue h3 small { font-size: var(--taille-base); color: var(--texte-att); font-weight: 500; }
   .langue p { margin: 0; color: var(--texte-att); font-size: var(--taille-sm); }
   .langue .source { font-size: var(--taille-xs); }
-  .langue .etat { margin-top: auto; padding-top: var(--espace-3); font-size: var(--taille-xs); font-weight: 700; letter-spacing: 0.05em; text-transform: uppercase; color: var(--braise); }
+  .langue .etat { margin-top: auto; padding-top: var(--espace-3); font-size: var(--taille-xs); font-weight: 700; letter-spacing: 0.05em; text-transform: uppercase; color: var(--braise-texte); }
   .langue.venir { opacity: 0.6; border-style: dashed; }
   .langue.venir .etat { color: var(--texte-att); }
   .motif-yacouba { background: repeating-linear-gradient(115deg, var(--encre) 0 16px, var(--coton) 16px 20px, var(--braise) 20px 30px, var(--coton) 30px 34px, var(--encre) 34px 54px, var(--coton) 54px 58px); }
@@ -80,12 +94,12 @@
 
   .bandes { list-style: none; padding: 0; margin: 0; display: grid; gap: 2px; border-radius: var(--rayon-lg); overflow: hidden; }
   .bandes li { display: grid; grid-template-columns: 48px 1fr auto; gap: var(--espace-4); align-items: center; padding: var(--espace-4) var(--espace-5); background: var(--surface); }
-  .bandes .num { font-family: var(--police-titres); font-size: var(--taille-2xl); font-weight: 700; color: var(--braise); }
+  .bandes .num { font-family: var(--police-titres); font-size: var(--taille-2xl); font-weight: 700; color: var(--braise-texte); }
   .bandes b { font-family: var(--police-titres); font-size: var(--taille-lg); display: block; }
   .bandes span { color: var(--texte-att); font-size: var(--taille-sm); }
   .bandes .cecr { font-size: var(--taille-xs); font-weight: 700; letter-spacing: 0.06em; color: var(--texte-att); white-space: nowrap; }
   @media (max-width: 560px) { .bandes li { grid-template-columns: 34px 1fr; } .bandes .cecr { grid-column: 2; } }
-  .lien-fleche { display: inline-block; margin-top: var(--espace-4); color: var(--braise); font-weight: 700; text-decoration: none; }
+  .lien-fleche { display: inline-block; margin-top: var(--espace-4); color: var(--braise-texte); font-weight: 700; text-decoration: none; }
   .lien-fleche:hover { text-decoration: underline; }
 
   .etapes { display: grid; gap: var(--espace-4); grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); counter-reset: etape; }
@@ -115,7 +129,7 @@
   .pied p { margin: 0; }
   .pied nav { display: flex; flex-wrap: wrap; gap: var(--espace-4); }
   .pied a { color: var(--texte-att); }
-  .pied a:hover { color: var(--braise); }
+  .pied a:hover { color: var(--braise-texte); }
 </style>
 </head>
 <body>
@@ -128,6 +142,7 @@
       <a href="#langues">Langues</a>
       <a href="#programme">Programme</a>
       <a href="#recherche">Chercheurs</a>
+      <a href="fondements.html">Fondements</a>
       <a href="#contribuer">Contribuer</a>
       <a class="btn btn-primaire" href="app/">Commencer</a>
     </nav>
@@ -141,7 +156,7 @@
       <p class="surtitre">Langues mandé-sud · Côte d'Ivoire</p>
       <h1>Apprendre, transmettre et <em>préserver</em> le yacouba et le toura</h1>
       <p class="accroche">Une application pour apprendre pas à pas, avec la voix de locuteurs natifs, et une ressource sérieuse
-      pour les chercheurs : chaque mot est vérifié par un comité scientifique avant d'être publié.</p>
+      pour les chercheurs : chaque mot est vérifié par un comité scientifique avant d'être publié.</p>
       <div class="actions">
         <a class="btn btn-primaire" href="app/">Commencer à apprendre</a>
         <a class="btn btn-secondaire" href="app/lexique.html">Écouter le lexique</a>
@@ -181,7 +196,7 @@
           <div class="motif motif-toura" aria-hidden="true"></div>
           <div class="corps">
             <h3>Toura</h3>
-            <p>Département de Biankouma, zone montagneuse au nord-est de Man ; diaspora à Abidjan et Yamoussoukro.</p>
+            <p>Département de Biankouma, zone montagneuse au nord-est de Man ; diaspora à Abidjan et Yamoussoukro.</p>
             <p class="source">Environ 60 000 locuteurs (Idiatov 2005).</p>
             <span class="etat" data-langue="toura">Corpus en cours de collecte</span>
           </div>
@@ -203,12 +218,12 @@
       <div class="tete-section">
         <p class="surtitre">Le pagne de la langue</p>
         <h2>Six bandes, de la première écoute à la transmission</h2>
-        <p>Un programme de 54 unités aligné sur le Cadre européen commun de référence pour les langues (CECR) :
+        <p>Un programme de 54 unités aligné sur le Cadre européen commun de référence pour les langues (CECR) :
         écouter, parler, lire et écrire, mais aussi les tons, la grammaire et la culture.</p>
       </div>
       <ol class="bandes">
         <li><span class="num">0</span><div><b>Ouvrir l'oreille</b><span>Entendre les tons, les voyelles et les consonnes, et les premières paroles d'accueil</span></div><span class="cecr">PRÉ-A1</span></li>
-        <li><span class="num">1</span><div><b>Premiers pas</b><span>Nommer les personnes, le corps, les choses ; premières phrases</span></div><span class="cecr">A1</span></li>
+        <li><span class="num">1</span><div><b>Premiers pas</b><span>Nommer les personnes, le corps, les choses ; premières phrases</span></div><span class="cecr">A1</span></li>
         <li><span class="num">2</span><div><b>Dans la cour</b><span>Parler de sa vie quotidienne, au passé, au présent et au futur</span></div><span class="cecr">A2</span></li>
         <li><span class="num">3</span><div><b>Raconter</b><span>Phrases complexes, récit d'un conte, s'adapter à son interlocuteur</span></div><span class="cecr">B1</span></li>
         <li><span class="num">4</span><div><b>La parole des anciens</b><span>Parole imagée et parole publique</span></div><span class="cecr">B2</span></li>
@@ -223,10 +238,10 @@
       <div class="tete-section">
         <p class="surtitre">La règle du comité</p>
         <h2>Comment un mot arrive dans MinDéWoo</h2>
-        <p>Aucun mot n'est inventé ni deviné : tout part d'un locuteur, et tout est vérifié deux fois.</p>
+        <p>Aucun mot n'est inventé ni deviné : tout part d'un locuteur, et tout est vérifié deux fois.</p>
       </div>
       <div class="etapes">
-        <div class="etape"><h3>Recueil</h3><p>Un membre du comité note le mot : sa forme, ses tons, sa prononciation, ses sens, et cite sa source.</p></div>
+        <div class="etape"><h3>Recueil</h3><p>Un membre du comité note le mot : sa forme, ses tons, sa prononciation, ses sens, et cite sa source.</p></div>
         <div class="etape"><h3>Voix</h3><p>Un locuteur natif l'enregistre après avoir donné son accord pour une diffusion publique.</p></div>
         <div class="etape"><h3>Visa</h3><p>Un second membre, qui n'en est pas l'auteur, vérifie tout. Sans ce visa, rien n'est publié.</p></div>
       </div>
@@ -248,8 +263,8 @@
         <div class="point"><h3>Données structurées</h3><p>Modèle de données publié (<a href="content/schema/modele-de-donnees.schema.json">schéma JSON</a>) et <a href="docs/referentiel-comite.html">référentiel du comité</a>.</p></div>
         <div class="point"><h3>Collaboration</h3><p>Nous cherchons des partenariats avec des chercheurs et des laboratoires spécialistes des langues mandé.</p></div>
       </div>
-      <p class="sources">Sources citées : Vydrin (2021) pour le dan ; Bearth (1968, 1971) et Idiatov (2005) pour le toura. Bibliographie complète dans l'espace chercheurs.</p>
-      <p style="margin-top:var(--espace-5)"><a class="btn btn-primaire" href="chercheurs.html">Espace chercheurs : données, citation, méthode</a> <a class="btn btn-secondaire" href="fondements.html">Fondements scientifiques</a></p>
+      <p class="sources">Sources citées : Vydrin (2021) pour le dan ; Bearth (1968, 1971) et Idiatov (2005) pour le toura. Bibliographie complète dans l'espace chercheurs.</p>
+      <p style="margin-top:var(--espace-5)"><a class="btn btn-primaire" href="chercheurs.html">Espace chercheurs : données, citation, méthode</a> <a class="btn btn-secondaire" href="fondements.html">Fondements scientifiques</a></p>
     </div>
   </section>
 
@@ -258,8 +273,8 @@
       <div class="carte-contribuer">
         <div class="motif-tisse" aria-hidden="true"></div>
         <p class="surtitre">Contribuer</p>
-        <h2>Vous parlez le yacouba ou le toura ?</h2>
-        <p>Votre voix peut aider d'autres personnes à apprendre leur langue. Un mot, une phrase, un proverbe, un conte :
+        <h2>Vous parlez le yacouba ou le toura ?</h2>
+        <p>Votre voix peut aider d'autres personnes à apprendre leur langue. Un mot, une phrase, un proverbe, un conte :
         chaque enregistrement compte, et vous êtes cité comme vous le souhaitez.</p>
         <a class="btn btn-primaire" href="mailto:zohjunior@gmail.com?subject=Contribuer%20%C3%A0%20MinD%C3%A9Woo">Je veux contribuer</a>
       </div>
@@ -269,7 +284,7 @@
 
 <footer>
   <div class="conteneur pied">
-    <p><strong>MinDé<span style="color:var(--braise)">Woo</span></strong> — langues mandé-sud de Côte d'Ivoire</p>
+    <p><strong>MinDé<span style="color: var(--braise-texte)">Woo</span></strong> — langues mandé-sud de Côte d'Ivoire</p>
     <nav aria-label="Liens du pied de page">
       <a href="app/">Application</a>
       <a href="app/lexique.html">Lexique</a>

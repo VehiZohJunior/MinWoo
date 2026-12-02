@@ -5,18 +5,30 @@
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>MinDéWoo — Lexique validé</title>
 <meta name="description" content="Lexique du yacouba (dan) et du toura validé par le comité scientifique de MinDéWoo : formes, tons, sens, exemples et voix de locuteurs natifs.">
+<link rel="canonical" href="https://vehizohjunior.github.io/MinWoo/app/lexique.html">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="MinDéWoo">
+<meta property="og:locale" content="fr_FR">
+<meta property="og:title" content="MinDéWoo — Lexique validé">
+<meta property="og:description" content="Lexique du yacouba (dan) et du toura validé par le comité scientifique de MinDéWoo : formes, tons, sens, exemples et voix de locuteurs natifs.">
+<meta property="og:url" content="https://vehizohjunior.github.io/MinWoo/app/lexique.html">
+<meta property="og:image" content="https://vehizohjunior.github.io/MinWoo/app/icones/partage.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="MinDéWoo : apprendre, documenter et transmettre le yacouba (dan) et le toura">
+<meta name="twitter:card" content="summary_large_image">
 <link rel="manifest" href="manifest.webmanifest">
 <meta name="theme-color" content="#171B2E">
 <link rel="icon" type="image/png" href="icones/favicon-48.png">
 <link rel="apple-touch-icon" href="icones/apple-touch-icon.png">
 <meta name="apple-mobile-web-app-title" content="MinDéWoo">
-<script type="module" src="pwa.js?v=12"></script>
+<script type="module" src="pwa.js?v=13"></script>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,500;9..144,600;9..144,700&family=Noto+Sans:wght@400;500;700&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="../css/tokens.css">
 <link rel="stylesheet" href="../css/patterns.css">
-<link rel="stylesheet" href="../css/components.css?v=12">
+<link rel="stylesheet" href="../css/components.css?v=13">
 <style>
   .entete-lexique { display: flex; align-items: center; gap: var(--espace-3); padding: var(--espace-4) var(--espace-5); max-width: 760px; margin: 0 auto; }
   .retour { font-size: 1.3rem; color: var(--texte-att); text-decoration: none; line-height: 1; }
@@ -90,15 +102,15 @@
   <section class="methode">
     <h2>Comment un mot arrive ici</h2>
     <ol>
-      <li><b>Recueil</b> : un membre du comité note le mot (forme, tons, prononciation, sens) et cite sa source.</li>
-      <li><b>Voix</b> : un locuteur natif l'enregistre, après avoir donné son accord pour une diffusion publique. Il est cité sous le nom qu'il a choisi.</li>
-      <li><b>Visa</b> : un second membre, qui n'est pas l'auteur de la fiche et qui travaille sur cette langue, vérifie tout avant la publication.</li>
+      <li><b>Recueil</b> : un membre du comité note le mot (forme, tons, prononciation, sens) et cite sa source.</li>
+      <li><b>Voix</b> : un locuteur natif l'enregistre, après avoir donné son accord pour une diffusion publique. Il est cité sous le nom qu'il a choisi.</li>
+      <li><b>Visa</b> : un second membre, qui n'est pas l'auteur de la fiche et qui travaille sur cette langue, vérifie tout avant la publication.</li>
     </ol>
   </section>
 </main>
 
 <script type="module">
-  import { LANGUES, langueChoisie, lexique, urlVoix, esc } from './donnees.js?v=12';
+  import { LANGUES, langueChoisie, lexique, urlVoix, esc } from './donnees.js?v=13';
 
   const CATEGORIES = {
     nom: 'nom', 'nom-relationnel': 'nom relationnel', 'nom-locatif': 'nom locatif', verbe: 'verbe', adjectif: 'adjectif',

@@ -1,10 +1,18 @@
-<title>Référentiel MinWoo</title>
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="robots" content="noindex">
+<title>MinDéWoo — Référentiel du comité scientifique</title>
+<meta name="description" content="Référentiel pédagogique et linguistique de MinDéWoo pour le comité scientifique : structure du programme, données publiées sur le yacouba (dan) et le toura, décisions à prendre, bibliographie.">
+<link rel="icon" type="image/png" href="../app/icones/favicon-48.png">
 <meta name="claude:viewport-fit-sides" content="cover">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,500;9..144,600;9..144,700&family=Noto+Sans:ital,wght@0,400;0,500;0,700;1,400&display=swap">
 <style>
-/* Mise en page : une colonne de lecture large, bandes tissées comme repères ; tokens repris du système de design MinWoo */
+/* Mise en page : une colonne de lecture large, bandes tissées comme repères ; tokens repris du système de design MinDéWoo */
 :root {
   --encre: #171B2E; --indigo-tisse: #303566; --bleu-delave: #6E76A0; --coton: #F2EDE2;
   --ivoire: #E8DEC7; --raphia: #B7A582; --braise: #B7431E; --or: #C08B3E;
@@ -116,12 +124,14 @@ ol.biblio li { padding-left: 1.6em; text-indent: -1.6em; }
 footer { font-size: 0.85rem; color: var(--texte-att); border-top: 1px solid var(--bordure); padding-top: 18px; }
 @media (prefers-reduced-motion: reduce) { * { transition: none !important; } }
 </style>
+</head>
+<body>
 
 <div class="bandeau" aria-hidden="true"></div>
 <main class="page">
 
 <header class="entete">
-  <span class="etiquette">MinWoo · Comité scientifique · Document de travail v1.0 · 21 novembre 2026</span>
+  <span class="etiquette">MinDéWoo · Comité scientifique · Document de travail v1.0 · 21 novembre 2026</span>
   <h1>Référentiel pédagogique et linguistique</h1>
   <p class="chapo">Comment un débutant complet progresse, en dan ou en toura, depuis la toute première écoute jusqu'à pouvoir transmettre la langue à son tour. Ce document fixe l'architecture ; les mots, phrases et enregistrements viendront exclusivement du comité, après double validation.</p>
   <p class="chiffres"><span><b>6</b>bandes</span><span><b>54</b>unités</span><span><b>8</b>pistes</span><span><b>22</b>types d'exercices</span><span><b>Pré-A1 → C1</b></span></p>
@@ -129,7 +139,7 @@ footer { font-size: 0.85rem; color: var(--texte-att); border-top: 1px solid var(
     <b>Ce que nous attendons du comité</b>
     <p>Relire l'architecture, puis trancher les six décisions de la section 8. Aucune donnée de langue n'a été inventée : les seules formes citées proviennent de publications, avec leur référence.</p>
   </div>
-  <p class="liens"><a href="https://vehizohjunior.github.io/MinWoo/app/programme.html">Voir le programme dans l'application</a><a href="https://vehizohjunior.github.io/MinWoo/app/">Ouvrir l'application MinWoo</a></p>
+  <p class="liens"><a href="https://vehizohjunior.github.io/MinWoo/app/programme.html">Voir le programme dans l'application</a><a href="https://vehizohjunior.github.io/MinWoo/app/">Ouvrir l'application MinDéWoo</a></p>
 </header>
 
 <nav class="sommaire" aria-label="Sommaire">
@@ -294,7 +304,7 @@ footer { font-size: 0.85rem; color: var(--texte-att); border-top: 1px solid var(
 </section>
 
 <section id="methodes">
-  <h2>9. Ce que MinWoo emprunte aux méthodes existantes</h2>
+  <h2>9. Ce que MinDéWoo emprunte aux méthodes existantes</h2>
   <div class="tableau"><table>
     <thead><tr><th scope="col">Modèle</th><th scope="col">Ce qu'on retient</th><th scope="col">Ce qu'on fait autrement</th></tr></thead>
     <tbody><tr><th scope='row'>Méthodes audio à rappel espacé (Pimsleur 1967)</th><td>Audio d&#x27;abord, rappel à intervalles croissants</td><td>Plusieurs voix ; l&#x27;écrit arrive tôt car l&#x27;orthographe est un enjeu d&#x27;aménagement</td></tr><tr><th scope='row'>Applications à micro-leçons</th><td>Séances courtes, progression visible, régularité</td><td>Pas de traduction mot à mot comme exercice principal ; contenus validés par des linguistes</td></tr><tr><th scope='row'>Méthodes à phase passive puis active</th><td>Longue exposition avant la production</td><td>Production enregistrée dès la bande 0, pour les tons</td></tr><tr><th scope='row'>Transmission maître-apprenti (Hinton 2002)</th><td>La langue se transmet de personne à personne, en situation</td><td>La bande 5 fait de l&#x27;apprenant un passeur et un contributeur</td></tr><tr><th scope='row'>Documentation des langues (Himmelmann 1998)</th><td>Données primaires enregistrées, métadonnées, consentement</td><td>Ces données servent aussi directement l&#x27;enseignement</td></tr></tbody>
@@ -306,5 +316,7 @@ footer { font-size: 0.85rem; color: var(--texte-att); border-top: 1px solid var(
   <ol class="biblio"><li>Bearth, Thomas &amp; Zemp, Hugo. 1967. The phonology of Dan (Santa). <i>Journal of African Languages</i> 6(1), 9-29.</li><li>Bearth, Thomas. 1968. Étude instrumentale des tons du toura (Côte d'Ivoire). <i>Cahiers Ferdinand de Saussure</i> 24, 45-58.</li><li>Bearth, Thomas. 1969. Phrase et discours en toura. <i>Cahiers Ferdinand de Saussure</i> 25, 29-45.</li><li>Bearth, Thomas. 1971. <i>L'énoncé toura (Côte d'Ivoire)</i>. Summer Institute of Linguistics Publications in Linguistics 30. Norman : SIL / University of Oklahoma.</li><li>Bearth, Thomas. 1986. <i>L'articulation du temps et de l'aspect dans le discours toura</i>. Berne : Peter Lang.</li><li>Cepeda, N. J., et al. 2006. Distributed practice in verbal recall tasks. <i>Psychological Bulletin</i> 132(3).</li><li>Comrie, B., Haspelmath, M. &amp; Bickel, B. 2008. <i>The Leipzig Glossing Rules</i>.</li><li>Conseil de l'Europe. 2001. <i>Cadre européen commun de référence pour les langues</i> ; 2020. <i>Volume complémentaire</i>.</li><li>Cooper, Robert L. 1989. <i>Language Planning and Social Change</i>. Cambridge University Press.</li><li>Halaoui, Nazam, Tera, Kalilou &amp; Trabi, Monique. 1983. <i>Atlas des langues mandé-sud de Côte d'Ivoire</i>. Paris : Agence de coopération culturelle et technique.</li><li>Haugen, Einar. 1972. <i>The Ecology of Language</i>. Stanford University Press.</li><li>Himmelmann, Nikolaus P. 1998. Documentary and descriptive linguistics. <i>Linguistics</i> 36(1), 161-195.</li><li>Hinton, Leanne. 2002. <i>How to Keep Your Language Alive</i>. Heyday.</li><li>Idiatov, Dmitry. 2005. La détermination des limites de mots : l'exemple de l'orthographe toura. <i>Mandenkan</i> 41, 29-39.</li><li>Idiatov, Dmitry. s. d. <i>Dictionnaire toura-français</i>. Manuscrit.</li><li>Idiatov, Dmitry. 2017. Mande languages. In Mark Aronoff (dir.), <i>Oxford Bibliographies in Linguistics</i>. Oxford University Press.</li><li>Khachaturyan, Maria. 2021. A typological portrait of Mano, Southern Mande. <i>Linguistic Typology</i>. DOI 10.1515/lingty-2020-2050.</li><li>Nation, Paul. 2007. The Four Strands. <i>Innovation in Language Learning and Teaching</i> 1(1), 2-13.</li><li>Pimsleur, Paul. 1967. A memory schedule. <i>The Modern Language Journal</i> 51(2).</li><li>Roediger, H. L. &amp; Karpicke, J. D. 2006. Test-enhanced learning. <i>Psychological Science</i> 17(3).</li><li>Sakai, M. &amp; Moorman, C. 2018. Can perception training improve the production of second language phonemes? <i>Applied Psycholinguistics</i> 39(1).</li><li>UNESCO, groupe d'experts ad hoc. 2003. <i>Language Vitality and Endangerment</i>.</li><li>Vydrin, Valentin. 2016. Tonal inflection in Mande languages: The cases of Bamana and Dan-Gwɛɛtaa. In Enrique L. Palancar &amp; Jean Léo Léonard (dir.), <i>Tone and Inflection</i>, 83-106. Berlin : De Gruyter Mouton.</li><li>Vydrin, Valentin. 2021. Esquisse de grammaire du dan de l'Est (dialecte de Gouèta). <i>Mandenkan</i> 64, 3-80.</li><li>Vydrin, Valentin. 2021. Dictionnaire dan de l'Est-français, suivi d'un index français-dan (2<sup>e</sup> édition). <i>Mandenkan</i> 65.</li><li>Vydrine, Valentin &amp; Mongnan Alphonse Kességbeu. 2008. <i>Dictionnaire dan-français (dan de l'Est), avec une esquisse de grammaire du dan de l'Est et un index français-dan</i>. Saint-Pétersbourg : Nestor-Istoria.</li><li>Wang, Y., Spence, M. M., Jongman, A. &amp; Sereno, J. A. 1999. Training American listeners to perceive Mandarin tones. <i>JASA</i> 106(6).</li></ol>
 </section>
 
-<footer>MinWoo — plateforme d'apprentissage des langues mandé-sud de Côte d'Ivoire. Version lisible par l'application : content/curriculum/programme.json ; format des données : content/schema/modele-de-donnees.schema.json.</footer>
+<footer>MinDéWoo — plateforme d'apprentissage des langues mandé-sud de Côte d'Ivoire. Version lisible par l'application : content/curriculum/programme.json ; format des données : content/schema/modele-de-donnees.schema.json.</footer>
 </main>
+</body>
+</html>
