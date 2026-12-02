@@ -36,7 +36,9 @@ Fichiers sources : `css/tokens.css`, `css/patterns.css` (bandeau ciel/crème, da
 - **Titres et marque** : Outfit (Google Fonts, licence OFL), graisse 600, interlettrage serré (-0.02 à -0.045em sur les grands titres).
 - **Texte courant, UI, contenu linguistique** : Noto Sans — choisie pour sa couverture Unicode quasi totale (tons, ɛ/ɔ, ŋ, diacritiques combinés). Outfit ne couvre pas l'API : tout mot en langue s'affiche en Noto Sans (la pile `--police-titres` se replie sur Noto Sans caractère par caractère).
 
-## Motifs (jamais de photo)
+## Motifs (pas de photo, sauf le paysage de l'accueil)
+
+- Exception voulue par le fondateur (2026-12-02) : le paysage de montagne en fond du héros de l'accueil (images/accueil-paysage-*). En-tête transparent au-dessus, voiles --photo-ciel ; sur téléphone la photo passe sous le texte.
 
 - `.motif-tisse` — conservé comme nom, c'est désormais le **bandeau de marque** : aplat ciel puis crème (haut du pied de page, haut de carte).
 - `.motif-kita` — damier marine/ciel, réservé aux célébrations.

@@ -22,6 +22,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@400;500;600;700&family=Noto+Sans:wght@400;500;700&display=swap" rel="stylesheet">
+<link rel="preload" as="image" type="image/webp" imagesrcset="images/accueil-paysage-460.webp 460w, images/accueil-paysage-920.webp 920w, images/accueil-paysage-1380.webp 1380w" imagesizes="100vw">
 <link rel="stylesheet" href="css/tokens.css">
 <link rel="stylesheet" href="css/patterns.css">
 <link rel="stylesheet" href="css/components.css">
@@ -38,22 +39,33 @@
   .tete h2 { font-size: clamp(2rem, 4.4vw, 3.2rem); line-height: 1.02; letter-spacing: -0.035em; margin: 0; max-width: 16ch; }
   .tete a { font-family: var(--police-titres); font-weight: 500; color: var(--texte); text-underline-offset: 5px; }
 
-  /* ---------- Héros ---------- */
-  main > .heros { padding-top: var(--espace-8); }
-  .heros-grille { display: grid; gap: var(--espace-7); align-items: center; }
-  @media (min-width: 900px) { .heros-grille { grid-template-columns: 1.25fr 0.75fr; } }
-  .heros h1 { font-size: clamp(2.6rem, 6.6vw, 5rem); line-height: 0.98; letter-spacing: -0.045em; margin: 0 0 var(--espace-5); font-weight: 600; }
-  .heros .accroche { font-size: var(--taille-lg); color: var(--texte); max-width: 40ch; margin: 0 0 var(--espace-6); }
+  /* ---------- Héros : le paysage en fond, la page d'abord transparente ---------- */
   .actions { display: flex; flex-wrap: wrap; gap: var(--espace-3); }
-  .carte-marque { margin: 0; aspect-ratio: 4 / 5; max-height: 460px; border-radius: var(--rayon-xl); background: var(--marine); color: var(--coton); padding: var(--espace-6); display: flex; flex-direction: column; justify-content: space-between; }
-  .carte-marque .tons { width: 100%; height: auto; aspect-ratio: 1.25; color: var(--ciel); }
-  .carte-marque .tons i { height: 11%; width: 50%; }
-  .carte-marque .tons i:nth-child(2) { margin-left: 25%; }
-  .carte-marque .tons i:nth-child(3) { margin-left: 50%; }
-  .carte-marque b { display: block; font-family: var(--police-titres); font-size: clamp(1.6rem, 3vw, 2.2rem); font-weight: 600; letter-spacing: -0.03em; }
-  .carte-marque b span { color: var(--ciel); }
-  .carte-marque p { margin: 6px 0 0; font-size: var(--taille-sm); color: var(--bleu-delave-clair); max-width: 30ch; }
-  @media (max-width: 899px) { .carte-marque { aspect-ratio: auto; flex-direction: row; align-items: center; gap: var(--espace-5); padding: var(--espace-5); } .carte-marque .tons { width: 96px; flex: none; } }
+  main > .heros { position: relative; isolation: isolate; overflow: hidden; display: flex; align-items: center; min-height: min(92svh, 860px); padding: var(--espace-8) 0 var(--espace-9); background: var(--photo-ciel); }
+  html.heros-actif main > .heros { margin-top: calc(-1 * var(--h-entete, 72px)); padding-top: calc(var(--h-entete, 72px) + var(--espace-8)); }
+  html.heros-actif .site-entete { transition: background var(--duree-base) var(--easing), border-color var(--duree-base) var(--easing); }
+  html.heros-actif .site-entete:not(.defile):not(:has(.site-nav.ouvert)) { background: transparent; border-bottom-color: transparent; }
+  .heros > .conteneur { width: 100%; }
+  .heros-fond { position: absolute; inset: 0; z-index: -1; margin: 0; }
+  .heros-fond img { display: block; width: 100%; height: 100%; object-fit: cover; object-position: 26% 12%; }
+  /* Voiles : le ciel de la photo se fond dans le ciel du site, le bas dans la page */
+  .heros-fond::after { content: ''; position: absolute; inset: 0; background:
+    linear-gradient(180deg, var(--photo-ciel) 0, transparent 24%),
+    linear-gradient(90deg, transparent 34%, color-mix(in srgb, var(--photo-ciel) 78%, transparent) 58%, color-mix(in srgb, var(--photo-ciel) 90%, transparent) 100%),
+    linear-gradient(0deg, var(--bg) 0, transparent 12%); }
+  .heros-contenu { max-width: 34rem; margin-left: auto; }
+  .heros h1 { font-size: clamp(2.6rem, 5.6vw, 4.5rem); line-height: 0.98; letter-spacing: -0.045em; margin: 0 0 var(--espace-5); font-weight: 600; }
+  .heros .accroche { font-size: var(--taille-lg); color: var(--texte); max-width: 36ch; margin: 0 0 var(--espace-6); }
+  .heros-legende { position: absolute; left: max(var(--espace-5), calc((100% - 1180px) / 2 + var(--espace-5))); bottom: calc(12% + var(--espace-4)); display: flex; align-items: center; gap: 12px; max-width: 32ch; margin: 0; padding: 10px 16px 10px 12px; border-radius: var(--rayon-md); background: color-mix(in srgb, var(--marine) 80%, transparent); -webkit-backdrop-filter: blur(6px); backdrop-filter: blur(6px); color: var(--coton); font-size: var(--taille-xs); line-height: 1.4; }
+  .heros-legende .tons { flex: none; width: 26px; height: 20px; color: var(--ciel); }
+  @media (max-width: 899px) {
+    main > .heros { flex-direction: column; align-items: stretch; min-height: 0; padding-bottom: 0; }
+    .heros-contenu { margin-left: 0; }
+    .heros-fond { position: relative; inset: auto; z-index: 0; order: 2; margin-top: var(--espace-6); aspect-ratio: 460 / 301; }
+    .heros-fond img { object-position: center; }
+    .heros-fond::after { background: linear-gradient(180deg, var(--photo-ciel) 0, transparent 30%), linear-gradient(0deg, var(--bg) 0, transparent 14%); }
+    .heros-legende { display: none; }
+  }
 
   /* ---------- Les langues ---------- */
   .langues { display: grid; gap: var(--espace-4); grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); }
@@ -111,7 +123,7 @@
     .module h3 { font-size: 1.25rem; }
   }
 </style>
-<link rel="stylesheet" href="css/cadre.css?v=18">
+<link rel="stylesheet" href="css/cadre.css?v=19">
 </head>
 <body>
 
@@ -129,13 +141,17 @@
 
 </header>
 <span id="contenu" tabindex="-1"></span>
-<script type="module" src="js/cadre.js?v=18"></script>
+<script type="module" src="js/cadre.js?v=19"></script>
 <!-- /cadre:entete -->
 
 <main>
-  <section class="bande bande-ciel heros">
-    <div class="conteneur heros-grille">
-      <div>
+  <section class="bande heros">
+    <picture class="heros-fond">
+      <source type="image/webp" srcset="images/accueil-paysage-460.webp 460w, images/accueil-paysage-920.webp 920w, images/accueil-paysage-1380.webp 1380w" sizes="100vw">
+      <img src="images/accueil-paysage-460.jpg" width="460" height="301" alt="Paysage de montagnes et de forêts sous un ciel clair" fetchpriority="high">
+    </picture>
+    <div class="conteneur">
+      <div class="heros-contenu">
         <p class="etiquette">Langues mandé-sud · Côte d'Ivoire</p>
         <h1>Apprendre et préserver le yacouba et le toura.</h1>
         <p class="accroche">Avec la voix de locuteurs natifs. Chaque mot est validé par un comité scientifique.</p>
@@ -144,11 +160,8 @@
           <a class="btn btn-secondaire" href="app/lexique.html">Écouter le lexique</a>
         </div>
       </div>
-      <figure class="carte-marque">
-        <span class="tons" aria-hidden="true"><i></i><i></i><i></i></span>
-        <figcaption><b>MinDé<span>Woo</span></b><p>En dan et en toura, la hauteur de la voix, le ton, change le sens d'un mot.</p></figcaption>
-      </figure>
     </div>
+    <p class="heros-legende"><span class="tons" aria-hidden="true"><i></i><i></i><i></i></span>En dan et en toura, la hauteur de la voix, le ton, change le sens d'un mot.</p>
   </section>
 
   <section class="bande" id="langues">
@@ -282,6 +295,16 @@
 <!-- /cadre:pied -->
 
 <script type="module">
+  // En-tête transparent au-dessus du paysage, puis opaque dès que l'on fait défiler la page.
+  const entete = document.querySelector('.site-entete');
+  if (entete) {
+    const hauteur = () => document.documentElement.style.setProperty('--h-entete', entete.offsetHeight + 'px');
+    const defile = () => entete.classList.toggle('defile', scrollY > 24);
+    hauteur(); defile();
+    document.documentElement.classList.add('heros-actif');
+    addEventListener('resize', hauteur);
+    addEventListener('scroll', defile, { passive: true });
+  }
 
   // Nombre de mots déjà validés par le comité (si des contenus sont publiés).
   for (const el of document.querySelectorAll('[data-langue]')) {

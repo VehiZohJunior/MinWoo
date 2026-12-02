@@ -50,6 +50,7 @@
   --erreur: var(--corail-alerte);
   --recompense: var(--or-parure);
   --bande-ciel: var(--ciel);    /* grands aplats de section */
+  --photo-ciel: #C6ECF4;        /* ciel de la photo d'accueil, entre son ciel (#C0EFF7) et --ciel */
   --bande-creme: var(--creme);
   --bande-marine: var(--marine);
 
@@ -108,6 +109,7 @@
     --symbole-trait: var(--marine);
     --bordure: rgba(207,231,239,0.22);
     --bande-ciel: #18325A;
+    --photo-ciel: #0F1C36;
     --bande-creme: #1E2C47;
     --bande-marine: #0A152B;
     --ombre-sm: 0 2px 8px rgba(0,0,0,0.3);
@@ -128,6 +130,7 @@
   --symbole-trait: var(--marine);
   --bordure: rgba(207,231,239,0.22);
   --bande-ciel: #18325A;
+  --photo-ciel: #0F1C36;
   --bande-creme: #1E2C47;
   --bande-marine: #0A152B;
   --ombre-sm: 0 2px 8px rgba(0,0,0,0.3);
