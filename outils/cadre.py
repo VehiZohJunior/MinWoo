@@ -10,7 +10,7 @@ from pathlib import Path
 import re
 
 RACINE = Path(__file__).resolve().parent.parent
-VERSION = '22'
+VERSION = '23'
 DATE_SITE = '2 décembre 2026'
 
 # Menu : (titre du groupe, [(libellé, chemin depuis la racine, dépend de la langue choisie)])
@@ -142,11 +142,18 @@ def pied(page):
       <a class="marque" href="{p or './'}" aria-label="MinDéWoo, accueil">{SYMBOLE}<span class="nom">MinDé<span class="accent">Woo</span></span></a>
       <p>Les langues mandé-sud de Côte d'Ivoire : yacouba (dan, ISO 639-3 dnj) et toura (neb). Chaque contenu en langue porte le visa du comité scientifique.</p>
     </div>
+    <ul class="site-pied-liens" aria-label="Informations légales">
+      <li><a href="{p}confidentialite.html">Confidentialité</a></li>
+      <li><a href="{p}conditions-generales.html">Conditions générales</a></li>
+      <li><a href="{p}mentions-legales.html">Mentions légales</a></li>
+      <li hidden data-reglage-audience-li><button type="button" data-reglage-audience hidden>Mesure d'audience</button></li>
+    </ul>
   </div>
   <div class="site-pied-bas">
-    <span>© 2026 MinDéWoo · Éditeur : VEHI ZOH</span>
-    <span><a href="{p}confidentialite.html">Confidentialité</a> · <a href="{p}conditions-generales.html">Conditions générales</a> · <a href="{p}mentions-legales.html">Mentions légales</a><button type="button" data-reglage-audience hidden> · Mesure d'audience</button></span>
-    <span>Version du site : {DATE_SITE}</span>
+    <div class="site-pied-bas-ligne">
+      <span>© 2026 MinDéWoo · Éditeur : VEHI ZOH</span>
+      <span>Version du site : {DATE_SITE}</span>
+    </div>
   </div>
 </footer>
 <!-- /cadre:pied -->'''

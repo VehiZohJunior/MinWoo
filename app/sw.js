@@ -4,7 +4,7 @@
 // - Voix : gardées dès la première écoute (ou avec « Garder les voix sur ce téléphone »).
 // À CHAQUE MISE EN LIGNE qui modifie un fichier de app/ ou css/, augmenter VERSION.
 
-const VERSION = 'v22';
+const VERSION = 'v23';
 const COQUILLE = `mindewoo-coquille-${VERSION}`;
 const CONTENUS = 'mindewoo-contenus';
 const VOIX = 'mindewoo-voix';

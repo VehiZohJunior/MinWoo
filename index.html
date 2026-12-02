@@ -32,7 +32,6 @@
   main > .bande { padding: var(--espace-9) 0; scroll-margin-top: 72px; }
   .bande-ciel { background: var(--bande-ciel); }
   .bande-creme { background: var(--bande-creme); }
-  .bande-marine { background: var(--bande-marine); color: var(--coton); }
   .etiquette { display: inline-block; font-family: var(--police-titres); font-size: var(--taille-sm); font-weight: 500; color: var(--texte); margin: 0 0 var(--espace-4); }
   .etiquette::before { content: ''; display: inline-block; width: 22px; height: 2px; margin-right: 10px; vertical-align: middle; background: currentColor; }
 
@@ -70,21 +69,27 @@
   /* Le bouton « Commencer à apprendre » du héros suffit : on masque celui de l'en-tête sur l'accueil. */
   .site-entete .site-cta { display: none; }
 
-  /* ---------- Contribuer ---------- */
-  .contribuer { display: grid; gap: var(--espace-6); align-items: end; }
-  @media (min-width: 900px) { .contribuer { grid-template-columns: 1.3fr 0.7fr; } }
-  .contribuer h2 { font-size: clamp(2.2rem, 5vw, 3.8rem); line-height: 1; letter-spacing: -0.04em; margin: 0; color: var(--coton); }
-  .contribuer h2 span { color: var(--ciel); }
-  .contribuer p { margin: 0 0 var(--espace-5); color: var(--bleu-delave-clair); max-width: 40ch; }
-  .bande-marine .etiquette { color: var(--ciel); }
-  .btn-clair { background: transparent; color: var(--coton); border: 1.5px solid var(--ciel); }
-  .btn-clair:hover { background: var(--ciel); color: var(--encre); }
+  /* ---------- Contribuer ----------
+     Bande crème entre le héros sombre et le pied marine. Grille à deux colonnes alignées sur le même bord haut :
+     l'étiquette couvre toute la largeur, le titre à gauche, le texte et le bouton à droite derrière un filet. */
+  .bande-creme { background: var(--bande-creme); color: var(--texte); }
+  .contribuer { display: grid; gap: var(--espace-5); }
+  .contribuer .etiquette { margin: 0; }
+  .contribuer h2 { font-size: clamp(2.2rem, 5vw, 3.6rem); line-height: 1.02; letter-spacing: -0.04em; margin: 0; max-width: 14ch; color: var(--texte); }
+  .contribuer-texte p { margin: 0 0 var(--espace-5); font-size: var(--taille-lg); line-height: 1.55; color: var(--texte-att); max-width: 40ch; }
+  @media (min-width: 900px) {
+    .contribuer { grid-template-columns: minmax(0, 7fr) minmax(0, 5fr); column-gap: var(--espace-8); row-gap: var(--espace-5); align-items: start; }
+    .contribuer .etiquette { grid-column: 1 / -1; }
+    .contribuer-texte { padding-left: var(--espace-7); border-left: 1px solid var(--bordure); }
+  }
   body .site-pied { margin-top: 0; }
+  /* Sur l'accueil, la bande crème touche le pied : le bandeau ciel/crème s'y fondrait à moitié. */
+  body .site-pied .motif-tisse { display: none; }
   @media (max-width: 640px) {
     main > .bande { padding: var(--espace-8) 0; }
   }
 </style>
-<link rel="stylesheet" href="css/cadre.css?v=22">
+<link rel="stylesheet" href="css/cadre.css?v=23">
 </head>
 <body>
 
@@ -102,7 +107,7 @@
 
 </header>
 <span id="contenu" tabindex="-1"></span>
-<script type="module" src="js/cadre.js?v=22"></script>
+<script type="module" src="js/cadre.js?v=23"></script>
 <!-- /cadre:entete -->
 
 <main>
@@ -125,12 +130,13 @@
     <p class="heros-legende"><span class="tons" aria-hidden="true"><i></i><i></i><i></i></span><span>La dent de Man (881 m), emblème de Man, région du Tonkpi.<small>Photo : Milequem Diarassouba, <a href="https://creativecommons.org/licenses/by-sa/4.0/deed.fr" rel="license">CC BY-SA 4.0</a></small></span></p>
   </section>
 
-  <section class="bande bande-marine" id="contribuer">
+  <section class="bande bande-creme" id="contribuer">
     <div class="conteneur contribuer">
-      <div><p class="etiquette">Contribuer</p><h2>Vous parlez le yacouba ou le <span>toura</span> ?</h2></div>
-      <div>
-        <p>Un mot, une phrase, un proverbe, un conte : votre voix aide d'autres personnes à apprendre leur langue.</p>
-        <a class="btn btn-clair" href="mentions-legales.html#editeur" data-courriel="zohjunior|gmail.com" data-sujet="Contribuer%20%C3%A0%20MinD%C3%A9Woo">Je veux contribuer</a>
+      <p class="etiquette">Contribuer</p>
+      <h2>Vous parlez le yacouba ou le toura&nbsp;?</h2>
+      <div class="contribuer-texte">
+        <p>Un mot, une phrase, un proverbe, un conte&nbsp;: votre voix aide d'autres personnes à apprendre leur langue.</p>
+        <a class="btn btn-primaire" href="mentions-legales.html#editeur" data-courriel="zohjunior|gmail.com" data-sujet="Contribuer%20%C3%A0%20MinD%C3%A9Woo">Je veux contribuer</a>
       </div>
     </div>
   </section>
@@ -144,11 +150,18 @@
       <a class="marque" href="./" aria-label="MinDéWoo, accueil"><span class="symbole" aria-hidden="true"><span class="tons"><i></i><i></i><i></i></span></span><span class="nom">MinDé<span class="accent">Woo</span></span></a>
       <p>Les langues mandé-sud de Côte d'Ivoire : yacouba (dan, ISO 639-3 dnj) et toura (neb). Chaque contenu en langue porte le visa du comité scientifique.</p>
     </div>
+    <ul class="site-pied-liens" aria-label="Informations légales">
+      <li><a href="confidentialite.html">Confidentialité</a></li>
+      <li><a href="conditions-generales.html">Conditions générales</a></li>
+      <li><a href="mentions-legales.html">Mentions légales</a></li>
+      <li hidden data-reglage-audience-li><button type="button" data-reglage-audience hidden>Mesure d'audience</button></li>
+    </ul>
   </div>
   <div class="site-pied-bas">
-    <span>© 2026 MinDéWoo · Éditeur : VEHI ZOH</span>
-    <span><a href="confidentialite.html">Confidentialité</a> · <a href="conditions-generales.html">Conditions générales</a> · <a href="mentions-legales.html">Mentions légales</a><button type="button" data-reglage-audience hidden> · Mesure d'audience</button></span>
-    <span>Version du site : 2 décembre 2026</span>
+    <div class="site-pied-bas-ligne">
+      <span>© 2026 MinDéWoo · Éditeur : VEHI ZOH</span>
+      <span>Version du site : 2 décembre 2026</span>
+    </div>
   </div>
 </footer>
 <!-- /cadre:pied -->

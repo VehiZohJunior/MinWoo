@@ -22,13 +22,13 @@
 <link rel="icon" type="image/png" href="icones/favicon-48.png">
 <link rel="apple-touch-icon" href="icones/apple-touch-icon.png">
 <meta name="apple-mobile-web-app-title" content="MinDéWoo">
-<script type="module" src="pwa.js?v=22"></script>
+<script type="module" src="pwa.js?v=23"></script>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@400;500;600;700&family=Noto+Sans:wght@400;500;700&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="../css/tokens.css">
 <link rel="stylesheet" href="../css/patterns.css">
-<link rel="stylesheet" href="../css/components.css?v=22">
+<link rel="stylesheet" href="../css/components.css?v=23">
 <style>
   .entete-lexique { display: flex; align-items: center; gap: var(--espace-3); padding: var(--espace-4) var(--espace-5); max-width: 760px; margin: 0 auto; }
   .retour { font-size: 1.3rem; color: var(--texte-att); text-decoration: none; line-height: 1; }
@@ -72,7 +72,7 @@
   .methode { margin-top: var(--espace-7); font-size: var(--taille-sm); color: var(--texte-att); }
   :focus-visible { outline: 3px solid var(--braise); outline-offset: 2px; }
 </style>
-<link rel="stylesheet" href="../css/cadre.css?v=22">
+<link rel="stylesheet" href="../css/cadre.css?v=23">
 </head>
 <body>
 <!-- cadre:entete -->
@@ -90,7 +90,7 @@
   <nav class="site-ariane" aria-label="Fil d'Ariane"><ol><li><a href="../">Accueil</a></li><li><a href="../app/langue.html" data-cadre-langue>Langue</a></li><li><span aria-current="page">Lexique</span></li></ol></nav>
 </header>
 <span id="contenu" tabindex="-1"></span>
-<script type="module" src="../js/cadre.js?v=22"></script>
+<script type="module" src="../js/cadre.js?v=23"></script>
 <!-- /cadre:entete -->
 
 <main class="scene">
@@ -112,8 +112,8 @@
 </main>
 
 <script type="module">
-  import { referenceScientifique } from '../js/cadre.js?v=22';
-  import { LANGUES, langueChoisie, lexique, urlVoix, esc, programme } from './donnees.js?v=22';
+  import { referenceScientifique } from '../js/cadre.js?v=23';
+  import { LANGUES, langueChoisie, lexique, urlVoix, esc, programme } from './donnees.js?v=23';
 
   const CATEGORIES = {
     nom: 'nom', 'nom-relationnel': 'nom relationnel', 'nom-locatif': 'nom locatif', verbe: 'verbe', adjectif: 'adjectif',
@@ -203,11 +203,18 @@
       <a class="marque" href="../" aria-label="MinDéWoo, accueil"><span class="symbole" aria-hidden="true"><span class="tons"><i></i><i></i><i></i></span></span><span class="nom">MinDé<span class="accent">Woo</span></span></a>
       <p>Les langues mandé-sud de Côte d'Ivoire : yacouba (dan, ISO 639-3 dnj) et toura (neb). Chaque contenu en langue porte le visa du comité scientifique.</p>
     </div>
+    <ul class="site-pied-liens" aria-label="Informations légales">
+      <li><a href="../confidentialite.html">Confidentialité</a></li>
+      <li><a href="../conditions-generales.html">Conditions générales</a></li>
+      <li><a href="../mentions-legales.html">Mentions légales</a></li>
+      <li hidden data-reglage-audience-li><button type="button" data-reglage-audience hidden>Mesure d'audience</button></li>
+    </ul>
   </div>
   <div class="site-pied-bas">
-    <span>© 2026 MinDéWoo · Éditeur : VEHI ZOH</span>
-    <span><a href="../confidentialite.html">Confidentialité</a> · <a href="../conditions-generales.html">Conditions générales</a> · <a href="../mentions-legales.html">Mentions légales</a><button type="button" data-reglage-audience hidden> · Mesure d'audience</button></span>
-    <span>Version du site : 2 décembre 2026</span>
+    <div class="site-pied-bas-ligne">
+      <span>© 2026 MinDéWoo · Éditeur : VEHI ZOH</span>
+      <span>Version du site : 2 décembre 2026</span>
+    </div>
   </div>
 </footer>
 <!-- /cadre:pied -->

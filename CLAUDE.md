@@ -85,7 +85,7 @@ Photos en fond, mélange de toutes les couleurs kita en même temps hors céléb
   double validation détaillée = comite-scientifique.html#validation ; bibliographie = fondements.html#references ;
   règles de réutilisation = conditions-generales.html#contenus ; contact et signalement (dont retrait d'une voix) = mentions-legales.html#contact
   (adresses propres gardées pour : rejoindre le comité, collaborer, droits RGPD, « Je veux contribuer »).
-  Pied de page : marque + phrase + Confidentialité · Conditions générales · Mentions légales (plus de colonnes de liens). Menu : pas de liens directs vers une langue ni vers des ancres de l'espace chercheurs.
+  Pied de page (v23) : rangée 1 = marque + phrase à gauche, liens légaux à droite sur la même ligne de base ; rangée 2 = filet puis © / version, mêmes bords (1180 px). Accueil : bande « Contribuer » crème (titre à gauche, texte + bouton à droite derrière un filet), bandeau ciel/crème du pied masqué sur l'accueil. Menu : pas de liens directs vers une langue ni vers des ancres de l'espace chercheurs.
   Avant d'enlever une répétition, la montrer au fondateur.
 - Fiche d'identité de la langue (app/histoire.html, données dans app/donnees.js) : codes vérifiés le 2026-12-02 : dan = ISO 639-3 dnj, Glottolog dann1241 (variété de l'Est east2794) ; toura = neb, tour1242 ; classification Glottolog Mandé > Mandé oriental > Mandé du Sud-Est > Mano-Dan > Guro-Dan > Dan-Toura.
 - Page comite-scientifique.html : comité « en constitution » ; ne jamais y inscrire un membre sans son accord.

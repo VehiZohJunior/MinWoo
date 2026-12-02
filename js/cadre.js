@@ -218,6 +218,7 @@ function mesureAudience() {
   if (!JETON_AUDIENCE) return;
   document.querySelectorAll('[data-reglage-audience]').forEach((btn) => {
     btn.hidden = false;
+    btn.closest('[data-reglage-audience-li]')?.removeAttribute('hidden');
     btn.addEventListener('click', bandeauAudience);
   });
   const choix = lireChoixAudience();
