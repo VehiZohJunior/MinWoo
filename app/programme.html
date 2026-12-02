@@ -22,13 +22,13 @@
 <link rel="icon" type="image/png" href="icones/favicon-48.png">
 <link rel="apple-touch-icon" href="icones/apple-touch-icon.png">
 <meta name="apple-mobile-web-app-title" content="MinDéWoo">
-<script type="module" src="pwa.js?v=13"></script>
+<script type="module" src="pwa.js?v=14"></script>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,500;9..144,600;9..144,700&family=Noto+Sans:wght@400;500;700&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="../css/tokens.css">
 <link rel="stylesheet" href="../css/patterns.css">
-<link rel="stylesheet" href="../css/components.css?v=13">
+<link rel="stylesheet" href="../css/components.css?v=14">
 <style>
   .entete-prog { display: flex; align-items: center; gap: var(--espace-3); padding: var(--espace-4) var(--espace-5); }
   .entete-prog .retour { font-size: 1.3rem; color: var(--texte-att); text-decoration: none; }
@@ -44,7 +44,7 @@
     border: 2px solid var(--bordure); background: transparent; color: var(--texte);
     font-family: var(--police-texte); font-weight: 700; font-size: var(--taille-sm);
   }
-  .choix-langue button[aria-pressed="true"] { border-color: var(--primaire); color: var(--primaire); background: var(--surface-elevee); }
+  .choix-langue button[aria-pressed="true"] { border-color: var(--primaire); color: var(--braise-texte); background: var(--surface-elevee); }
 
   .fiche-langue { background: var(--surface); border-radius: var(--rayon-lg); padding: var(--espace-4) var(--espace-5); margin-bottom: var(--espace-6); font-size: var(--taille-sm); }
   .fiche-langue dl { margin: 0; display: grid; grid-template-columns: 7.5em 1fr; gap: 6px var(--espace-3); }
@@ -92,7 +92,7 @@
   /* --- Pistes --- */
   .grille-pistes { display: grid; grid-template-columns: 1fr 1fr; gap: var(--espace-3); }
   .carte-piste { background: var(--surface); border-radius: var(--rayon-md); padding: var(--espace-3) var(--espace-4); }
-  .carte-piste .code { font-family: var(--police-titres); font-weight: 700; color: var(--primaire); }
+  .carte-piste .code { font-family: var(--police-titres); font-weight: 700; color: var(--braise-texte); }
   .carte-piste .nom { font-weight: 700; }
   .carte-piste .disc { font-size: var(--taille-xs); color: var(--texte-att); }
   @media (max-width: 420px) { .grille-pistes { grid-template-columns: 1fr; } }

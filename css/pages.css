@@ -19,7 +19,7 @@ body { margin: 0; background: var(--bg); color: var(--texte); font-family: var(-
 .prose h3 { font-size: var(--taille-lg); margin: var(--espace-5) 0 var(--espace-2); }
 .prose p, .prose li { max-width: 68ch; }
 .prose .chapeau { font-size: var(--taille-lg); color: var(--texte-att); }
-.prose a { color: var(--braise-texte); }
+.prose a:not(.btn) { color: var(--braise-texte); }
 .prose .maj { font-size: var(--taille-sm); color: var(--texte-att); }
 .encadre { background: var(--surface); border-left: 4px solid var(--braise); border-radius: 0 var(--rayon-md) var(--rayon-md) 0; padding: var(--espace-4) var(--espace-5); margin: var(--espace-5) 0; }
 .encadre p { margin: 0; }

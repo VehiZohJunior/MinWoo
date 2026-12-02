@@ -13,6 +13,7 @@
 //      (ɛ, ɔ, ŋ, tons ̋ ̏ ̄…) est retirée. L'IA ne peut donc pas « inventer » de la langue, même par erreur.
 //   5. Modération de la réponse par Llama Guard 3, avant de la renvoyer.
 // Si un contrôle est impossible, rien n'est renvoyé (le service se ferme plutôt que de laisser passer).
+// Limiteur : 8 demandes par minute et par connexion, pour que personne ne puisse épuiser l'allocation gratuite du jour.
 // Aucune donnée n'est conservée par ce Worker.
 
 const ORIGINES = ['https://vehizohjunior.github.io', 'http://localhost:5220'];
@@ -126,6 +127,13 @@ export default {
     if (!ORIGINES.includes(origine)) return new Response('Accès réservé à MinDéWoo.', { status: 403 });
     if (requete.method === 'OPTIONS') return new Response(null, { status: 204, headers: entetes(origine) });
     if (requete.method !== 'POST') return json({ erreur: 'Méthode non permise.' }, 405, origine);
+
+    // Limiteur par connexion : l'en-tête Origin peut être imité hors navigateur, ce contrôle protège l'allocation du jour.
+    if (env.LIMITEUR) {
+      const cle = requete.headers.get('CF-Connecting-IP') || 'inconnue';
+      const { success } = await env.LIMITEUR.limit({ key: cle });
+      if (!success) return json({ erreur: 'Trop de demandes en peu de temps. Patientez une minute, puis réessayez.' }, 429, origine);
+    }
 
     let d;
     try { d = await requete.json(); } catch { return json({ erreur: 'Demande illisible.' }, 400, origine); }

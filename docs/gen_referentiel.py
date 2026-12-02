@@ -319,7 +319,7 @@ footer {{ font-size: 0.85rem; color: var(--texte-att); border-top: 1px solid var
     <thead><tr><th scope="col">Domaine</th><th scope="col">Données publiées</th><th scope="col">Conséquence pour l'enseignement</th></tr></thead>
     <tbody>{dan_html}</tbody>
   </table></div>
-  <h3>Toura (wan)</h3>
+  <h3>Toura</h3>
   <p class="source">Bearth (1968, 1969, 1971, 1986) ; Idiatov (2005, <i>Mandenkan</i> 41).</p>
   <ul class="points">{toura_html}</ul>
   <h3>Ce que les deux langues ont en commun</h3>

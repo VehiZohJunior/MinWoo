@@ -7,3 +7,12 @@ workers_dev = true
 
 [ai]
 binding = "AI"
+
+# Limiteur : 8 demandes par minute et par connexion (protège l'allocation gratuite du jour contre les abus).
+[[ratelimits]]
+name = "LIMITEUR"
+namespace_id = "7301"
+
+  [ratelimits.simple]
+  limit = 8
+  period = 60

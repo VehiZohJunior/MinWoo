@@ -43,7 +43,7 @@ Source principale : Vydrin (2021), esquisse de grammaire du dan de l'Est, dialec
 | Lieux | Noms locatifs avec déclinaison ; postpositions | Unité « Dans, sur, devant » en bande 2 |
 | Formation des mots | Dérivation nominale (diminutif, agent, abstrait…), composition, préverbes, redoublement | Unités « Fabriquer des mots » et « Redoubler » |
 
-### 2.2 Toura (wan)
+### 2.2 Toura
 
 Sources : Bearth (1968, 1969, 1971, 1986), Idiatov (2005, étude de l'orthographe toura dans *Mandenkan* 41).
 

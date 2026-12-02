@@ -5,7 +5,9 @@
   /* --- Couleurs de base (mesurées sur tissus de référence, voir /references) --- */
   --encre: #171B2E;
   --indigo-tisse: #303566;
-  --bleu-delave: #6E76A0;
+  --bleu-delave: #6E76A0; /* décor (bordures, rayures) ; jamais pour du texte */
+  --bleu-delave-texte: #596088; /* texte secondaire sur fond clair : contraste 4,5 à 6,1 */
+  --bleu-delave-clair: #A9B0D3; /* texte secondaire sur fond indigo : contraste 5,4 à 8 */
   --coton: #F2EDE2;
   --ivoire-cauris: #E8DEC7;
   --raphia: #B7A582;
@@ -13,7 +15,7 @@
   /* --- Braise : couleur signature MinWoo (usage sobre, jamais diluée) --- */
   --braise: #B7431E;
   --braise-sombre: #8F3417;
-  --braise-texte: var(--braise); /* braise employée comme couleur de TEXTE : éclaircie en mode sombre pour le contraste */
+  --braise-texte: #A83D1B; /* braise employée comme couleur de TEXTE : un cran plus foncée sur fond clair, éclaircie en mode sombre (contraste AA) */
 
   /* --- Accents kita : réservés aux événements (10% de l'interface, jamais en continu) --- */
   --or-parure: #C08B3E;
@@ -27,7 +29,7 @@
   --surface: var(--ivoire-cauris);
   --surface-elevee: #ffffff;
   --texte: var(--encre);
-  --texte-att: var(--bleu-delave);
+  --texte-att: var(--bleu-delave-texte);
   --bordure: var(--raphia);
   --primaire: var(--braise);
   --primaire-hover: var(--braise-sombre);
@@ -79,8 +81,8 @@
     --surface: var(--indigo-tisse);
     --surface-elevee: #23274a;
     --texte: var(--coton);
-    --texte-att: #9AA2C9;
-    --braise-texte: #E8865E;
+    --texte-att: var(--bleu-delave-clair);
+    --braise-texte: #EC9470;
     --bordure: rgba(242,237,226,0.28);
     --ombre-sm: 0 2px 8px rgba(0,0,0,0.3);
     --ombre-md: 0 6px 20px rgba(0,0,0,0.4);
@@ -91,8 +93,8 @@
   --surface: var(--indigo-tisse);
   --surface-elevee: #23274a;
   --texte: var(--coton);
-  --texte-att: #9AA2C9;
-  --braise-texte: #E8865E;
+  --texte-att: var(--bleu-delave-clair);
+  --braise-texte: #EC9470;
   --bordure: rgba(242,237,226,0.28);
   --ombre-sm: 0 2px 8px rgba(0,0,0,0.3);
   --ombre-md: 0 6px 20px rgba(0,0,0,0.4);

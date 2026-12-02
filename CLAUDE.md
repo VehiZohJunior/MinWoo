@@ -74,7 +74,7 @@ Photos en fond, mélange de toutes les couleurs kita en même temps hors céléb
 
 - `ia/worker.js` + `ia/wrangler.toml`, en ligne sur https://mindewoo-ia.classos-api.workers.dev (compte Cloudflare du fondateur, plan Workers Free, 10 000 neurones/jour, aucune carte). Mise à jour : dans `ia/`, `npx --yes wrangler@4.168.0 deploy` (si « Not logged in » : `wrangler login` en arrière-plan puis le fondateur clique « Authorize » dans les 2 minutes).
 - `POST /ecrire` (genre chanson ou scenario, Mistral Small 3.1, ~55 neurones) : texte en FRANÇAIS uniquement, la règle système interdit d'écrire en dan, toura ou gouro. `POST /image` (Flux 1 schnell, 1024×1024, ~60 neurones, consignes de style en anglais : aucun texte dans l'image).
-- Accès limité aux origines `https://vehizohjunior.github.io` et `http://localhost:5220`. Quota du jour épuisé : message clair, jamais de passage au payant.
+- Accès limité aux origines `https://vehizohjunior.github.io` et `http://localhost:5220` (en-tête imitable) + limiteur gratuit `[[ratelimits]]` LIMITEUR : 8 demandes/min par connexion (`CF-Connecting-IP`). Quota du jour épuisé : message clair, jamais de passage au payant.
 - Côté site : `app/ia.js` (aideEcriture, creerImage, texteLisible), utilisé par l'atelier musique (paroles en français → « Traduction », images du clip) et l'atelier cinéma (scénario, image par scène).
 
 - Formats de sortie : **MP4 / M4A d'abord** (WhatsApp, téléphones, durée correcte), WebM seulement en secours.

@@ -165,7 +165,7 @@ PAGE = f'''<!DOCTYPE html>
   th {{ font-size: var(--taille-xs); text-transform: uppercase; letter-spacing: 0.05em; color: var(--texte-att); }}
   .unite {{ border: 1px solid var(--bordure); border-radius: var(--rayon-md); padding: var(--espace-3) var(--espace-4); margin: var(--espace-3) 0; background: var(--surface-elevee); break-inside: avoid; }}
   .unite header {{ display: flex; gap: var(--espace-3); align-items: baseline; flex-wrap: wrap; }}
-  .unite .id {{ font-weight: 700; color: var(--braise); font-size: var(--taille-sm); }}
+  .unite .id {{ font-weight: 700; color: var(--braise-texte); font-size: var(--taille-sm); }}
   .unite .langues {{ font-size: var(--taille-xs); color: var(--texte-att); display: inline-flex; gap: 6px; align-items: center; }}
   .unite p {{ margin: var(--espace-2) 0; font-size: var(--taille-sm); }}
   .intention, .source {{ color: var(--texte-att); font-size: var(--taille-sm); }}

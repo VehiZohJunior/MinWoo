@@ -23,7 +23,7 @@
 <link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,500;9..144,600;9..144,700&family=Noto+Sans:wght@400;500;700&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="css/tokens.css">
 <link rel="stylesheet" href="css/patterns.css">
-<link rel="stylesheet" href="css/components.css?v=13">
+<link rel="stylesheet" href="css/components.css?v=14">
 <link rel="stylesheet" href="css/pages.css">
 <style>
   .etapes-garde { counter-reset: garde; list-style: none; padding: 0; margin: var(--espace-4) 0; display: grid; gap: var(--espace-3); }
@@ -89,8 +89,8 @@
   <ol class="etapes-garde">
     <li><b>Filtre d'entrée</b>Les demandes sont limitées en longueur. Celles qui touchent aux sujets réservés aux communautés
       (masques, rites, initiation, sacré, croyances, médecine traditionnelle) sont refusées avant tout traitement, comme les demandes
-      d'images de personnes réelles ou de contenus choquants. Ce même contrôle est refait sur la réponse : une proposition qui aborde
-      ces sujets n'est pas affichée.</li>
+      d'images de personnes réelles ou de contenus choquants. Ce même contrôle est refait sur le texte proposé : une proposition qui
+      aborde ces sujets n'est pas affichée.</li>
     <li><b>Modération de la demande</b>Chaque demande est examinée par Llama Guard 3, un modèle spécialisé dans la sécurité des contenus
       (haine, violence, contenus sexuels, vie privée…). Une demande jugée à risque n'est pas traitée.</li>
     <li><b>Consignes strictes</b>Le modèle reçoit des règles qui priment sur la demande : français uniquement, aucune langue locale,
@@ -99,8 +99,10 @@
     <li><b>Filtre des langues locales</b>Un contrôle automatique, qui ne dépend pas de l'IA, retire toute ligne contenant des lettres
       ou des tons propres aux langues locales (par exemple ɛ, ɔ, ŋ ou les tons extra-hauts et extra-bas). Même par erreur, l'IA ne peut
       donc pas faire passer une langue inventée.</li>
-    <li><b>Modération de la réponse</b>La proposition est à nouveau examinée avant d'être affichée. Si un contrôle est impossible,
-      rien n'est affiché : le service préfère se taire plutôt que de laisser passer.</li>
+    <li><b>Modération de la réponse</b>Le texte proposé est à nouveau examiné avant d'être affiché. Pour une image, c'est la
+      description demandée qui est contrôlée, car ces filtres ne lisent pas les images ; les consignes du modèle d'image excluent
+      masques, objets sacrés, personnes réelles et toute écriture. Si un contrôle est impossible, rien n'est affiché : le service
+      préfère se taire plutôt que de laisser passer.</li>
     <li><b>Transparence</b>Chaque proposition est présentée comme « proposition de l'IA », avec le nom du modèle. Les images portent
       la mention « IA », et les clips et films qui en contiennent l'indiquent dans la vidéo elle-même.</li>
   </ol>
@@ -108,7 +110,7 @@
   <h2>5. Limites</h2>
   <p>Aucun filtre n'est parfait. L'IA peut aussi se tromper en français, proposer un texte maladroit ou une image imparfaite.
   C'est pourquoi ses propositions ne sont jamais publiées telles quelles par MinDéWoo : elles servent d'inspiration à l'utilisateur,
-  qui reste l'auteur de sa création. Si l'allocation gratuite du jour est épuisée, l'aide de l'IA est indisponible jusqu'au lendemain.</p>
+  qui reste l'auteur de sa création. Si l'allocation gratuite du jour est épuisée, l'aide de l'IA est indisponible jusqu'au lendemain. Pour la protéger, chaque connexion est limitée à 8 demandes par minute.</p>
 
   <h2>6. Vos données</h2>
   <p>Seuls le texte de votre demande ou la description de l'image sont envoyés au service, pour produire la réponse.

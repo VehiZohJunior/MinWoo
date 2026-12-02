@@ -22,13 +22,13 @@
 <link rel="icon" type="image/png" href="icones/favicon-48.png">
 <link rel="apple-touch-icon" href="icones/apple-touch-icon.png">
 <meta name="apple-mobile-web-app-title" content="MinDéWoo">
-<script type="module" src="pwa.js?v=13"></script>
+<script type="module" src="pwa.js?v=14"></script>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,500;9..144,600;9..144,700&family=Noto+Sans:wght@400;500;700&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="../css/tokens.css">
 <link rel="stylesheet" href="../css/patterns.css">
-<link rel="stylesheet" href="../css/components.css?v=13">
+<link rel="stylesheet" href="../css/components.css?v=14">
 <style>
   .ecran { max-width: 520px; margin: 0 auto; padding: 0 var(--espace-4) var(--espace-8); min-height: 100vh; }
   .intro { padding: var(--espace-6) 0 var(--espace-5); text-align: center; }
@@ -157,7 +157,7 @@
 </main>
 
 <script type="module">
-  import { lexique, serieJours } from './donnees.js?v=13';
+  import { lexique, serieJours } from './donnees.js?v=14';
   const n = serieJours();
   if (n) { const b = document.getElementById('serie'); b.textContent = `Série de ${n} jour${n > 1 ? 's' : ''}`; b.hidden = false; }
   const tuiles = document.querySelectorAll('.tuile-langue[href*="langue="]');
