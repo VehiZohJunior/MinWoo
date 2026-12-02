@@ -15,6 +15,7 @@
   /* --- Braise : couleur signature MinWoo (usage sobre, jamais diluée) --- */
   --braise: #B7431E;
   --braise-sombre: #8F3417;
+  --braise-sur-indigo: #EC9470; /* braise en texte sur un fond toujours indigo (pied de page) : contraste 6 et plus */
   --braise-texte: #A83D1B; /* braise employée comme couleur de TEXTE : un cran plus foncée sur fond clair, éclaircie en mode sombre (contraste AA) */
 
   /* --- Accents kita : réservés aux événements (10% de l'interface, jamais en continu) --- */

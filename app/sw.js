@@ -4,7 +4,7 @@
 // - Voix : gardées dès la première écoute (ou avec « Garder les voix sur ce téléphone »).
 // À CHAQUE MISE EN LIGNE qui modifie un fichier de app/ ou css/, augmenter VERSION.
 
-const VERSION = 'v15';
+const VERSION = 'v16';
 const COQUILLE = `mindewoo-coquille-${VERSION}`;
 const CONTENUS = 'mindewoo-contenus';
 const VOIX = 'mindewoo-voix';
@@ -14,7 +14,7 @@ const FICHIERS_COQUILLE = [
   './', 'index.html', 'langue.html', 'histoire.html', 'carte.html', 'librairie.html', 'conversation.html', 'musique.html', 'cinema.html', 'parcours.html', 'exercice.html', 'reussite.html', 'profil.html', 'programme.html', 'lexique.html',
   'donnees.js', 'pwa.js', 'studio-rythme.js', 'studio-clip.js', 'studio-film.js', 'ia.js', 'manifest.webmanifest',
   'icones/icone-192.png', 'icones/icone-512.png', 'icones/apple-touch-icon.png', 'icones/favicon-48.png',
-  '../css/tokens.css', '../css/patterns.css', '../css/components.css',
+  '../css/tokens.css', '../css/patterns.css', '../css/components.css', '../css/cadre.css', '../js/cadre.js',
   '../content/curriculum/programme.json', '../content/geo/tonkpi.geojson',
 ];
 

@@ -1,0 +1,128 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>MinDéWoo — Comité scientifique</title>
+<meta name="description" content="Le comité scientifique de MinDéWoo : missions, composition, procédure de validation des données en yacouba (dan) et en toura, et comment le rejoindre.">
+<link rel="canonical" href="https://vehizohjunior.github.io/MinWoo/comite-scientifique.html">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="MinDéWoo">
+<meta property="og:locale" content="fr_FR">
+<meta property="og:title" content="MinDéWoo — Comité scientifique">
+<meta property="og:description" content="Le comité scientifique de MinDéWoo : missions, composition, procédure de validation des données en yacouba (dan) et en toura, et comment le rejoindre.">
+<meta property="og:url" content="https://vehizohjunior.github.io/MinWoo/comite-scientifique.html">
+<meta property="og:image" content="https://vehizohjunior.github.io/MinWoo/app/icones/partage.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="MinDéWoo : apprendre, documenter et transmettre le yacouba (dan) et le toura">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" type="image/png" href="app/icones/favicon-48.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,500;9..144,600;9..144,700&family=Noto+Sans:wght@400;500;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="css/tokens.css">
+<link rel="stylesheet" href="css/patterns.css">
+<link rel="stylesheet" href="css/components.css?v=16">
+<link rel="stylesheet" href="css/pages.css">
+<style>
+  .procedure { list-style: none; counter-reset: pas; padding: 0; margin: var(--espace-4) 0; display: grid; gap: var(--espace-3); }
+  .procedure li { counter-increment: pas; display: grid; grid-template-columns: 40px 1fr; gap: var(--espace-3); align-items: start; padding: var(--espace-4); border-radius: var(--rayon-lg); background: var(--surface-elevee); border: 1.5px solid var(--bordure); max-width: none; }
+  .procedure li::before { content: counter(pas); display: grid; place-items: center; width: 34px; height: 34px; border-radius: 50%; background: var(--braise); color: var(--coton); font-family: var(--police-titres); font-weight: 700; }
+  .procedure b { display: block; }
+  .procedure span { color: var(--texte-att); font-size: var(--taille-sm); }
+  .composition { border: 1.5px solid var(--bordure); border-radius: var(--rayon-lg); overflow: hidden; }
+  .composition .ligne { display: grid; gap: 2px; padding: var(--espace-4) var(--espace-5); border-bottom: 1px dashed var(--bordure); background: var(--surface-elevee); }
+  .composition .ligne:last-child { border-bottom: 0; }
+  @media (min-width: 620px) { .composition .ligne { grid-template-columns: 200px 1fr; gap: var(--espace-4); } }
+  .composition dt { font-size: var(--taille-xs); font-weight: 700; letter-spacing: 0.05em; text-transform: uppercase; color: var(--texte-att); padding-top: 3px; }
+  .composition dd { margin: 0; }
+</style>
+<link rel="stylesheet" href="css/cadre.css?v=16">
+</head>
+<body>
+<!-- cadre:entete -->
+<a class="site-saut" href="#contenu">Aller au contenu</a>
+<header class="site-entete">
+  <div class="site-barre">
+    <a class="marque site-marque" href="./" aria-label="MinDéWoo, accueil">MinDé<span class="accent">Woo</span></a>
+    <button class="site-menu-btn" type="button" aria-expanded="false" aria-controls="site-nav">Menu</button>
+    <nav class="site-nav" id="site-nav" aria-label="Navigation principale">
+      <ul class="site-groupes"><li class="site-groupe"><button class="site-groupe-btn" type="button" aria-expanded="false" aria-controls="site-g0">Apprendre</button><ul class="site-liens" id="site-g0"><li><a href="app/">Choisir une langue</a></li><li><a href="app/langue.html?langue=dan">Yacouba (dan)</a></li><li><a href="app/langue.html?langue=toura">Toura</a></li><li><a href="app/programme.html">Programme</a></li><li><a href="app/lexique.html" data-cadre-l>Lexique</a></li><li><a href="app/profil.html">Mon profil</a></li></ul></li><li class="site-groupe"><button class="site-groupe-btn" type="button" aria-expanded="false" aria-controls="site-g1">Découvrir</button><ul class="site-liens" id="site-g1"><li><a href="app/histoire.html" data-cadre-l>Histoire</a></li><li><a href="app/carte.html" data-cadre-l>Carte linguistique</a></li><li><a href="app/librairie.html" data-cadre-l>Librairie</a></li></ul></li><li class="site-groupe"><button class="site-groupe-btn" type="button" aria-expanded="false" aria-controls="site-g2">Pratiquer</button><ul class="site-liens" id="site-g2"><li><a href="app/conversation.html" data-cadre-l>Conversation guidée</a></li><li><a href="app/musique.html" data-cadre-l>Atelier musique</a></li><li><a href="app/cinema.html" data-cadre-l>Atelier cinéma</a></li></ul></li><li class="site-groupe"><button class="site-groupe-btn" type="button" aria-expanded="false" aria-controls="site-g3">Recherche</button><ul class="site-liens" id="site-g3"><li><a href="fondements.html">Fondements scientifiques</a></li><li><a href="chercheurs.html">Espace chercheurs</a></li><li><a href="chercheurs.html#donnees">Données à télécharger</a></li><li><a href="chercheurs.html#ouvrages">Bibliographie</a></li><li><a href="charte-ia.html">Charte de l&#x27;IA</a></li></ul></li><li class="site-groupe"><button class="site-groupe-btn" type="button" aria-expanded="false" aria-controls="site-g4">Le projet</button><ul class="site-liens" id="site-g4"><li><a href="a-propos.html">À propos</a></li><li><a href="comite-scientifique.html">Comité scientifique</a></li><li><a href="./#contribuer">Contribuer</a></li><li><a href="comite/">Espace du comité (connexion)</a></li><li><a href="confidentialite.html">Confidentialité</a></li><li><a href="mentions-legales.html">Mentions légales</a></li></ul></li></ul>
+      <a class="btn btn-primaire site-cta" href="app/">Apprendre une langue</a>
+    </nav>
+  </div>
+  <div class="motif-tisse" aria-hidden="true"></div>
+  <nav class="site-ariane" aria-label="Fil d'Ariane"><ol><li><a href="./">Accueil</a></li><li><span>Le projet</span></li><li><span aria-current="page">Comité scientifique</span></li></ol></nav>
+</header>
+<span id="contenu" tabindex="-1"></span>
+<script type="module" src="js/cadre.js?v=16"></script>
+<!-- /cadre:entete -->
+
+<main class="prose">
+  <p class="surtitre">Le projet</p>
+  <h1>Le comité scientifique</h1>
+  <p class="chapeau">Le comité scientifique est le garant de tout ce que MinDéWoo publie en yacouba (dan) et en toura.
+  Aucun mot, aucune phrase, aucun texte en langue n'est mis en ligne sans son visa.</p>
+
+  <h2>Missions</h2>
+  <div class="grille-cartes">
+    <div class="carte-info"><h3>Recueillir</h3><p>Noter les mots, les phrases et les textes auprès de locuteurs natifs, avec leur source et leur contexte d'emploi.</p></div>
+    <div class="carte-info"><h3>Enregistrer</h3><p>Enregistrer la voix des locuteurs, après leur consentement éclairé à une diffusion publique.</p></div>
+    <div class="carte-info"><h3>Valider</h3><p>Vérifier chaque fiche saisie par un autre membre : forme, tons, transcription, sens, exemples, source.</p></div>
+    <div class="carte-info"><h3>Décider</h3><p>Adopter la norme de référence, l'orthographe et la notation des tons, et dire ce qui peut être enseigné publiquement.</p></div>
+  </div>
+
+  <h2>Composition</h2>
+  <dl class="composition">
+    <div class="ligne"><dt>État</dt><dd>En constitution.</dd></div>
+    <div class="ligne"><dt>Coordination</dt><dd>VEHI ZOH, fondateur de MinDéWoo.</dd></div>
+    <div class="ligne"><dt>Profils recherchés</dt><dd>Linguistes spécialistes des langues mandé ; enseignants-chercheurs en sciences du langage, anthropologie et sciences de l'éducation ;
+      locuteurs natifs du yacouba et du toura, de différentes régions ; enseignants et alphabétiseurs.</dd></div>
+    <div class="ligne"><dt>Membres</dt><dd>La liste des membres sera publiée ici, avec l'accord de chacun, au fur et à mesure des adhésions.</dd></div>
+  </dl>
+
+  <h2>Comment une donnée est validée</h2>
+  <ol class="procedure">
+    <li><div><b>Saisie</b><span>Un membre crée une fiche dans la console du comité : forme, tons, transcription en alphabet phonétique international, sens, exemples, source.</span></div></li>
+    <li><div><b>Voix</b><span>Un locuteur natif enregistre la forme. Son consentement est consigné ; il choisit d'être cité par son nom ou par un pseudonyme.</span></div></li>
+    <li><div><b>Visa</b><span>Un second membre, différent de l'auteur de la fiche, vérifie tout. Il peut valider, demander une correction ou refuser.</span></div></li>
+    <li><div><b>Publication</b><span>Seules les fiches visées sont publiées. Chacune garde sa trace : qui l'a recueillie, qui l'a validée, et quand.</span></div></li>
+  </ol>
+  <div class="encadre"><p>Cette règle de la double validation est inscrite dans les règles de sécurité de la base de données :
+  personne, pas même l'administrateur, ne peut publier sa propre fiche sans le visa d'un autre membre.</p></div>
+
+  <h2>Principes éthiques</h2>
+  <ul>
+    <li>Consentement éclairé de chaque locuteur, retrait possible à tout moment.</li>
+    <li>Les paroles et savoirs réservés (rites, masques, initiation, médecine traditionnelle) ne sont jamais diffusés.</li>
+    <li>Les communautés gardent la maîtrise de leurs données, selon les principes CARE de gouvernance des données autochtones (Carroll et al. 2020).</li>
+    <li>L'intelligence artificielle n'écrit jamais dans les langues locales. <a href="charte-ia.html">Charte de l'IA</a></li>
+  </ul>
+
+  <h2>Rejoindre le comité</h2>
+  <p>Vous êtes linguiste, enseignant, chercheur ou locuteur du yacouba ou du toura ?
+  <a href="mailto:zohjunior@gmail.com?subject=Rejoindre%20le%20comit%C3%A9%20scientifique%20MinD%C3%A9Woo">Écrivez au comité</a> en indiquant votre langue, votre région et votre domaine.</p>
+  <p>Le cadre théorique et méthodologique est détaillé dans les <a href="fondements.html">fondements scientifiques</a>.</p>
+</main>
+
+<!-- cadre:pied -->
+<footer class="site-pied">
+  <div class="motif-tisse" aria-hidden="true"></div>
+  <div class="site-pied-grille">
+    <div class="site-pied-marque">
+      <a class="marque" href="./">MinDé<span class="accent">Woo</span></a>
+      <p>Apprendre, documenter et transmettre les langues mandé-sud de Côte d'Ivoire : yacouba (dan, ISO 639-3 dnj) et toura (neb).</p>
+      <p>Chaque contenu en langue vient d'un locuteur natif et porte le visa du comité scientifique.</p>
+    </div>
+    <div><p class="site-pied-titre">Apprendre</p><ul><li><a href="app/">Choisir une langue</a></li><li><a href="app/langue.html?langue=dan">Yacouba (dan)</a></li><li><a href="app/langue.html?langue=toura">Toura</a></li><li><a href="app/programme.html">Programme</a></li><li><a href="app/lexique.html" data-cadre-l>Lexique</a></li><li><a href="app/profil.html">Mon profil</a></li></ul></div><div><p class="site-pied-titre">Découvrir</p><ul><li><a href="app/histoire.html" data-cadre-l>Histoire</a></li><li><a href="app/carte.html" data-cadre-l>Carte linguistique</a></li><li><a href="app/librairie.html" data-cadre-l>Librairie</a></li></ul></div><div><p class="site-pied-titre">Pratiquer</p><ul><li><a href="app/conversation.html" data-cadre-l>Conversation guidée</a></li><li><a href="app/musique.html" data-cadre-l>Atelier musique</a></li><li><a href="app/cinema.html" data-cadre-l>Atelier cinéma</a></li></ul></div><div><p class="site-pied-titre">Recherche</p><ul><li><a href="fondements.html">Fondements scientifiques</a></li><li><a href="chercheurs.html">Espace chercheurs</a></li><li><a href="chercheurs.html#donnees">Données à télécharger</a></li><li><a href="chercheurs.html#ouvrages">Bibliographie</a></li><li><a href="charte-ia.html">Charte de l&#x27;IA</a></li></ul></div><div><p class="site-pied-titre">Le projet</p><ul><li><a href="a-propos.html">À propos</a></li><li><a href="comite-scientifique.html">Comité scientifique</a></li><li><a href="./#contribuer">Contribuer</a></li><li><a href="comite/">Espace du comité (connexion)</a></li><li><a href="confidentialite.html">Confidentialité</a></li><li><a href="mentions-legales.html">Mentions légales</a></li></ul></div>
+  </div>
+  <div class="site-pied-bas">
+    <span>© 2026 MinDéWoo · Éditeur : VEHI ZOH</span>
+    <span>Données réutilisables en citant MinDéWoo, sans usage commercial · <a href="chercheurs.html">Conditions</a></span>
+    <span>Version du site : 2 décembre 2026</span>
+  </div>
+</footer>
+<!-- /cadre:pied -->
+</body>
+</html>

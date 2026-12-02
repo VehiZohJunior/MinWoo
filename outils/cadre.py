@@ -1,0 +1,184 @@
+"""Écrit l'en-tête (menu + fil d'Ariane) et le pied de page communs dans toutes les pages publiques de MinDéWoo.
+
+Usage (depuis la racine du dépôt) :  python outils/cadre.py
+- Chaque page contient les repères <!-- cadre:entete --> ... <!-- /cadre:entete --> et <!-- cadre:pied --> ... <!-- /cadre:pied -->.
+- Le script remplace ce qui se trouve entre les repères : pour changer le menu ou le pied de page, modifier CE fichier puis le relancer.
+- VERSION doit suivre la VERSION du service hors connexion (app/sw.js) et les ?v= des autres fichiers.
+"""
+from html import escape
+from pathlib import Path
+import re
+
+RACINE = Path(__file__).resolve().parent.parent
+VERSION = '16'
+DATE_SITE = '2 décembre 2026'
+
+# Menu : (titre du groupe, [(libellé, chemin depuis la racine, dépend de la langue choisie)])
+MENU = [
+    ('Apprendre', [
+        ('Choisir une langue', 'app/', False),
+        ('Yacouba (dan)', 'app/langue.html?langue=dan', False),
+        ('Toura', 'app/langue.html?langue=toura', False),
+        ('Programme', 'app/programme.html', False),
+        ('Lexique', 'app/lexique.html', True),
+        ('Mon profil', 'app/profil.html', False),
+    ]),
+    ('Découvrir', [
+        ('Histoire', 'app/histoire.html', True),
+        ('Carte linguistique', 'app/carte.html', True),
+        ('Librairie', 'app/librairie.html', True),
+    ]),
+    ('Pratiquer', [
+        ('Conversation guidée', 'app/conversation.html', True),
+        ('Atelier musique', 'app/musique.html', True),
+        ('Atelier cinéma', 'app/cinema.html', True),
+    ]),
+    ('Recherche', [
+        ('Fondements scientifiques', 'fondements.html', False),
+        ('Espace chercheurs', 'chercheurs.html', False),
+        ('Données à télécharger', 'chercheurs.html#donnees', False),
+        ('Bibliographie', 'chercheurs.html#ouvrages', False),
+        ("Charte de l'IA", 'charte-ia.html', False),
+    ]),
+    ('Le projet', [
+        ('À propos', 'a-propos.html', False),
+        ('Comité scientifique', 'comite-scientifique.html', False),
+        ('Contribuer', '#contribuer', False),
+        ('Espace du comité (connexion)', 'comite/', False),
+        ('Confidentialité', 'confidentialite.html', False),
+        ('Mentions légales', 'mentions-legales.html', False),
+    ]),
+]
+
+LANGUE = object()  # repère : lien vers la page de la langue en cours (nom rempli par js/cadre.js)
+
+# Fil d'Ariane de chaque page : éléments après « Accueil ». Texte seul = rubrique sans page ; le dernier = page en cours.
+PAGES = {
+    'index.html': None,
+    '404.html': None,
+    'fondements.html': ['Recherche', 'Fondements scientifiques'],
+    'chercheurs.html': ['Recherche', 'Espace chercheurs'],
+    'charte-ia.html': ['Recherche', "Charte de l'IA"],
+    'a-propos.html': ['Le projet', 'À propos'],
+    'comite-scientifique.html': ['Le projet', 'Comité scientifique'],
+    'confidentialite.html': ['Le projet', 'Confidentialité'],
+    'mentions-legales.html': ['Le projet', 'Mentions légales'],
+    'app/index.html': ['Apprendre', 'Choisir une langue'],
+    'app/programme.html': ['Apprendre', 'Programme'],
+    'app/profil.html': ['Apprendre', 'Mon profil'],
+    'app/langue.html': [LANGUE],
+    'app/parcours.html': [LANGUE, 'Parcours'],
+    'app/lexique.html': [LANGUE, 'Lexique'],
+    'app/histoire.html': [LANGUE, 'Histoire'],
+    'app/carte.html': [LANGUE, 'Carte linguistique'],
+    'app/librairie.html': [LANGUE, 'Librairie'],
+    'app/conversation.html': [LANGUE, 'Conversation guidée'],
+    'app/musique.html': [LANGUE, 'Atelier musique'],
+    'app/cinema.html': [LANGUE, 'Atelier cinéma'],
+}
+
+
+def prefixe(page):
+    if page == '404.html':
+        return '/MinWoo/'  # la page 404 est servie à n'importe quelle adresse : chemins absolus
+    return '../' * page.count('/')
+
+
+def lien(p, chemin):
+    accueil = p or './'
+    if chemin.startswith('#'):
+        return accueil + chemin
+    return p + chemin
+
+
+def entete(page):
+    p = prefixe(page)
+    groupes = []
+    for i, (titre, liens) in enumerate(MENU):
+        items = ''.join(
+            f'<li><a href="{escape(lien(p, c))}"{" data-cadre-l" if l else ""}>{escape(t)}</a></li>' for t, c, l in liens)
+        groupes.append(
+            f'<li class="site-groupe"><button class="site-groupe-btn" type="button" aria-expanded="false" aria-controls="site-g{i}">{escape(titre)}</button>'
+            f'<ul class="site-liens" id="site-g{i}">{items}</ul></li>')
+    ariane = ''
+    fil = PAGES[page]
+    if fil:
+        elems = [f'<li><a href="{p or "./"}">Accueil</a></li>']
+        for j, e in enumerate(fil):
+            dernier = j == len(fil) - 1
+            if e is LANGUE:
+                courant = ' aria-current="page"' if dernier else ''
+                elems.append(f'<li><a href="{p}app/langue.html" data-cadre-langue{courant}>Langue</a></li>')
+            elif dernier:
+                elems.append(f'<li><span aria-current="page">{escape(e)}</span></li>')
+            else:
+                elems.append(f'<li><span>{escape(e)}</span></li>')
+        ariane = f'\n  <nav class="site-ariane" aria-label="Fil d\'Ariane"><ol>{"".join(elems)}</ol></nav>'
+    return f'''<!-- cadre:entete -->
+<a class="site-saut" href="#contenu">Aller au contenu</a>
+<header class="site-entete">
+  <div class="site-barre">
+    <a class="marque site-marque" href="{p or './'}" aria-label="MinDéWoo, accueil">MinDé<span class="accent">Woo</span></a>
+    <button class="site-menu-btn" type="button" aria-expanded="false" aria-controls="site-nav">Menu</button>
+    <nav class="site-nav" id="site-nav" aria-label="Navigation principale">
+      <ul class="site-groupes">{''.join(groupes)}</ul>
+      <a class="btn btn-primaire site-cta" href="{p}app/">Apprendre une langue</a>
+    </nav>
+  </div>
+  <div class="motif-tisse" aria-hidden="true"></div>{ariane}
+</header>
+<span id="contenu" tabindex="-1"></span>
+<script type="module" src="{p}js/cadre.js?v={VERSION}"></script>
+<!-- /cadre:entete -->'''
+
+
+def pied(page):
+    p = prefixe(page)
+    colonnes = ''.join(
+        f'<div><p class="site-pied-titre">{escape(titre)}</p><ul>'
+        + ''.join(f'<li><a href="{escape(lien(p, c))}"{" data-cadre-l" if l else ""}>{escape(t)}</a></li>' for t, c, l in liens)
+        + '</ul></div>' for titre, liens in MENU)
+    return f'''<!-- cadre:pied -->
+<footer class="site-pied">
+  <div class="motif-tisse" aria-hidden="true"></div>
+  <div class="site-pied-grille">
+    <div class="site-pied-marque">
+      <a class="marque" href="{p or './'}">MinDé<span class="accent">Woo</span></a>
+      <p>Apprendre, documenter et transmettre les langues mandé-sud de Côte d'Ivoire : yacouba (dan, ISO 639-3 dnj) et toura (neb).</p>
+      <p>Chaque contenu en langue vient d'un locuteur natif et porte le visa du comité scientifique.</p>
+    </div>
+    {colonnes}
+  </div>
+  <div class="site-pied-bas">
+    <span>© 2026 MinDéWoo · Éditeur : VEHI ZOH</span>
+    <span>Données réutilisables en citant MinDéWoo, sans usage commercial · <a href="{p}chercheurs.html">Conditions</a></span>
+    <span>Version du site : {DATE_SITE}</span>
+  </div>
+</footer>
+<!-- /cadre:pied -->'''
+
+
+def remplacer(texte, nom, bloc, page):
+    motif = re.compile(rf'<!-- cadre:{nom} -->.*?<!-- /cadre:{nom} -->', re.S)
+    if not motif.search(texte):
+        raise SystemExit(f'{page} : repère <!-- cadre:{nom} --> introuvable')
+    return motif.sub(lambda m: bloc, texte, count=1)
+
+
+def main():
+    for page in PAGES:
+        f = RACINE / page
+        t = f.read_text(encoding='utf-8')
+        p = prefixe(page)
+        feuille = f'<link rel="stylesheet" href="{p}css/cadre.css?v={VERSION}">'
+        t = re.sub(r'<link rel="stylesheet" href="[^"]*css/cadre\.css[^"]*">', feuille, t)
+        if feuille not in t:
+            t = t.replace('</head>', f'{feuille}\n</head>', 1)
+        t = remplacer(t, 'entete', entete(page), page)
+        t = remplacer(t, 'pied', pied(page), page)
+        f.write_text(t, encoding='utf-8', newline='')
+        print('cadre écrit :', page)
+
+
+if __name__ == '__main__':
+    main()

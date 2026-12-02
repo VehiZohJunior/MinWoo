@@ -22,13 +22,13 @@
 <link rel="icon" type="image/png" href="icones/favicon-48.png">
 <link rel="apple-touch-icon" href="icones/apple-touch-icon.png">
 <meta name="apple-mobile-web-app-title" content="MinDéWoo">
-<script type="module" src="pwa.js?v=15"></script>
+<script type="module" src="pwa.js?v=16"></script>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,500;9..144,600;9..144,700&family=Noto+Sans:wght@400;500;700&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="../css/tokens.css">
 <link rel="stylesheet" href="../css/patterns.css">
-<link rel="stylesheet" href="../css/components.css?v=15">
+<link rel="stylesheet" href="../css/components.css?v=16">
 <style>
   :focus-visible { outline: 3px solid var(--braise); outline-offset: 2px; }
   .entete { display: flex; align-items: center; gap: var(--espace-3); padding: var(--espace-4) var(--espace-5); max-width: 760px; margin: 0 auto; }
@@ -89,13 +89,26 @@
   .auteurs li { margin-bottom: 6px; }
   .auteurs .btn { display: inline-flex; }
 </style>
+<link rel="stylesheet" href="../css/cadre.css?v=16">
 </head>
 <body>
-<div class="motif-tisse"></div>
-<div class="entete">
-  <a class="retour" id="retour" href="langue.html" aria-label="Retour à la page de la langue">←</a>
-  <span class="titre-page">Librairie</span>
-</div>
+<!-- cadre:entete -->
+<a class="site-saut" href="#contenu">Aller au contenu</a>
+<header class="site-entete">
+  <div class="site-barre">
+    <a class="marque site-marque" href="../" aria-label="MinDéWoo, accueil">MinDé<span class="accent">Woo</span></a>
+    <button class="site-menu-btn" type="button" aria-expanded="false" aria-controls="site-nav">Menu</button>
+    <nav class="site-nav" id="site-nav" aria-label="Navigation principale">
+      <ul class="site-groupes"><li class="site-groupe"><button class="site-groupe-btn" type="button" aria-expanded="false" aria-controls="site-g0">Apprendre</button><ul class="site-liens" id="site-g0"><li><a href="../app/">Choisir une langue</a></li><li><a href="../app/langue.html?langue=dan">Yacouba (dan)</a></li><li><a href="../app/langue.html?langue=toura">Toura</a></li><li><a href="../app/programme.html">Programme</a></li><li><a href="../app/lexique.html" data-cadre-l>Lexique</a></li><li><a href="../app/profil.html">Mon profil</a></li></ul></li><li class="site-groupe"><button class="site-groupe-btn" type="button" aria-expanded="false" aria-controls="site-g1">Découvrir</button><ul class="site-liens" id="site-g1"><li><a href="../app/histoire.html" data-cadre-l>Histoire</a></li><li><a href="../app/carte.html" data-cadre-l>Carte linguistique</a></li><li><a href="../app/librairie.html" data-cadre-l>Librairie</a></li></ul></li><li class="site-groupe"><button class="site-groupe-btn" type="button" aria-expanded="false" aria-controls="site-g2">Pratiquer</button><ul class="site-liens" id="site-g2"><li><a href="../app/conversation.html" data-cadre-l>Conversation guidée</a></li><li><a href="../app/musique.html" data-cadre-l>Atelier musique</a></li><li><a href="../app/cinema.html" data-cadre-l>Atelier cinéma</a></li></ul></li><li class="site-groupe"><button class="site-groupe-btn" type="button" aria-expanded="false" aria-controls="site-g3">Recherche</button><ul class="site-liens" id="site-g3"><li><a href="../fondements.html">Fondements scientifiques</a></li><li><a href="../chercheurs.html">Espace chercheurs</a></li><li><a href="../chercheurs.html#donnees">Données à télécharger</a></li><li><a href="../chercheurs.html#ouvrages">Bibliographie</a></li><li><a href="../charte-ia.html">Charte de l&#x27;IA</a></li></ul></li><li class="site-groupe"><button class="site-groupe-btn" type="button" aria-expanded="false" aria-controls="site-g4">Le projet</button><ul class="site-liens" id="site-g4"><li><a href="../a-propos.html">À propos</a></li><li><a href="../comite-scientifique.html">Comité scientifique</a></li><li><a href="../#contribuer">Contribuer</a></li><li><a href="../comite/">Espace du comité (connexion)</a></li><li><a href="../confidentialite.html">Confidentialité</a></li><li><a href="../mentions-legales.html">Mentions légales</a></li></ul></li></ul>
+      <a class="btn btn-primaire site-cta" href="../app/">Apprendre une langue</a>
+    </nav>
+  </div>
+  <div class="motif-tisse" aria-hidden="true"></div>
+  <nav class="site-ariane" aria-label="Fil d'Ariane"><ol><li><a href="../">Accueil</a></li><li><a href="../app/langue.html" data-cadre-langue>Langue</a></li><li><span aria-current="page">Librairie</span></li></ol></nav>
+</header>
+<span id="contenu" tabindex="-1"></span>
+<script type="module" src="../js/cadre.js?v=16"></script>
+<!-- /cadre:entete -->
 
 <main class="scene">
   <h1 id="titre">Librairie</h1>
@@ -152,7 +165,8 @@
 </main>
 
 <script type="module">
-  import { LANGUES, langueChoisie, esc } from './donnees.js?v=15';
+  import { referenceScientifique } from '../js/cadre.js?v=16';
+  import { LANGUES, langueChoisie, esc } from './donnees.js?v=16';
 
   const RAYONS = [
     { id: 'grammaire', titre: 'Grammaire et syntaxe', texte: 'Description de la langue, de la phrase et de ses formes.' },
@@ -182,7 +196,6 @@
   const L = LANGUES[langue];
   const nomComplet = langue === 'dan' ? 'yacouba (dan)' : 'toura';
   document.title = `MinDéWoo — Librairie du ${L.nom.toLowerCase()}`;
-  document.getElementById('retour').href = `langue.html?langue=${langue}`;
   document.getElementById('titre').textContent = `Librairie du ${nomComplet}`;
 
   const libres = LIBRES[langue] || [];
@@ -216,6 +229,30 @@
       </article>`).join('')
     : `<div class="vide">Aucun ouvrage en accès libre n'a encore été vérifié pour le ${nomComplet}.
        Les ouvrages de référence sont listés dans l'<a href="../chercheurs.html#ouvrages">espace chercheurs</a>.</div>`;
+  referenceScientifique({
+    titre: `Librairie du ${nomComplet}`,
+    statut: 'Vitrine : documents en cours de dépôt',
+    sources: ['Ouvrages en accès libre : notices et liens de leur éditeur (Mandenkan, LLACAN, OpenEdition), vérifiés le 2 décembre 2026.'],
+    validation: "Chaque document est mis en rayon avec l'accord écrit de son auteur et après vérification par le comité scientifique. MinDéWoo n'héberge ni ne vend aucun ouvrage sans cet accord. <a href=\"../comite-scientifique.html\">Le comité</a>",
+  });
 </script>
+<!-- cadre:pied -->
+<footer class="site-pied">
+  <div class="motif-tisse" aria-hidden="true"></div>
+  <div class="site-pied-grille">
+    <div class="site-pied-marque">
+      <a class="marque" href="../">MinDé<span class="accent">Woo</span></a>
+      <p>Apprendre, documenter et transmettre les langues mandé-sud de Côte d'Ivoire : yacouba (dan, ISO 639-3 dnj) et toura (neb).</p>
+      <p>Chaque contenu en langue vient d'un locuteur natif et porte le visa du comité scientifique.</p>
+    </div>
+    <div><p class="site-pied-titre">Apprendre</p><ul><li><a href="../app/">Choisir une langue</a></li><li><a href="../app/langue.html?langue=dan">Yacouba (dan)</a></li><li><a href="../app/langue.html?langue=toura">Toura</a></li><li><a href="../app/programme.html">Programme</a></li><li><a href="../app/lexique.html" data-cadre-l>Lexique</a></li><li><a href="../app/profil.html">Mon profil</a></li></ul></div><div><p class="site-pied-titre">Découvrir</p><ul><li><a href="../app/histoire.html" data-cadre-l>Histoire</a></li><li><a href="../app/carte.html" data-cadre-l>Carte linguistique</a></li><li><a href="../app/librairie.html" data-cadre-l>Librairie</a></li></ul></div><div><p class="site-pied-titre">Pratiquer</p><ul><li><a href="../app/conversation.html" data-cadre-l>Conversation guidée</a></li><li><a href="../app/musique.html" data-cadre-l>Atelier musique</a></li><li><a href="../app/cinema.html" data-cadre-l>Atelier cinéma</a></li></ul></div><div><p class="site-pied-titre">Recherche</p><ul><li><a href="../fondements.html">Fondements scientifiques</a></li><li><a href="../chercheurs.html">Espace chercheurs</a></li><li><a href="../chercheurs.html#donnees">Données à télécharger</a></li><li><a href="../chercheurs.html#ouvrages">Bibliographie</a></li><li><a href="../charte-ia.html">Charte de l&#x27;IA</a></li></ul></div><div><p class="site-pied-titre">Le projet</p><ul><li><a href="../a-propos.html">À propos</a></li><li><a href="../comite-scientifique.html">Comité scientifique</a></li><li><a href="../#contribuer">Contribuer</a></li><li><a href="../comite/">Espace du comité (connexion)</a></li><li><a href="../confidentialite.html">Confidentialité</a></li><li><a href="../mentions-legales.html">Mentions légales</a></li></ul></div>
+  </div>
+  <div class="site-pied-bas">
+    <span>© 2026 MinDéWoo · Éditeur : VEHI ZOH</span>
+    <span>Données réutilisables en citant MinDéWoo, sans usage commercial · <a href="../chercheurs.html">Conditions</a></span>
+    <span>Version du site : 2 décembre 2026</span>
+  </div>
+</footer>
+<!-- /cadre:pied -->
 </body>
 </html>
