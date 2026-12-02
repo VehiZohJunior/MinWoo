@@ -19,6 +19,8 @@
 .site-groupe-btn { display: inline-flex; align-items: center; gap: 6px; background: none; border: 0; border-radius: var(--rayon-sm); padding: 10px 12px; font: inherit; font-family: var(--police-titres); font-size: 0.95rem; font-weight: 500; color: var(--texte); cursor: pointer; }
 .site-groupe-btn::after { content: ''; width: 6px; height: 6px; border-right: 2px solid currentColor; border-bottom: 2px solid currentColor; transform: translateY(-2px) rotate(45deg); transition: transform var(--duree-rapide) var(--easing); }
 .site-groupe-btn[aria-expanded="true"]::after { transform: translateY(1px) rotate(-135deg); }
+.site-direct::after { display: none; }
+.site-direct { text-decoration: none; }
 .site-groupe-btn:hover, .site-groupe-btn[aria-expanded="true"] { background: var(--surface); }
 .site-groupe.actif > .site-groupe-btn { color: var(--braise-texte); box-shadow: inset 0 -2px 0 var(--ciel-fort); border-radius: 0; }
 .site-liens { list-style: none; margin: 0; padding: var(--espace-2); }
@@ -49,16 +51,14 @@
 .pilule-grande, .btn.pilule-grande { padding: 13px 26px; font-size: var(--taille-base); }
 .site-groupe-btn.pilule { padding: 8px 16px; }
 .site-groupe.actif > .site-groupe-btn.pilule { color: var(--pilule-texte); box-shadow: 0 0 0 3px var(--pilule-halo); border-radius: var(--rayon-full); }
-/* Écrans moyens : pilules plus serrées pour que le menu et le bouton tiennent sur une ligne. */
-@media (min-width: 1000px) and (max-width: 1199px) {
-  .site-barre { gap: var(--espace-3); }
-  .site-nav, .site-groupes { gap: 6px; }
-  .site-groupe-btn.pilule { padding: 6px 11px; font-size: 0.85rem; }
-  .site-entete .btn.pilule.site-cta { padding: 6px 13px; font-size: 0.85rem; }
-}
-
-/* Ordinateur : menus déroulants */
+/* Ordinateur : menus déroulants. L'en-tête a deux rangées : la marque et le bouton en haut,
+   toutes les pilules du menu en dessous, alignées sur le même bord gauche que la marque. */
 @media (min-width: 1000px) {
+  .site-barre { display: grid; grid-template-columns: 1fr auto; align-items: center; row-gap: 12px; padding: 12px var(--espace-5) 14px; }
+  .site-nav { display: contents; }
+  .site-marque { grid-row: 1; grid-column: 1; justify-self: start; }
+  .site-entete .site-cta { grid-row: 1; grid-column: 2; justify-self: end; }
+  .site-groupes { grid-row: 2; grid-column: 1 / -1; flex-wrap: wrap; gap: var(--espace-2); }
   .site-liens { display: none; position: absolute; top: calc(100% + 6px); left: 0; min-width: 250px; background: var(--surface-elevee); border: 1.5px solid var(--bordure); border-radius: var(--rayon-md); box-shadow: var(--ombre-md); }
   .site-groupe-btn[aria-expanded="true"] + .site-liens { display: block; }
   .site-groupe:last-child .site-liens { left: auto; right: 0; }

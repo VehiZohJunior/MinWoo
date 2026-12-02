@@ -10,10 +10,11 @@ from pathlib import Path
 import re
 
 RACINE = Path(__file__).resolve().parent.parent
-VERSION = '24'
+VERSION = '25'
 DATE_SITE = '2 décembre 2026'
 
 # Menu : (titre du groupe, [(libellé, chemin depuis la racine, dépend de la langue choisie)])
+#        ou lien direct sans menu déroulant : (libellé, chemin, dépend de la langue choisie)
 MENU = [
     ('Apprendre', [
         ('Choisir une langue', 'app/', False),
@@ -24,13 +25,14 @@ MENU = [
     ('Découvrir', [
         ('Histoire', 'app/histoire.html', True),
         ('Carte linguistique', 'app/carte.html', True),
-        ('Librairie', 'app/librairie.html', True),
     ]),
     ('Pratiquer', [
         ('Conversation guidée', 'app/conversation.html', True),
         ('Atelier musique', 'app/musique.html', True),
         ('Atelier cinéma', 'app/cinema.html', True),
     ]),
+    ('Librairie', 'app/librairie.html', True),
+    ("Parler à l'IA MinDéWoo", 'app/parler-ia.html', False),
     ('Recherche', [
         ('Fondements scientifiques', 'fondements.html', False),
         ('Espace chercheurs', 'chercheurs.html', False),
@@ -75,6 +77,7 @@ PAGES = {
     'app/conversation.html': [LANGUE, 'Conversation guidée'],
     'app/musique.html': [LANGUE, 'Atelier musique'],
     'app/cinema.html': [LANGUE, 'Atelier cinéma'],
+    'app/parler-ia.html': ["Parler à l'IA MinDéWoo"],
 }
 
 
@@ -94,7 +97,13 @@ def lien(p, chemin):
 def entete(page):
     p = prefixe(page)
     groupes = []
-    for i, (titre, liens) in enumerate(MENU):
+    for i, entree in enumerate(MENU):
+        if isinstance(entree[1], str):  # lien direct
+            titre, chemin, l = entree
+            groupes.append(
+                f'<li class="site-groupe"><a class="site-groupe-btn site-direct pilule" href="{escape(lien(p, chemin))}"{" data-cadre-l" if l else ""}>{escape(titre)}</a></li>')
+            continue
+        titre, liens = entree
         items = ''.join(
             f'<li><a href="{escape(lien(p, c))}"{" data-cadre-l" if l else ""}>{escape(t)}</a></li>' for t, c, l in liens)
         groupes.append(

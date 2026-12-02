@@ -53,7 +53,7 @@ function preparerMenu() {
   // Page en cours : marquée dans le menu, et son groupe mis en valeur.
   const chemin = (p) => p.replace(/index\.html$/, '');
   const langueIci = new URLSearchParams(location.search).get('langue');
-  for (const a of nav.querySelectorAll('.site-liens a')) {
+  for (const a of nav.querySelectorAll('.site-liens a, a.site-direct')) {
     const u = new URL(a.href);
     if (u.hash || u.origin !== location.origin || chemin(u.pathname) !== chemin(location.pathname)) continue;
     if (!a.hasAttribute('data-cadre-l') && u.searchParams.has('langue') && u.searchParams.get('langue') !== langueIci) continue;

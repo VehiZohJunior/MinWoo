@@ -1,0 +1,244 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>MinDéWoo — Parler à l'IA MinDéWoo</title>
+<meta name="description" content="Discuter en français avec l'IA MinDéWoo : conseils pour apprendre, aide pour utiliser le site, aide à l'écriture en français. Gratuit ; l'IA n'écrit jamais en yacouba, en toura ni en gouro.">
+<link rel="canonical" href="https://vehizohjunior.github.io/MinWoo/app/parler-ia.html">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="MinDéWoo">
+<meta property="og:locale" content="fr_FR">
+<meta property="og:title" content="MinDéWoo — Parler à l'IA MinDéWoo">
+<meta property="og:description" content="Discuter en français avec l'IA MinDéWoo : conseils pour apprendre, aide pour utiliser le site, aide à l'écriture en français. Gratuit ; l'IA n'écrit jamais en yacouba, en toura ni en gouro.">
+<meta property="og:url" content="https://vehizohjunior.github.io/MinWoo/app/parler-ia.html">
+<meta property="og:image" content="https://vehizohjunior.github.io/MinWoo/app/icones/partage.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="MinDéWoo : apprendre, documenter et transmettre le yacouba (dan) et le toura">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="manifest" href="manifest.webmanifest">
+<meta name="theme-color" content="#1F3868">
+<link rel="icon" type="image/png" href="icones/favicon-48.png">
+<link rel="apple-touch-icon" href="icones/apple-touch-icon.png">
+<meta name="apple-mobile-web-app-title" content="MinDéWoo">
+<script type="module" src="pwa.js?v=25"></script>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Outfit:wght@400;500;600;700&family=Noto+Sans:wght@400;500;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../css/tokens.css">
+<link rel="stylesheet" href="../css/patterns.css">
+<link rel="stylesheet" href="../css/components.css?v=25">
+<style>
+  :focus-visible { outline: 3px solid var(--braise); outline-offset: 2px; }
+  .scene { max-width: 760px; margin: 0 auto; padding: 0 var(--espace-5) var(--espace-8); }
+  .scene h1 { font-size: var(--taille-2xl); margin: var(--espace-5) 0 var(--espace-2); }
+  .chapeau { color: var(--texte-att); margin: 0 0 var(--espace-4); }
+  .regles { display: flex; flex-wrap: wrap; gap: var(--espace-2); margin: 0 0 var(--espace-5); padding: 0; list-style: none; }
+  .regles li { padding: 6px 12px; border-radius: var(--rayon-full); background: var(--surface); font-size: var(--taille-xs); color: var(--texte-att); }
+
+  /* La conversation : une carte, le fil défile, la zone d'écriture reste en bas. */
+  .discussion { display: flex; flex-direction: column; border: 1.5px solid var(--bordure); border-radius: var(--rayon-xl); background: var(--surface-elevee); overflow: hidden; }
+  .fil { display: flex; flex-direction: column; gap: var(--espace-4); min-height: 320px; max-height: min(62vh, 620px); overflow-y: auto; padding: var(--espace-5); scroll-behavior: smooth; }
+  .message { display: flex; gap: var(--espace-3); align-items: flex-start; max-width: 92%; }
+  .message .bulle { padding: var(--espace-3) var(--espace-4); border-radius: var(--rayon-lg); line-height: 1.6; overflow-wrap: anywhere; }
+  .message.ia .bulle { background: var(--surface); border-top-left-radius: 4px; }
+  .message.moi { align-self: flex-end; flex-direction: row-reverse; }
+  .message.moi .bulle { background: var(--pilule-fond); color: var(--pilule-texte); border-top-right-radius: 4px; white-space: pre-wrap; }
+  .avatar { flex: none; display: grid; place-items: center; width: 36px; height: 36px; border-radius: 50%; border: 2px solid transparent;
+    background: linear-gradient(var(--pilule-fond), var(--pilule-fond)) padding-box, linear-gradient(135deg, var(--pilule-bleu), var(--pilule-violet), var(--pilule-rose)) border-box; }
+  .avatar .tons { width: 18px; height: 14px; color: var(--ciel); }
+  .bulle .ia-titre { display: block; margin-top: var(--espace-2); font-family: var(--police-titres); }
+  .mention-ia { margin: var(--espace-2) 0 0; padding-top: var(--espace-2); border-top: 1px dashed var(--bordure); font-size: var(--taille-xs); color: var(--texte-att); }
+  .mention-ia a { color: var(--texte-att); }
+  .message.erreur .bulle { background: transparent; border: 1.5px dashed var(--bordure); color: var(--texte-att); }
+  .attente .bulle { color: var(--texte-att); }
+  .points::after { content: '…'; animation: points 1.2s steps(4) infinite; display: inline-block; width: 1.2em; overflow: hidden; vertical-align: bottom; }
+  @keyframes points { 0% { width: 0; } 100% { width: 1.2em; } }
+  @media (prefers-reduced-motion: reduce) { .points::after { animation: none; } }
+
+  .suggestions { display: flex; flex-wrap: wrap; gap: var(--espace-2); padding: 0 var(--espace-5) var(--espace-4); }
+  .suggestions button { padding: 8px 14px; border: 1.5px solid var(--bordure); border-radius: var(--rayon-full); background: var(--bg); color: var(--texte); font: inherit; font-size: var(--taille-sm); text-align: left; cursor: pointer; }
+  .suggestions button:hover { border-color: var(--pilule-violet); }
+
+  .ecrire { display: flex; gap: var(--espace-3); align-items: flex-end; padding: var(--espace-4) var(--espace-5); border-top: 1px solid var(--bordure); background: var(--bg); }
+  .ecrire textarea { flex: 1; min-height: 48px; max-height: 180px; resize: none; padding: 12px 16px; border: 1.5px solid var(--bordure); border-radius: var(--rayon-lg); background: var(--surface-elevee); color: var(--texte); font: inherit; line-height: 1.5; }
+  .ecrire textarea:focus { border-color: var(--pilule-violet); outline: none; box-shadow: 0 0 0 3px var(--pilule-halo); }
+  .ecrire .pilule { padding: 12px 22px; }
+  .ecrire .pilule:disabled { opacity: 0.55; cursor: wait; }
+  .bas-discussion { display: flex; flex-wrap: wrap; justify-content: space-between; gap: var(--espace-2) var(--espace-4); margin-top: var(--espace-3); font-size: var(--taille-xs); color: var(--texte-att); }
+  .bas-discussion button { padding: 0; border: 0; background: none; font: inherit; color: var(--texte-att); text-decoration: underline; cursor: pointer; }
+  .avertissement { margin: var(--espace-3) 0 0; font-size: var(--taille-xs); color: var(--texte-att); }
+  .avertissement a { color: var(--texte-att); }
+  .visuellement-cache { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
+  @media (max-width: 560px) {
+    .fil { padding: var(--espace-4); max-height: 58vh; }
+    .ecrire { padding: var(--espace-3); }
+    .ecrire .pilule { padding: 12px 16px; }
+    .message { max-width: 100%; }
+  }
+</style>
+<link rel="stylesheet" href="../css/cadre.css?v=25">
+</head>
+<body>
+
+<!-- cadre:entete -->
+<a class="site-saut" href="#contenu">Aller au contenu</a>
+<header class="site-entete">
+  <div class="site-barre">
+    <a class="marque site-marque" href="../" aria-label="MinDéWoo, accueil"><span class="symbole" aria-hidden="true"><span class="tons"><i></i><i></i><i></i></span></span><span class="nom">MinDé<span class="accent">Woo</span></span></a>
+    <button class="site-menu-btn" type="button" aria-expanded="false" aria-controls="site-nav">Menu</button>
+    <nav class="site-nav" id="site-nav" aria-label="Navigation principale">
+      <ul class="site-groupes"><li class="site-groupe"><button class="site-groupe-btn pilule" type="button" aria-expanded="false" aria-controls="site-g0">Apprendre</button><ul class="site-liens" id="site-g0"><li><a href="../app/">Choisir une langue</a></li><li><a href="../app/programme.html">Programme</a></li><li><a href="../app/lexique.html" data-cadre-l>Lexique</a></li><li><a href="../app/profil.html">Mon profil</a></li></ul></li><li class="site-groupe"><button class="site-groupe-btn pilule" type="button" aria-expanded="false" aria-controls="site-g1">Découvrir</button><ul class="site-liens" id="site-g1"><li><a href="../app/histoire.html" data-cadre-l>Histoire</a></li><li><a href="../app/carte.html" data-cadre-l>Carte linguistique</a></li></ul></li><li class="site-groupe"><button class="site-groupe-btn pilule" type="button" aria-expanded="false" aria-controls="site-g2">Pratiquer</button><ul class="site-liens" id="site-g2"><li><a href="../app/conversation.html" data-cadre-l>Conversation guidée</a></li><li><a href="../app/musique.html" data-cadre-l>Atelier musique</a></li><li><a href="../app/cinema.html" data-cadre-l>Atelier cinéma</a></li></ul></li><li class="site-groupe"><a class="site-groupe-btn site-direct pilule" href="../app/librairie.html" data-cadre-l>Librairie</a></li><li class="site-groupe"><a class="site-groupe-btn site-direct pilule" href="../app/parler-ia.html">Parler à l&#x27;IA MinDéWoo</a></li><li class="site-groupe"><button class="site-groupe-btn pilule" type="button" aria-expanded="false" aria-controls="site-g5">Recherche</button><ul class="site-liens" id="site-g5"><li><a href="../fondements.html">Fondements scientifiques</a></li><li><a href="../chercheurs.html">Espace chercheurs</a></li><li><a href="../charte-ia.html">Charte de l&#x27;IA</a></li></ul></li><li class="site-groupe"><button class="site-groupe-btn pilule" type="button" aria-expanded="false" aria-controls="site-g6">Le projet</button><ul class="site-liens" id="site-g6"><li><a href="../a-propos.html">À propos</a></li><li><a href="../comite-scientifique.html">Comité scientifique</a></li><li><a href="../#contribuer">Contribuer</a></li><li><a href="../comite/">Espace du comité (connexion)</a></li><li><a href="../confidentialite.html">Confidentialité</a></li><li><a href="../conditions-generales.html">Conditions générales</a></li><li><a href="../mentions-legales.html">Mentions légales</a></li></ul></li></ul>
+      <a class="btn pilule site-cta" href="../app/">Commencer à apprendre</a>
+    </nav>
+  </div>
+
+  <nav class="site-ariane" aria-label="Fil d'Ariane"><ol><li><a href="../">Accueil</a></li><li><span aria-current="page">Parler à l&#x27;IA MinDéWoo</span></li></ol></nav>
+</header>
+<span id="contenu" tabindex="-1"></span>
+<script type="module" src="../js/cadre.js?v=25"></script>
+<!-- /cadre:entete -->
+
+<main class="scene">
+  <h1>Parler à l'IA MinDéWoo</h1>
+  <p class="chapeau">Une discussion en français pour vous aider à apprendre : conseils de méthode, aide pour utiliser MinDéWoo,
+  aide à écrire en français. Pour la langue elle-même, ce sont les locuteurs qui parlent : écoutez le <a href="lexique.html" data-cadre-l>lexique</a>.</p>
+  <ul class="regles" aria-label="Ce qu'il faut savoir">
+    <li>En français seulement</li>
+    <li>N'écrit jamais en yacouba, en toura ni en gouro</li>
+    <li>Gratuit, nombre de messages limité chaque jour</li>
+    <li>Rien n'est enregistré</li>
+  </ul>
+
+  <section class="discussion" aria-label="Discussion avec l'IA MinDéWoo">
+    <div class="fil" id="fil" role="log" aria-live="polite" aria-relevant="additions">
+      <div class="message ia">
+        <span class="avatar" aria-hidden="true"><span class="tons"><i></i><i></i><i></i></span></span>
+        <div class="bulle">Bonjour, je suis l'IA MinDéWoo. Je réponds en français. Je ne parle ni le yacouba ni le toura :
+        pour un mot ou une phrase dans la langue, le lexique et la conversation guidée vous font entendre de vrais locuteurs.
+        Comment puis-je vous aider&nbsp;?</div>
+      </div>
+    </div>
+    <div class="suggestions" id="suggestions">
+      <button type="button">Comment bien commencer avec MinDéWoo&nbsp;?</button>
+      <button type="button">Propose-moi une routine de révision de 10 minutes par jour.</button>
+      <button type="button">Quelles questions poser à un ancien pour apprendre des mots du quotidien&nbsp;?</button>
+    </div>
+    <form class="ecrire" id="formulaire">
+      <label class="visuellement-cache" for="saisie">Votre message</label>
+      <textarea id="saisie" rows="1" maxlength="800" placeholder="Écrivez votre message en français…" required></textarea>
+      <button class="pilule" type="submit" id="envoyer">Envoyer</button>
+    </form>
+  </section>
+  <div class="bas-discussion">
+    <span id="reste"></span>
+    <button type="button" id="effacer">Effacer la conversation</button>
+  </div>
+  <p class="avertissement">Les réponses viennent d'une intelligence artificielle : elles peuvent être inexactes, relisez-les.
+  N'écrivez pas d'informations personnelles. <a href="../charte-ia.html">Charte de l'IA</a></p>
+</main>
+
+<script type="module">
+  import { discuter, mentionIa, texteLisible } from './ia.js?v=25';
+
+  const MAX_JOUR = 30; // messages par jour et par appareil : l'allocation gratuite est partagée par tous
+  const CLE = 'mindewoo-ia-discussion';
+  const fil = document.getElementById('fil');
+  const form = document.getElementById('formulaire');
+  const saisie = document.getElementById('saisie');
+  const envoyer = document.getElementById('envoyer');
+  const reste = document.getElementById('reste');
+  const suggestions = document.getElementById('suggestions');
+  const historique = []; // { role, texte } : en mémoire seulement, effacé en quittant la page
+  const esc = (s) => String(s).replace(/[&<>"']/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
+
+  const aujourdhui = () => new Date().toISOString().slice(0, 10);
+  function compteur() {
+    try { const c = JSON.parse(localStorage.getItem(CLE) || '{}'); return c.jour === aujourdhui() ? c.n || 0 : 0; } catch { return 0; }
+  }
+  function compter() {
+    try { localStorage.setItem(CLE, JSON.stringify({ jour: aujourdhui(), n: compteur() + 1 })); } catch { /* navigation privée */ }
+  }
+  function afficherReste() {
+    const n = Math.max(0, MAX_JOUR - compteur());
+    reste.textContent = n ? `${n} message${n > 1 ? 's' : ''} encore possible${n > 1 ? 's' : ''} aujourd'hui sur cet appareil.` : "Limite du jour atteinte sur cet appareil : revenez demain.";
+    return n;
+  }
+
+  const AVATAR = '<span class="avatar" aria-hidden="true"><span class="tons"><i></i><i></i><i></i></span></span>';
+  function ajouter(classe, html) {
+    const m = document.createElement('div');
+    m.className = `message ${classe}`;
+    m.innerHTML = classe.includes('moi') ? `<div class="bulle">${html}</div>` : `${AVATAR}<div class="bulle">${html}</div>`;
+    fil.append(m);
+    fil.scrollTop = fil.scrollHeight;
+    return m;
+  }
+
+  async function poser(texte) {
+    texte = texte.trim();
+    if (!texte || envoyer.disabled) return;
+    if (!afficherReste()) return;
+    suggestions.hidden = true;
+    ajouter('moi', esc(texte));
+    historique.push({ role: 'user', texte });
+    saisie.value = ''; ajuster();
+    envoyer.disabled = true;
+    const attente = ajouter('ia attente', '<span class="points">L\'IA réfléchit</span>');
+    try {
+      const r = await discuter(historique);
+      compter();
+      attente.remove();
+      historique.push({ role: 'assistant', texte: r.texte });
+      ajouter('ia', texteLisible(r.texte) + mentionIa(r));
+    } catch (e) {
+      attente.remove();
+      historique.pop(); // la question sans réponse ne reste pas dans le fil envoyé ensuite
+      ajouter('ia erreur', esc(e.message || "L'IA n'a pas pu répondre."));
+    } finally {
+      envoyer.disabled = false;
+      afficherReste();
+      saisie.focus();
+    }
+  }
+
+  function ajuster() { saisie.style.height = 'auto'; saisie.style.height = Math.min(saisie.scrollHeight, 180) + 'px'; }
+  saisie.addEventListener('input', ajuster);
+  saisie.addEventListener('keydown', (e) => { if (e.key === 'Enter' && !e.shiftKey) { e.preventDefault(); poser(saisie.value); } });
+  form.addEventListener('submit', (e) => { e.preventDefault(); poser(saisie.value); });
+  suggestions.addEventListener('click', (e) => { const b = e.target.closest('button'); if (b) poser(b.textContent); });
+  document.getElementById('effacer').addEventListener('click', () => {
+    historique.length = 0;
+    fil.querySelectorAll('.message:not(:first-child)').forEach((m) => m.remove());
+    suggestions.hidden = false;
+    saisie.focus();
+  });
+  afficherReste();
+</script>
+
+<!-- cadre:pied -->
+<footer class="site-pied">
+  <div class="motif-tisse" aria-hidden="true"></div>
+  <div class="site-pied-grille">
+    <div class="site-pied-marque">
+      <a class="marque" href="../" aria-label="MinDéWoo, accueil"><span class="symbole" aria-hidden="true"><span class="tons"><i></i><i></i><i></i></span></span><span class="nom">MinDé<span class="accent">Woo</span></span></a>
+      <p>Les langues mandé-sud de Côte d'Ivoire : yacouba (dan, ISO 639-3 dnj) et toura (neb). Chaque contenu en langue porte le visa du comité scientifique.</p>
+    </div>
+    <ul class="site-pied-liens" aria-label="Informations légales">
+      <li><a class="pilule" href="../confidentialite.html">Confidentialité</a></li>
+      <li><a class="pilule" href="../conditions-generales.html">Conditions générales</a></li>
+      <li><a class="pilule" href="../mentions-legales.html">Mentions légales</a></li>
+      <li hidden data-reglage-audience-li><button class="pilule" type="button" data-reglage-audience hidden>Mesure d'audience</button></li>
+    </ul>
+  </div>
+  <div class="site-pied-bas">
+    <div class="site-pied-bas-ligne">
+      <span>© 2026 MinDéWoo · Éditeur : VEHI ZOH</span>
+      <span>Version du site : 2 décembre 2026</span>
+    </div>
+  </div>
+</footer>
+<!-- /cadre:pied -->
+</body>
+</html>

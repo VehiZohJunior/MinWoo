@@ -28,6 +28,15 @@ export async function aideEcriture({ genre, theme, ambiance, idees, texte, langu
   return { texte: j.texte, modele: j.modele || '', lignesRetirees: (j.controles && j.controles.lignesRetirees) || 0 };
 }
 
+// Discussion « Parler à l'IA MinDéWoo » : messages = [{ role: 'user' | 'assistant', texte }].
+// Renvoie { texte, modele, lignesRetirees } : une réponse en français, passée par les mêmes contrôles.
+export async function discuter(messages) {
+  const r = await appeler('/discuter', { messages });
+  const j = await r.json();
+  if (!j.texte) throw new Error("L'IA n'a pas su répondre cette fois. Reformulez votre message et réessayez.");
+  return { texte: j.texte, modele: j.modele || '', lignesRetirees: (j.controles && j.controles.lignesRetirees) || 0 };
+}
+
 // Mention affichée sous chaque proposition : ce qui vient de l'IA est toujours signalé comme tel.
 export function mentionIa({ modele, lignesRetirees }) {
   const n = lignesRetirees || 0;
