@@ -10,7 +10,7 @@ from pathlib import Path
 import re
 
 RACINE = Path(__file__).resolve().parent.parent
-VERSION = '19'
+VERSION = '20'
 DATE_SITE = '2 décembre 2026'
 
 # Menu : (titre du groupe, [(libellé, chemin depuis la racine, dépend de la langue choisie)])

@@ -145,3 +145,24 @@
     transition-duration: 0.01ms !important;
   }
 }
+
+/* --- « Nuit » locale : même palette que le mode sombre, appliquée à un seul bloc (héros de l'accueil, en-tête au-dessus).
+   Les jetons dérivés (--primaire…) sont redéclarés, car var() se résout là où le jeton est déclaré. --- */
+.theme-nuit {
+  --bg: #0F1C36;
+  --surface: #1A2B4D;
+  --surface-elevee: #15264A;
+  --texte: #F3F6FA;
+  --texte-att: var(--bleu-delave-clair);
+  --braise: var(--ciel);
+  --braise-sombre: #E6F3F7;
+  --braise-texte: var(--ciel);
+  --primaire: var(--ciel);
+  --primaire-hover: #E6F3F7;
+  --sur-primaire: var(--encre);
+  --symbole-fond: var(--ciel);
+  --symbole-trait: var(--marine);
+  --bordure: rgba(207,231,239,0.22);
+  --photo-ciel: #0F1C36;
+  color: var(--texte);
+}

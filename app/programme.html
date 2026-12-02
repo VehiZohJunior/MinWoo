@@ -22,13 +22,13 @@
 <link rel="icon" type="image/png" href="icones/favicon-48.png">
 <link rel="apple-touch-icon" href="icones/apple-touch-icon.png">
 <meta name="apple-mobile-web-app-title" content="MinDéWoo">
-<script type="module" src="pwa.js?v=19"></script>
+<script type="module" src="pwa.js?v=20"></script>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@400;500;600;700&family=Noto+Sans:wght@400;500;700&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="../css/tokens.css">
 <link rel="stylesheet" href="../css/patterns.css">
-<link rel="stylesheet" href="../css/components.css?v=19">
+<link rel="stylesheet" href="../css/components.css?v=20">
 <style>
   .entete-prog { display: flex; align-items: center; gap: var(--espace-3); padding: var(--espace-4) var(--espace-5); }
   .entete-prog .retour { font-size: 1.3rem; color: var(--texte-att); text-decoration: none; }
@@ -108,7 +108,7 @@
   .note-comite { margin-top: var(--espace-6); padding: var(--espace-4); border: 1px dashed var(--bordure); border-radius: var(--rayon-md); font-size: var(--taille-xs); color: var(--texte-att); }
   .erreur { color: var(--erreur); }
 </style>
-<link rel="stylesheet" href="../css/cadre.css?v=19">
+<link rel="stylesheet" href="../css/cadre.css?v=20">
 </head>
 <body>
 <!-- cadre:entete -->
@@ -126,7 +126,7 @@
   <nav class="site-ariane" aria-label="Fil d'Ariane"><ol><li><a href="../">Accueil</a></li><li><span>Apprendre</span></li><li><span aria-current="page">Programme</span></li></ol></nav>
 </header>
 <span id="contenu" tabindex="-1"></span>
-<script type="module" src="../js/cadre.js?v=19"></script>
+<script type="module" src="../js/cadre.js?v=20"></script>
 <!-- /cadre:entete -->
 
 <main class="scene">
@@ -268,7 +268,7 @@
 </footer>
 <!-- /cadre:pied -->
 <script type="module">
-  import { referenceScientifique } from '../js/cadre.js?v=19';
+  import { referenceScientifique } from '../js/cadre.js?v=20';
   fetch('../content/curriculum/programme.json').then((r) => r.json()).then((p) => referenceScientifique({
     titre: 'Le programme MinDéWoo : le pagne de la langue',
     statut: p.statut || 'Proposition soumise au comité scientifique',

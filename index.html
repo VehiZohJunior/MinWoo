@@ -126,7 +126,7 @@
     .module h3 { font-size: 1.25rem; }
   }
 </style>
-<link rel="stylesheet" href="css/cadre.css?v=19">
+<link rel="stylesheet" href="css/cadre.css?v=20">
 </head>
 <body>
 
@@ -144,11 +144,11 @@
 
 </header>
 <span id="contenu" tabindex="-1"></span>
-<script type="module" src="js/cadre.js?v=19"></script>
+<script type="module" src="js/cadre.js?v=20"></script>
 <!-- /cadre:entete -->
 
 <main>
-  <section class="bande heros">
+  <section class="bande heros theme-nuit">
     <picture class="heros-fond">
       <source type="image/webp" srcset="images/dent-de-man-800.webp 800w, images/dent-de-man-1400.webp 1400w, images/dent-de-man-2400.webp 2400w" sizes="100vw">
       <img src="images/dent-de-man-1200.jpg" width="1200" height="774" alt="La dent de Man, pic rocheux au-dessus des collines boisées de la région de Man" fetchpriority="high">
@@ -302,7 +302,8 @@
   const entete = document.querySelector('.site-entete');
   if (entete) {
     const hauteur = () => document.documentElement.style.setProperty('--h-entete', entete.offsetHeight + 'px');
-    const defile = () => entete.classList.toggle('defile', scrollY > 24);
+    // Au-dessus de la photo, l'en-tête prend la palette « nuit » ; il redevient clair dès que l'on descend.
+    const defile = () => { const bas = scrollY > 24; entete.classList.toggle('defile', bas); entete.classList.toggle('theme-nuit', !bas); };
     hauteur(); defile();
     document.documentElement.classList.add('heros-actif');
     addEventListener('resize', hauteur);
