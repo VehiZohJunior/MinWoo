@@ -28,6 +28,15 @@
   --braise-sur-indigo: var(--ciel); /* accent sur un fond toujours marine (pied de page) */
   --braise-texte: var(--marine);    /* accent employé comme couleur de TEXTE */
   --sur-primaire: #FFFFFF;          /* texte posé sur la couleur d'action */
+  /* Forme « pilule » (boutons, menu, liens du pied) : fond nuit + contour dégradé bleu → violet → rose,
+     demandée par le fondateur le 2026-12-02 ; identique en clair et en sombre. */
+  --pilule-fond: #0A152B;
+  --pilule-fond-survol: #16244A;
+  --pilule-texte: #FFFFFF;
+  --pilule-bleu: #3D7BFF;
+  --pilule-violet: #8B5CF6;
+  --pilule-rose: #E64FA6;
+  --pilule-halo: rgba(139, 92, 246, 0.28);
   --symbole-fond: var(--marine);    /* le symbole des trois tons (marque) */
   --symbole-trait: var(--ciel);
 

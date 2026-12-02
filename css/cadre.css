@@ -13,7 +13,7 @@
 .site-menu-btn[aria-expanded="true"]::before { box-shadow: none; }
 
 .site-nav { display: flex; align-items: center; gap: var(--espace-3); }
-.site-groupes { display: flex; gap: 2px; list-style: none; margin: 0; padding: 0; }
+.site-groupes { display: flex; gap: var(--espace-2); list-style: none; margin: 0; padding: 0; }
 .site-groupe { position: relative; }
 .site-menu-btn, .site-groupe-btn { -webkit-tap-highlight-color: transparent; }
 .site-groupe-btn { display: inline-flex; align-items: center; gap: 6px; background: none; border: 0; border-radius: var(--rayon-sm); padding: 10px 12px; font: inherit; font-family: var(--police-titres); font-size: 0.95rem; font-weight: 500; color: var(--texte); cursor: pointer; }
@@ -28,6 +28,34 @@
 .site-liens .site-note { display: block; font-size: var(--taille-xs); color: var(--texte-att); }
 .site-cta { padding: 10px 18px; font-size: var(--taille-sm); white-space: nowrap; }
 .site-entete .site-ariane { border-top: 0; }
+
+/* Forme « pilule » : fond nuit, contour dégradé bleu → violet → rose (deux fonds superposés : le fond plein
+   sur la zone intérieure, le dégradé sur la bordure transparente). Menu, bouton d'en-tête, boutons de l'accueil, liens du pied. */
+.pilule, .btn.pilule {
+  display: inline-flex; align-items: center; justify-content: center; gap: 8px;
+  padding: 9px 18px; border: 2px solid transparent; border-radius: var(--rayon-full);
+  background: linear-gradient(var(--pilule-fond), var(--pilule-fond)) padding-box,
+              linear-gradient(90deg, var(--pilule-bleu), var(--pilule-violet), var(--pilule-rose)) border-box;
+  color: var(--pilule-texte); font-family: var(--police-titres); font-size: var(--taille-sm); font-weight: 600;
+  line-height: 1.2; text-decoration: none; white-space: nowrap; cursor: pointer;
+  transition: box-shadow var(--duree-rapide) var(--easing), transform var(--duree-rapide) var(--easing);
+}
+.pilule:hover, .btn.pilule:hover, .pilule[aria-expanded="true"] {
+  background: linear-gradient(var(--pilule-fond-survol), var(--pilule-fond-survol)) padding-box,
+              linear-gradient(90deg, var(--pilule-bleu), var(--pilule-violet), var(--pilule-rose)) border-box;
+  box-shadow: 0 0 0 4px var(--pilule-halo); color: var(--pilule-texte); text-decoration: none;
+}
+.pilule:focus-visible { outline: 2px solid var(--pilule-violet); outline-offset: 3px; }
+.pilule-grande, .btn.pilule-grande { padding: 13px 26px; font-size: var(--taille-base); }
+.site-groupe-btn.pilule { padding: 8px 16px; }
+.site-groupe.actif > .site-groupe-btn.pilule { color: var(--pilule-texte); box-shadow: 0 0 0 3px var(--pilule-halo); border-radius: var(--rayon-full); }
+/* Écrans moyens : pilules plus serrées pour que le menu et le bouton tiennent sur une ligne. */
+@media (min-width: 1000px) and (max-width: 1199px) {
+  .site-barre { gap: var(--espace-3); }
+  .site-nav, .site-groupes { gap: 6px; }
+  .site-groupe-btn.pilule { padding: 6px 11px; font-size: 0.85rem; }
+  .site-entete .btn.pilule.site-cta { padding: 6px 13px; font-size: 0.85rem; }
+}
 
 /* Ordinateur : menus déroulants */
 @media (min-width: 1000px) {
@@ -45,6 +73,9 @@
   .site-groupe { border-bottom: 1px solid var(--bordure); }
   .site-groupe-btn { width: 100%; justify-content: space-between; padding: 14px 4px; font-size: var(--taille-base); }
   .site-groupe-btn:hover, .site-groupe-btn[aria-expanded="true"] { background: none; }
+  /* Dans le menu du téléphone, les groupes restent une liste en accordéon (pas de pilule). */
+  .site-groupe-btn.pilule, .site-groupe-btn.pilule:hover, .site-groupe-btn.pilule[aria-expanded="true"] { padding: 14px 4px; border: 0; border-radius: 0; background: none; box-shadow: none; color: var(--texte); font-size: var(--taille-base); font-weight: 500; }
+  .site-groupe.actif > .site-groupe-btn.pilule { color: var(--braise-texte); box-shadow: none; }
   .site-liens { display: none; padding: 0 0 var(--espace-3); }
   .site-groupe-btn[aria-expanded="true"] + .site-liens { display: block; }
   .site-liens a { padding: 10px 12px; font-size: var(--taille-base); }
@@ -70,15 +101,13 @@
 .site-pied .marque .accent { color: var(--ciel); }
 .site-pied .marque .symbole { background: var(--ciel); color: var(--marine); }
 .site-pied-marque p { margin: var(--espace-3) 0 0; font-size: var(--taille-sm); line-height: 1.6; color: var(--bleu-delave-clair); }
-.site-pied-liens { display: flex; flex-wrap: wrap; gap: var(--espace-2) var(--espace-6); margin: 0; padding: 0; list-style: none; }
-.site-pied-liens a, .site-pied-liens button { padding: 0; border: 0; background: none; font: inherit; font-family: var(--police-titres); font-size: var(--taille-sm); font-weight: 500; color: var(--coton); text-decoration: none; text-underline-offset: 4px; cursor: pointer; }
-.site-pied-liens a:hover, .site-pied-liens button:hover { text-decoration: underline; }
+.site-pied-liens { display: flex; flex-wrap: wrap; gap: var(--espace-3); margin: 0; padding: 0; list-style: none; }
 .site-pied-bas { max-width: 1180px; margin: 0 auto; padding: 0 var(--espace-5) var(--espace-6); }
 .site-pied-bas-ligne { display: flex; flex-wrap: wrap; justify-content: space-between; gap: var(--espace-2) var(--espace-5); padding-top: var(--espace-4); border-top: 1px solid rgba(207,231,239,0.2); font-size: var(--taille-xs); color: var(--bleu-delave-clair); }
 @media (max-width: 640px) {
   .site-pied-grille { flex-direction: column; align-items: flex-start; padding-top: var(--espace-7); }
   .site-pied-marque { flex: none; }
-  .site-pied-liens { flex-direction: column; gap: var(--espace-3); }
+  .site-pied-liens { gap: var(--espace-2); }
   .site-pied-bas-ligne { flex-direction: column; }
 }
 

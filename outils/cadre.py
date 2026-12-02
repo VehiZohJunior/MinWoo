@@ -10,7 +10,7 @@ from pathlib import Path
 import re
 
 RACINE = Path(__file__).resolve().parent.parent
-VERSION = '23'
+VERSION = '24'
 DATE_SITE = '2 décembre 2026'
 
 # Menu : (titre du groupe, [(libellé, chemin depuis la racine, dépend de la langue choisie)])
@@ -98,7 +98,7 @@ def entete(page):
         items = ''.join(
             f'<li><a href="{escape(lien(p, c))}"{" data-cadre-l" if l else ""}>{escape(t)}</a></li>' for t, c, l in liens)
         groupes.append(
-            f'<li class="site-groupe"><button class="site-groupe-btn" type="button" aria-expanded="false" aria-controls="site-g{i}">{escape(titre)}</button>'
+            f'<li class="site-groupe"><button class="site-groupe-btn pilule" type="button" aria-expanded="false" aria-controls="site-g{i}">{escape(titre)}</button>'
             f'<ul class="site-liens" id="site-g{i}">{items}</ul></li>')
     ariane = ''
     fil = PAGES[page]
@@ -122,7 +122,7 @@ def entete(page):
     <button class="site-menu-btn" type="button" aria-expanded="false" aria-controls="site-nav">Menu</button>
     <nav class="site-nav" id="site-nav" aria-label="Navigation principale">
       <ul class="site-groupes">{''.join(groupes)}</ul>
-      <a class="btn btn-primaire site-cta" href="{p}app/">Commencer à apprendre</a>
+      <a class="btn pilule site-cta" href="{p}app/">Commencer à apprendre</a>
     </nav>
   </div>
 {ariane}
@@ -143,10 +143,10 @@ def pied(page):
       <p>Les langues mandé-sud de Côte d'Ivoire : yacouba (dan, ISO 639-3 dnj) et toura (neb). Chaque contenu en langue porte le visa du comité scientifique.</p>
     </div>
     <ul class="site-pied-liens" aria-label="Informations légales">
-      <li><a href="{p}confidentialite.html">Confidentialité</a></li>
-      <li><a href="{p}conditions-generales.html">Conditions générales</a></li>
-      <li><a href="{p}mentions-legales.html">Mentions légales</a></li>
-      <li hidden data-reglage-audience-li><button type="button" data-reglage-audience hidden>Mesure d'audience</button></li>
+      <li><a class="pilule" href="{p}confidentialite.html">Confidentialité</a></li>
+      <li><a class="pilule" href="{p}conditions-generales.html">Conditions générales</a></li>
+      <li><a class="pilule" href="{p}mentions-legales.html">Mentions légales</a></li>
+      <li hidden data-reglage-audience-li><button class="pilule" type="button" data-reglage-audience hidden>Mesure d'audience</button></li>
     </ul>
   </div>
   <div class="site-pied-bas">
