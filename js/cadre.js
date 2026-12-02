@@ -94,7 +94,7 @@ export function referenceScientifique(o) {
   if (!bloc) { bloc = document.createElement('aside'); bloc.id = 'site-ref'; bloc.className = 'site-ref'; main.append(bloc); }
   bloc.setAttribute('aria-labelledby', 'site-ref-titre');
   bloc.innerHTML = `
-    <div class="site-ref-tete"><h2 class="site-ref-titre" id="site-ref-titre">Référence scientifique</h2></div>
+    <details class="site-ref-pli"><summary class="site-ref-tete"><h2 class="site-ref-titre" id="site-ref-titre">Référence scientifique</h2><span class="site-ref-statut">${echapper(o.statut)}</span></summary>
     <dl>
       <div class="ligne"><dt>Statut</dt><dd><span class="statut${o.valide ? ' valide' : ''}">${echapper(o.statut)}</span></dd></div>
       <div class="ligne"><dt>Sources</dt><dd><ul>${o.sources.map((s) => `<li>${s}</li>`).join('')}</ul></dd></div>
@@ -102,11 +102,68 @@ export function referenceScientifique(o) {
       <div class="ligne"><dt>Mise à jour</dt><dd>${echapper(o.maj || '2 décembre 2026')}</dd></div>
       <div class="ligne"><dt>Citer cette page</dt><dd><span class="citation" id="site-citation">${echapper(citation)}</span>
         <button class="copier" type="button" id="site-copier">Copier la référence</button></dd></div>
-    </dl>`;
+    </dl></details>`;
+  addEventListener('beforeprint', () => { bloc.querySelector('details').open = true; });
   document.getElementById('site-copier').addEventListener('click', async (e) => {
     try { await navigator.clipboard.writeText(citation); e.target.textContent = 'Référence copiée'; }
     catch { e.target.textContent = 'Sélectionnez le texte pour le copier'; }
   });
 }
 
+/**
+ * Pages de contenu : chaque grande partie (titre h2) devient un pli. Seuls les grands titres sont visibles ;
+ * le texte s'ouvre d'un clic. Un lien vers une partie (#ancre) l'ouvre ; l'impression ouvre tout.
+ */
+function plierSections() {
+  const main = document.querySelector('main.prose');
+  if (!main) return;
+  const titres = [...main.children].filter((e) => e.tagName === 'H2');
+  if (titres.length < 2) return;
+  for (const h2 of titres) {
+    const suite = [];
+    for (let e = h2.nextElementSibling; e && e.tagName !== 'H2' && !e.matches('.site-ref'); e = e.nextElementSibling) suite.push(e);
+    const pli = document.createElement('details');
+    pli.className = 'pli';
+    const resume = document.createElement('summary');
+    const corps = document.createElement('div');
+    corps.className = 'pli-corps';
+    h2.before(pli);
+    resume.append(h2);
+    corps.append(...suite);
+    pli.append(resume, corps);
+  }
+  main.classList.add('plie');
+
+  const plis = [...main.querySelectorAll('details.pli')];
+  const outils = document.createElement('div');
+  outils.className = 'outils-plis';
+  const bouton = document.createElement('button');
+  bouton.type = 'button';
+  const majBouton = () => { bouton.textContent = plis.every((d) => d.open) ? 'Tout replier' : 'Tout déplier'; };
+  bouton.addEventListener('click', () => { const ouvrir = !plis.every((d) => d.open); plis.forEach((d) => { d.open = ouvrir; }); majBouton(); });
+  plis.forEach((d) => d.addEventListener('toggle', majBouton));
+  majBouton();
+  outils.append(bouton);
+  plis[0].before(outils);
+
+  const ouvrirCible = (hash, defiler) => {
+    const id = decodeURIComponent((hash || '').slice(1));
+    const cible = id && document.getElementById(id);
+    const pli = cible && cible.closest('details.pli');
+    if (!pli) return;
+    pli.open = true;
+    if (defiler) requestAnimationFrame(() => cible.scrollIntoView());
+  };
+  ouvrirCible(location.hash, true);
+  addEventListener('hashchange', () => ouvrirCible(location.hash, true));
+  document.addEventListener('click', (e) => {
+    const a = e.target.closest('a[href*="#"]');
+    if (!a) return;
+    const u = new URL(a.href);
+    if (u.pathname === location.pathname && u.hash) ouvrirCible(u.hash, false);
+  });
+  addEventListener('beforeprint', () => plis.forEach((d) => { d.open = true; }));
+}
+
 preparerMenu();
+plierSections();

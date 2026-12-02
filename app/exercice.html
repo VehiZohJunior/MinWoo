@@ -18,17 +18,17 @@
 <meta property="og:image:alt" content="MinDéWoo : apprendre, documenter et transmettre le yacouba (dan) et le toura">
 <meta name="twitter:card" content="summary_large_image">
 <link rel="manifest" href="manifest.webmanifest">
-<meta name="theme-color" content="#171B2E">
+<meta name="theme-color" content="#1F3868">
 <link rel="icon" type="image/png" href="icones/favicon-48.png">
 <link rel="apple-touch-icon" href="icones/apple-touch-icon.png">
 <meta name="apple-mobile-web-app-title" content="MinDéWoo">
-<script type="module" src="pwa.js?v=16"></script>
+<script type="module" src="pwa.js?v=17"></script>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,500;9..144,600;9..144,700&family=Noto+Sans:wght@400;500;700&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Outfit:wght@400;500;600;700&family=Noto+Sans:wght@400;500;700&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="../css/tokens.css">
 <link rel="stylesheet" href="../css/patterns.css">
-<link rel="stylesheet" href="../css/components.css?v=16">
+<link rel="stylesheet" href="../css/components.css?v=17">
 <style>
   .entete-exo {
     display: flex; align-items: center; gap: var(--espace-4);
@@ -47,7 +47,7 @@
   }
   .bouton-audio {
     width: 76px; height: 76px; border-radius: 50%; border: none; cursor: pointer;
-    background: var(--primaire); color: white; font-size: 1.8rem;
+    background: var(--primaire); color: var(--sur-primaire); font-size: 1.8rem;
     display: flex; align-items: center; justify-content: center;
     transition: transform var(--duree-rapide) var(--easing);
   }
@@ -156,7 +156,7 @@
 </template>
 
 <script type="module">
-  import { LANGUES, langueChoisie, lexique, jouable, sensPrincipal, urlVoix, esc, melanger, noterUniteTerminee, noterActivite } from './donnees.js?v=16';
+  import { LANGUES, langueChoisie, lexique, jouable, sensPrincipal, urlVoix, esc, melanger, noterUniteTerminee, noterActivite } from './donnees.js?v=17';
 
   const NB_QUESTIONS = 5;
   const params = new URLSearchParams(location.search);

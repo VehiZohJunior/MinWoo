@@ -1,34 +1,47 @@
-/* MinWoo — Design tokens
+/* MinDéWoo — Design tokens (charte « Ciel, crème et marine », 2 décembre 2026)
+   Quatre couleurs, posées en grands aplats : ciel, crème, marine, blanc.
+   Signature : les trois tons (haut, moyen, bas) — en dan et en toura, le ton change le sens d'un mot.
+   Les anciens noms (encre, braise, coton…) sont gardés pour ne casser aucune page : seules leurs valeurs changent.
    Règles complètes documentées dans CLAUDE.md à la racine du repo. */
 
 :root {
-  /* --- Couleurs de base (mesurées sur tissus de référence, voir /references) --- */
-  --encre: #171B2E;
-  --indigo-tisse: #303566;
-  --bleu-delave: #6E76A0; /* décor (bordures, rayures) ; jamais pour du texte */
-  --bleu-delave-texte: #596088; /* texte secondaire sur fond clair : contraste 4,5 à 6,1 */
-  --bleu-delave-clair: #A9B0D3; /* texte secondaire sur fond indigo : contraste 5,4 à 8 */
-  --coton: #F2EDE2;
-  --ivoire-cauris: #E8DEC7;
-  --raphia: #B7A582;
+  /* --- Les quatre couleurs de la marque --- */
+  --ciel: #CFE7EF;        /* aplat bleu ciel (héros, tuile yacouba) */
+  --ciel-fort: #8FC3D6;   /* décor sur fond clair (traits, tons) ; jamais pour du texte */
+  --creme: #F8EBD0;       /* aplat crème (bandes, tuile toura) */
+  --marine: #1F3868;      /* couleur d'action et grands aplats sombres */
+  --blanc: #FFFFFF;
 
-  /* --- Braise : couleur signature MinWoo (usage sobre, jamais diluée) --- */
-  --braise: #B7431E;
-  --braise-sombre: #8F3417;
-  --braise-sur-indigo: #EC9470; /* braise en texte sur un fond toujours indigo (pied de page) : contraste 6 et plus */
-  --braise-texte: #A83D1B; /* braise employée comme couleur de TEXTE : un cran plus foncée sur fond clair, éclaircie en mode sombre (contraste AA) */
+  /* --- Valeurs de travail (anciens noms conservés) --- */
+  --encre: #17284A;        /* texte, marine profond */
+  --indigo-tisse: #2A4677; /* marine éclairé : surfaces sur fond marine */
+  --bleu-delave: #8FB4CC;  /* décor (bordures, rayures) ; jamais pour du texte */
+  --bleu-delave-texte: #4C5C7B; /* texte secondaire sur fond clair (blanc, ciel, crème) : contraste 5 et plus */
+  --bleu-delave-clair: #BCD3E6; /* texte secondaire sur fond marine : contraste 7 et plus */
+  --coton: #FFFFFF;
+  --ivoire-cauris: #F8EBD0;
+  --raphia: #D2DBE5;       /* filets et bordures */
 
-  /* --- Accents kita : réservés aux événements (10% de l'interface, jamais en continu) --- */
-  --or-parure: #C08B3E;
+  /* --- Couleur d'action (ancien nom « braise ») : le marine --- */
+  --braise: var(--marine);
+  --braise-sombre: #142A52;
+  --braise-sur-indigo: var(--ciel); /* accent sur un fond toujours marine (pied de page) */
+  --braise-texte: var(--marine);    /* accent employé comme couleur de TEXTE */
+  --sur-primaire: #FFFFFF;          /* texte posé sur la couleur d'action */
+  --symbole-fond: var(--marine);    /* le symbole des trois tons (marque) */
+  --symbole-trait: var(--ciel);
+
+  /* --- Accents d'événement (récompenses, alertes) : 10 % de l'interface au plus --- */
+  --or-parure: #C9A15A;
   --jaune-kita: #D9A226;
   --corail-alerte: #A83A44;
   --vert-profond: #3F6B3A;
   --bleu-royal: #2D3E8F;
 
   /* --- Rôles sémantiques (mode clair = défaut) --- */
-  --bg: var(--coton);
-  --surface: var(--ivoire-cauris);
-  --surface-elevee: #ffffff;
+  --bg: var(--blanc);
+  --surface: #F6F1E6;       /* crème très léger : survols, blocs secondaires */
+  --surface-elevee: #FFFFFF;
   --texte: var(--encre);
   --texte-att: var(--bleu-delave-texte);
   --bordure: var(--raphia);
@@ -36,9 +49,12 @@
   --primaire-hover: var(--braise-sombre);
   --erreur: var(--corail-alerte);
   --recompense: var(--or-parure);
+  --bande-ciel: var(--ciel);    /* grands aplats de section */
+  --bande-creme: var(--creme);
+  --bande-marine: var(--marine);
 
-  /* --- Typographie --- */
-  --police-titres: 'Fraunces', Georgia, serif;
+  /* --- Typographie : Outfit (titres, marque), Noto Sans (texte : tous les caractères du dan et du toura) --- */
+  --police-titres: 'Outfit', 'Noto Sans', -apple-system, "Segoe UI", sans-serif;
   --police-texte: 'Noto Sans', -apple-system, "Segoe UI", sans-serif;
 
   --taille-xs: 0.8rem;
@@ -58,15 +74,16 @@
   --espace-6: 32px;
   --espace-7: 48px;
   --espace-8: 64px;
+  --espace-9: 96px;
 
-  /* --- Rayons & ombres (ombres teintées encre, jamais noir pur) --- */
-  --rayon-sm: 8px;
-  --rayon-md: 12px;
-  --rayon-lg: 16px;
-  --rayon-xl: 24px;
+  /* --- Rayons & ombres (très discrètes : la marque vit d'aplats, pas d'ombres) --- */
+  --rayon-sm: 6px;
+  --rayon-md: 10px;
+  --rayon-lg: 14px;
+  --rayon-xl: 20px;
   --rayon-full: 999px;
-  --ombre-sm: 0 2px 8px rgba(23,27,46,0.08);
-  --ombre-md: 0 6px 20px rgba(23,27,46,0.12);
+  --ombre-sm: 0 1px 3px rgba(23,40,74,0.06);
+  --ombre-md: 0 10px 30px rgba(23,40,74,0.10);
 
   /* --- Mouvement --- */
   --duree-rapide: 150ms;
@@ -75,28 +92,44 @@
   --easing: cubic-bezier(0.4,0,0.2,1);
 }
 
-/* --- Mode sombre : "indigo nuit", soigné, pas juste un inversé automatique --- */
+/* --- Mode sombre : « marine de nuit » ; les aplats ciel et crème deviennent des marines plus clairs --- */
 @media (prefers-color-scheme: dark) {
   :root:not([data-theme="light"]) {
-    --bg: var(--encre);
-    --surface: var(--indigo-tisse);
-    --surface-elevee: #23274a;
-    --texte: var(--coton);
+    --bg: #0F1C36;
+    --surface: #1A2B4D;
+    --surface-elevee: #15264A;
+    --texte: #F3F6FA;
     --texte-att: var(--bleu-delave-clair);
-    --braise-texte: #EC9470;
-    --bordure: rgba(242,237,226,0.28);
+    --braise: var(--ciel);
+    --braise-sombre: #E6F3F7;
+    --braise-texte: var(--ciel);
+    --sur-primaire: var(--encre);
+    --symbole-fond: var(--ciel);
+    --symbole-trait: var(--marine);
+    --bordure: rgba(207,231,239,0.22);
+    --bande-ciel: #18325A;
+    --bande-creme: #1E2C47;
+    --bande-marine: #0A152B;
     --ombre-sm: 0 2px 8px rgba(0,0,0,0.3);
     --ombre-md: 0 6px 20px rgba(0,0,0,0.4);
   }
 }
 :root[data-theme="dark"] {
-  --bg: var(--encre);
-  --surface: var(--indigo-tisse);
-  --surface-elevee: #23274a;
-  --texte: var(--coton);
+  --bg: #0F1C36;
+  --surface: #1A2B4D;
+  --surface-elevee: #15264A;
+  --texte: #F3F6FA;
   --texte-att: var(--bleu-delave-clair);
-  --braise-texte: #EC9470;
-  --bordure: rgba(242,237,226,0.28);
+  --braise: var(--ciel);
+  --braise-sombre: #E6F3F7;
+  --braise-texte: var(--ciel);
+  --sur-primaire: var(--encre);
+  --symbole-fond: var(--ciel);
+  --symbole-trait: var(--marine);
+  --bordure: rgba(207,231,239,0.22);
+  --bande-ciel: #18325A;
+  --bande-creme: #1E2C47;
+  --bande-marine: #0A152B;
   --ombre-sm: 0 2px 8px rgba(0,0,0,0.3);
   --ombre-md: 0 6px 20px rgba(0,0,0,0.4);
 }

@@ -2,42 +2,46 @@
 
 Ce fichier documente le système visuel de MinWoo pour que tout futur travail (code ou design) reste cohérent. À lire avant de créer un nouvel écran.
 
-## Principe directeur
+## Principe directeur — charte « Ciel, crème et marine » (refonte du 2 décembre 2026)
 
-Habiller l'app des couleurs/matières des tenues traditionnelles ivoiriennes, avec élégance — jamais folklorique. Deux univers :
-- **Pagne tissé indigo** — calme, concentration, usage quotidien (navigation, leçons, contenu)
-- **Kita/kente** — célébration, énergie, récompense, réservé aux moments forts uniquement
+Le fondateur a choisi une direction de marque très simple et professionnelle (référence visuelle fournie le 2 décembre 2026) : **quatre couleurs posées en grands aplats, beaucoup d'espace, peu de texte**. Cette charte remplace l'ancienne (indigo + braise + rayures tissées).
 
-**Règle de proportion stricte : 70% indigo/coton, 20% ivoire/raphia, 10% kita.** Le kita n'apparaît que lors des réussites (fin de leçon, badge, montée de niveau) — jamais comme couleur d'interface permanente.
+- **Ciel** `--ciel` #CFE7EF — héros, tuile yacouba, pastilles.
+- **Crème** `--creme` #F8EBD0 — bandes de section, tuile toura, encadrés.
+- **Marine** `--marine` #1F3868 — couleur d'action (boutons, liens forts), grands aplats sombres (contribuer, pied de page).
+- **Blanc** — fond principal.
+- Texte : `--encre` #17284A ; texte secondaire `--texte-att` (contraste AA sur blanc, ciel et crème).
+
+**Signe de marque : les trois tons** (`.tons`, trois barres en escalier haut-moyen-bas). Métaphore réelle : en dan et en toura, la hauteur de la voix (le ton) change le sens d'un mot. Le logo = symbole marine carré avec les trois tons en ciel + « MinDéWoo » (nom officiel, casse conservée). Le symbole est écrit par `outils/cadre.py` (constante `SYMBOLE`).
+
+**Pliage : seuls les grands titres sont visibles.** Accueil : modules `<details class="module">` (titre seul, contenu au clic). Pages de contenu (`main.prose`) : `js/cadre.js` transforme chaque `h2` en pli (`details.pli`), avec « Tout déplier », ouverture automatique sur un lien `#ancre`, tout ouvert à l'impression. Bloc « Référence scientifique » : plié aussi. Page d'une langue : tuiles réduites au titre + état (la description reste dans `title`).
 
 ## Ne jamais faire (leçon apprise, voir historique du projet)
 
-Un premier jet de palette a été jugé "trop générique" par le fondateur car il reproduisait le gabarit SaaS par défaut : bleu = couleur principale, orange = CTA, vert = bonne réponse. **Ce gabarit est interdit ici.** Règles qui en découlent :
-- L'indigo (`--encre`, `--indigo-tisse`) est un **neutre**, jamais "la couleur de marque".
-- La **Braise** (`--braise`, `#B7431E`) est LA couleur signature — sobre, utilisée pour l'identité (logo, CTA, liens, focus), jamais diluée en la mélangeant à d'autres accents chauds sur un même écran.
-- **Jamais de vert pour "bonne réponse"** (cliché Duolingo). Le feedback positif passe par le cauris qui se remplit d'or — un mécanisme, pas une couleur importée d'un concurrent.
-- `--corail-alerte` (erreur) est une teinte volontairement différente de `--braise` pour ne jamais confondre "erreur" et "identité".
+- Pas de gabarit SaaS par défaut (bleu primaire + CTA orange + vert = bonne réponse). Ici le marine est employé en aplats francs avec le ciel et la crème, sans orange ni vert.
+- **Jamais de vert pour "bonne réponse"** (cliché Duolingo). Le feedback positif passe par le cauris qui se remplit d'or.
+- Pas de rayures, de dégradés décoratifs ni d'ombres marquées : la marque vit d'aplats nets.
+- `--corail-alerte` (erreur) reste distinct de la couleur d'action.
 
 ## Design tokens
 
-Fichiers sources : `css/tokens.css` (couleurs, typographie, espacements, ombres, mouvement), `css/patterns.css` (motifs génératifs), `css/components.css` (composants de base).
+Fichiers sources : `css/tokens.css`, `css/patterns.css` (bandeau ciel/crème, damier de célébration, signe des tons), `css/components.css`, `css/cadre.css` (en-tête, pied, plis, référence).
 
-Palette complète et mesures d'origine : `references/analysis.md`. Les 8 photos de référence (personnes réelles) et `palette-preview.html` sont gardées sur le PC seulement, dans `references/prive/` (ignoré par git) : ne jamais les republier.
+**Les anciens noms de variables sont conservés** pour ne casser aucune page : `--braise` = couleur d'action (marine en clair, ciel en sombre), `--braise-texte`, `--coton` (blanc), `--ivoire-cauris` (crème), `--raphia` (filets). Texte posé sur la couleur d'action : **toujours `var(--sur-primaire)`** (blanc en clair, marine en sombre), jamais `white` ni `var(--coton)`. Aplats de section : `--bande-ciel`, `--bande-creme`, `--bande-marine` (ils s'assombrissent en mode sombre). Symbole : `--symbole-fond`, `--symbole-trait`.
 
-**Ne jamais coder une couleur en dur** — toujours passer par les variables CSS (`var(--braise)`, etc.), y compris dans un nouveau composant.
+**Ne jamais coder une couleur en dur** — toujours passer par les variables CSS, y compris dans un nouveau composant.
 
 ## Typographie
 
-- **Titres** : Fraunces (Google Fonts, variable) — courbes "wonky" qui évoquent le tissage sans jamais citer un motif littéral.
-- **Texte courant, UI, contenu linguistique** : Noto Sans — choisie spécifiquement pour sa couverture Unicode quasi-totale (tons, voyelles ouvertes ɛ/ɔ, ŋ, diacritiques combinés). Ne jamais utiliser une autre police pour du contenu en langue Yacouba/Toura/Gouro sans vérifier sa couverture IPA au préalable.
-- Clash Display et Space Grotesk ont été testés (voir `references/prive/palette-preview.html`, sur le PC seulement) mais écartés du système actif : couverture diacritique incertaine (Clash Display) et système à 2 familles suffisant pour la performance mobile visée.
+- **Titres et marque** : Outfit (Google Fonts, licence OFL), graisse 600, interlettrage serré (-0.02 à -0.045em sur les grands titres).
+- **Texte courant, UI, contenu linguistique** : Noto Sans — choisie pour sa couverture Unicode quasi totale (tons, ɛ/ɔ, ŋ, diacritiques combinés). Outfit ne couvre pas l'API : tout mot en langue s'affiche en Noto Sans (la pile `--police-titres` se replie sur Noto Sans caractère par caractère).
 
-## Motifs génératifs (jamais de photo)
+## Motifs (jamais de photo)
 
-- `.motif-tisse` — bandeau de rayures irrégulières, en-têtes/séparateurs, univers indigo quotidien.
-- `.motif-grain` — grain textile léger en surimpression sur surfaces claires, très subtil par design.
-- `.motif-kita` — damier, réservé aux célébrations.
-- Chaque langue a son propre motif tissé de tuile (`.motif-yacouba`, `.motif-toura`, voir `app/index.html`) — variation de rayures colorées par langue, jamais une photo de pagne.
+- `.motif-tisse` — conservé comme nom, c'est désormais le **bandeau de marque** : aplat ciel puis crème (haut du pied de page, haut de carte).
+- `.motif-kita` — damier marine/ciel, réservé aux célébrations.
+- `.tons` — le signe des trois tons (taille = `font-size`, couleur = `color`).
+- Tuiles de langue : aplat ciel (yacouba), aplat crème (toura), pointillés (gouro, à venir).
 
 ## Composants signature
 
@@ -48,9 +52,9 @@ Palette complète et mesures d'origine : `references/analysis.md`. Les 8 photos 
 ## Contraintes techniques
 
 - Mobile-first, cible Android milieu de gamme + 3G/4G — pas de framework, CSS/SVG uniquement pour les motifs (aucune image de fond).
-- Mode clair (coton) par défaut, mode sombre (indigo nuit) via `prefers-color-scheme` + override manuel `data-theme`.
+- Mode clair (blanc) par défaut, mode sombre (« marine de nuit ») via `prefers-color-scheme` + override manuel `data-theme`.
 - Animations en `transform`/`opacity` uniquement ; `prefers-reduced-motion` respecté globalement (voir `tokens.css`).
-- Contraste WCAG AA : `--braise` et `--jaune-kita` ne servent jamais de texte fin sur fond clair — uniquement fond de bouton/badge avec texte blanc ou `--encre`.
+- Contraste WCAG AA vérifié par l'audit (30 pages × clair, sombre, téléphone). `--ciel-fort`, `--bleu-delave` et `--jaune-kita` ne servent jamais de texte.
 
 ## À éviter
 
@@ -58,7 +62,7 @@ Photos en fond, mélange de toutes les couleurs kita en même temps hors céléb
 
 ## Écrans construits
 
-1. **Accueil / choix de langue** (`app/index.html`) — tuiles tissées par langue, lien vers le programme.
+1. **Accueil / choix de langue** (`app/index.html`) — tuiles en aplat par langue (ciel, crème), lien vers le programme.
 2. **Parcours d'apprentissage** (`app/parcours.html`) — bandes 0 et 1 du programme ; une unité s'ouvre dès que le comité y a validé 2 mots avec voix ; progression et cauris stockés sur l'appareil (localStorage).
 3. **Exercice** (`app/exercice.html`) — écoute un mot validé et choisis son sens (5 questions max, leurres tirés des autres mots validés) ; état « bientôt » honnête s'il y a moins de 2 mots avec voix.
 4. **Écran de réussite** (`app/reussite.html`) — moment signature kita, 1,8 s.

@@ -10,7 +10,7 @@ from pathlib import Path
 import re
 
 RACINE = Path(__file__).resolve().parent.parent
-VERSION = '16'
+VERSION = '17'
 DATE_SITE = '2 décembre 2026'
 
 # Menu : (titre du groupe, [(libellé, chemin depuis la racine, dépend de la langue choisie)])
@@ -49,6 +49,8 @@ MENU = [
         ('Mentions légales', 'mentions-legales.html', False),
     ]),
 ]
+
+SYMBOLE = '<span class="symbole" aria-hidden="true"><span class="tons"><i></i><i></i><i></i></span></span>'
 
 LANGUE = object()  # repère : lien vers la page de la langue en cours (nom rempli par js/cadre.js)
 
@@ -118,14 +120,14 @@ def entete(page):
 <a class="site-saut" href="#contenu">Aller au contenu</a>
 <header class="site-entete">
   <div class="site-barre">
-    <a class="marque site-marque" href="{p or './'}" aria-label="MinDéWoo, accueil">MinDé<span class="accent">Woo</span></a>
+    <a class="marque site-marque" href="{p or './'}" aria-label="MinDéWoo, accueil">{SYMBOLE}<span class="nom">MinDé<span class="accent">Woo</span></span></a>
     <button class="site-menu-btn" type="button" aria-expanded="false" aria-controls="site-nav">Menu</button>
     <nav class="site-nav" id="site-nav" aria-label="Navigation principale">
       <ul class="site-groupes">{''.join(groupes)}</ul>
       <a class="btn btn-primaire site-cta" href="{p}app/">Apprendre une langue</a>
     </nav>
   </div>
-  <div class="motif-tisse" aria-hidden="true"></div>{ariane}
+{ariane}
 </header>
 <span id="contenu" tabindex="-1"></span>
 <script type="module" src="{p}js/cadre.js?v={VERSION}"></script>
@@ -143,9 +145,8 @@ def pied(page):
   <div class="motif-tisse" aria-hidden="true"></div>
   <div class="site-pied-grille">
     <div class="site-pied-marque">
-      <a class="marque" href="{p or './'}">MinDé<span class="accent">Woo</span></a>
-      <p>Apprendre, documenter et transmettre les langues mandé-sud de Côte d'Ivoire : yacouba (dan, ISO 639-3 dnj) et toura (neb).</p>
-      <p>Chaque contenu en langue vient d'un locuteur natif et porte le visa du comité scientifique.</p>
+      <a class="marque" href="{p or './'}" aria-label="MinDéWoo, accueil">{SYMBOLE}<span class="nom">MinDé<span class="accent">Woo</span></span></a>
+      <p>Les langues mandé-sud de Côte d'Ivoire : yacouba (dan, ISO 639-3 dnj) et toura (neb). Chaque contenu en langue porte le visa du comité scientifique.</p>
     </div>
     {colonnes}
   </div>

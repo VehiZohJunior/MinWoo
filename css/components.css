@@ -6,22 +6,22 @@ body {
   font-family: var(--police-texte); line-height: 1.6;
   -webkit-font-smoothing: antialiased;
 }
-h1, h2, h3, .titre { font-family: var(--police-titres); letter-spacing: -0.01em; }
+h1, h2, h3, .titre { font-family: var(--police-titres); font-weight: 600; letter-spacing: -0.02em; }
 a { color: inherit; }
 
 /* --- Boutons --- */
 .btn {
   display: inline-flex; align-items: center; justify-content: center; gap: 8px;
-  padding: 14px 28px; border-radius: var(--rayon-md); font-weight: 700; font-size: var(--taille-base);
+  padding: 13px 24px; border-radius: var(--rayon-sm); font-weight: 600; font-size: var(--taille-base); letter-spacing: 0.005em;
   border: 2px solid transparent; cursor: pointer; text-decoration: none;
   transition: background var(--duree-rapide) var(--easing), transform var(--duree-rapide) var(--easing);
   font-family: var(--police-texte);
 }
 .btn:active { transform: scale(0.97); }
-.btn-primaire { background: var(--primaire); color: white; }
+.btn-primaire { background: var(--primaire); color: var(--sur-primaire); }
 .btn-primaire:hover { background: var(--primaire-hover); }
-.btn-secondaire { background: transparent; border-color: var(--bordure); color: var(--texte); }
-.btn-secondaire:hover { border-color: var(--primaire); color: var(--primaire); }
+.btn-secondaire { background: transparent; border-color: currentColor; color: var(--texte); }
+.btn-secondaire:hover { background: var(--texte); color: var(--bg); border-color: var(--texte); }
 
 /* --- Cartes / surfaces --- */
 .carte {
@@ -51,7 +51,7 @@ a { color: inherit; }
   width: 22px; height: 22px; border-radius: 50%;
   transition: background var(--duree-base) var(--easing), box-shadow var(--duree-base) var(--easing);
 }
-.perle.faite { background: var(--recompense); box-shadow: 0 0 0 3px rgba(192,139,62,0.22); }
+.perle.faite { background: var(--recompense); box-shadow: 0 0 0 3px rgba(201,161,90,0.22); }
 .perle.a-faire { background: var(--surface); border: 2px solid var(--bordure); }
 
 /* --- Tuile de langue (écran d'accueil) --- */
@@ -75,8 +75,12 @@ a { color: inherit; }
   display: flex; align-items: center; justify-content: space-between;
   padding: var(--espace-4) var(--espace-5);
 }
-.marque { font-family: var(--police-titres); font-weight: 700; font-size: 1.3rem; color: var(--texte); }
-.marque .accent { color: var(--braise-texte); }
+/* Marque : le symbole des trois tons + le nom, d'un seul tenant */
+.marque { display: inline-flex; align-items: center; gap: 0.45em; font-family: var(--police-titres); font-weight: 600; font-size: 1.3rem; letter-spacing: -0.03em; color: var(--texte); }
+.marque .accent { color: inherit; }
+.marque .symbole { display: inline-grid; place-items: center; width: 1.45em; height: 1.45em; border-radius: 0.34em; background: var(--symbole-fond); color: var(--symbole-trait); font-size: 0.85em; }
+.marque .symbole .tons { width: 0.92em; height: 0.72em; }
+.marque .nom { white-space: nowrap; }
 
 /* --- Carte « Installer MinDéWoo » (application installable) --- */
 .carte-installer {

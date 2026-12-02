@@ -1,34 +1,28 @@
-/* MinWoo — Motifs génératifs (SVG/CSS uniquement, jamais de photo en fond) */
+/* MinDéWoo — Motifs de la marque (CSS uniquement, jamais de photo en fond)
+   La marque vit d'aplats francs (ciel, crème, marine) et d'un seul signe : les trois tons. */
 
-/* Bandeau tissé — en-têtes, séparateurs. Usage quotidien (univers indigo). */
+/* Bandeau de marque : deux aplats, ciel puis crème (séparateurs, haut de carte, pied de page). */
 .motif-tisse {
-  height: 7px;
-  background: repeating-linear-gradient(
-    100deg,
-    var(--encre) 0px, var(--encre) 22px,
-    var(--coton) 22px, var(--coton) 28px,
-    var(--indigo-tisse) 28px, var(--indigo-tisse) 40px,
-    var(--coton) 40px, var(--coton) 44px,
-    var(--encre) 44px, var(--encre) 70px,
-    var(--or-parure) 70px, var(--or-parure) 76px,
-    var(--indigo-tisse) 76px, var(--indigo-tisse) 96px,
-    var(--coton) 96px, var(--coton) 100px
-  );
+  height: 6px;
+  background: linear-gradient(90deg, var(--ciel) 0 62%, var(--creme) 62% 100%);
 }
 
-/* Grain textile léger — superposition subtile sur surfaces claires */
+/* Grain : supprimé de la charte (aplats nets). Classe conservée sans effet. */
 .motif-grain { position: relative; }
-.motif-grain::after {
-  content: ''; position: absolute; inset: 0; opacity: 0.6; pointer-events: none;
-  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='60' height='60'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.7' numOctaves='2' stitchTiles='stitch'/%3E%3CfeColorMatrix type='matrix' values='0 0 0 0 0.08  0 0 0 0 0.13  0 0 0 0 0.24  0 0 0 0.15 0'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
-}
 
-/* Damier kita — réservé aux moments de célébration */
+/* Damier — réservé aux moments de célébration */
 .motif-kita {
-  background-color: var(--encre);
+  background-color: var(--marine);
   background-image:
-    linear-gradient(45deg, var(--braise) 25%, transparent 25%, transparent 75%, var(--braise) 75%, var(--braise)),
-    linear-gradient(45deg, var(--braise) 25%, transparent 25%, transparent 75%, var(--braise) 75%, var(--braise));
+    linear-gradient(45deg, var(--ciel) 25%, transparent 25%, transparent 75%, var(--ciel) 75%, var(--ciel)),
+    linear-gradient(45deg, var(--ciel) 25%, transparent 25%, transparent 75%, var(--ciel) 75%, var(--ciel));
   background-position: 0 0, 20px 20px;
   background-size: 40px 40px;
 }
+
+/* Le signe des trois tons : trois barres en escalier, haut, moyen, bas (une courbe tonale).
+   <span class="tons" aria-hidden="true"><i></i><i></i><i></i></span> ; la couleur suit `color`, la taille suit `font-size`. */
+.tons { display: inline-flex; flex-direction: column; justify-content: space-between; width: 1.1em; height: 0.9em; vertical-align: -0.1em; }
+.tons i { display: block; width: 46%; height: 18%; border-radius: 999px; background: currentColor; }
+.tons i:nth-child(2) { margin-left: 27%; }
+.tons i:nth-child(3) { margin-left: 54%; }

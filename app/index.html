@@ -18,17 +18,17 @@
 <meta property="og:image:alt" content="MinDéWoo : apprendre, documenter et transmettre le yacouba (dan) et le toura">
 <meta name="twitter:card" content="summary_large_image">
 <link rel="manifest" href="manifest.webmanifest">
-<meta name="theme-color" content="#171B2E">
+<meta name="theme-color" content="#1F3868">
 <link rel="icon" type="image/png" href="icones/favicon-48.png">
 <link rel="apple-touch-icon" href="icones/apple-touch-icon.png">
 <meta name="apple-mobile-web-app-title" content="MinDéWoo">
-<script type="module" src="pwa.js?v=16"></script>
+<script type="module" src="pwa.js?v=17"></script>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,500;9..144,600;9..144,700&family=Noto+Sans:wght@400;500;700&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Outfit:wght@400;500;600;700&family=Noto+Sans:wght@400;500;700&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="../css/tokens.css">
 <link rel="stylesheet" href="../css/patterns.css">
-<link rel="stylesheet" href="../css/components.css?v=16">
+<link rel="stylesheet" href="../css/components.css?v=17">
 <style>
   .ecran { max-width: 520px; margin: 0 auto; padding: 0 var(--espace-4) var(--espace-8); min-height: 100vh; }
   .intro { padding: var(--espace-6) 0 var(--espace-5); text-align: center; }
@@ -37,29 +37,17 @@
 
   .tuiles { display: flex; flex-direction: column; gap: var(--espace-4); }
 
-  .tuile-langue { min-height: 132px; padding: 0; justify-content: flex-start; }
-  .tuile-langue .motif-tuile { height: 56px; position: relative; overflow: hidden; }
-  .tuile-langue .contenu { padding: var(--espace-4) var(--espace-5) var(--espace-5); }
-  .tuile-langue .nom-ligne { display: flex; align-items: baseline; justify-content: space-between; }
-  .tuile-langue .fleche { color: var(--texte-att); font-size: 1.3rem; transition: transform var(--duree-rapide) var(--easing); }
-  .tuile-langue:hover .fleche { transform: translateX(4px); color: var(--primaire); }
-
-  .motif-yacouba {
-    background: repeating-linear-gradient(115deg,
-      var(--encre) 0 16px, var(--coton) 16px 20px,
-      var(--braise) 20px 30px, var(--coton) 30px 34px,
-      var(--encre) 34px 54px, var(--coton) 54px 58px);
-  }
-  .motif-toura {
-    background: repeating-linear-gradient(115deg,
-      var(--encre) 0 20px, var(--coton) 20px 24px,
-      var(--or-parure) 24px 30px, var(--coton) 30px 34px,
-      var(--indigo-tisse) 34px 50px, var(--coton) 50px 54px);
-  }
-  .motif-gouro {
-    background: repeating-linear-gradient(115deg, var(--raphia) 0 18px, transparent 18px 36px);
-    opacity: 0.5;
-  }
+  .tuile-langue { min-height: 170px; padding: var(--espace-5) var(--espace-5); justify-content: space-between; box-shadow: none; border-radius: var(--rayon-xl); }
+  .tuile-langue .motif-tuile { display: none; }
+  .tuile-langue .contenu { display: flex; flex-direction: column; justify-content: space-between; height: 100%; gap: var(--espace-5); }
+  .tuile-langue .nom { font-size: 2.2rem; letter-spacing: -0.04em; line-height: 1; }
+  .tuile-langue .nom-ligne { display: flex; align-items: flex-start; justify-content: space-between; }
+  .tuile-langue .fleche { display: grid; place-items: center; width: 40px; height: 40px; border-radius: 50%; background: var(--primaire); color: var(--sur-primaire); font-size: 1.1rem; transition: transform var(--duree-rapide) var(--easing); }
+  .tuile-langue:hover .fleche { transform: translateX(4px); }
+  .tuile-langue[href*="langue=dan"] { background: var(--bande-ciel); }
+  .tuile-langue[href*="langue=toura"] { background: var(--bande-creme); }
+  .tuile-langue.a-venir { background: transparent; border: 1.5px dashed var(--bordure); opacity: 1; color: var(--texte-att); }
+  .intro h1 { letter-spacing: -0.035em; }
 
   .statut-langue { font-size: var(--taille-xs); font-weight: 700; text-transform: uppercase; letter-spacing: 0.04em; }
   .statut-langue.actif { color: var(--braise-texte); }
@@ -68,13 +56,11 @@
   .lien-programme {
     display: flex; align-items: center; gap: var(--espace-4); margin-top: var(--espace-6);
     padding: var(--espace-4) var(--espace-5); border-radius: var(--rayon-lg);
-    border: 2px solid var(--bordure); text-decoration: none; color: var(--texte);
+    border: 1px solid var(--bordure); text-decoration: none; color: var(--texte); background: var(--surface-elevee);
   }
-  .lien-programme:hover { border-color: var(--primaire); }
-  .motif-programme {
-    width: 36px; height: 36px; border-radius: var(--rayon-sm); flex-shrink: 0;
-    background: repeating-linear-gradient(90deg, var(--encre) 0 6px, var(--coton) 6px 8px, var(--or-parure) 8px 10px, var(--coton) 10px 12px, var(--braise) 12px 15px, var(--coton) 15px 17px);
-  }
+  .lien-programme:hover { border-color: var(--texte); }
+  .lien-programme b { font-family: var(--police-titres); font-weight: 600; font-size: var(--taille-lg); }
+  .motif-programme { display: grid; place-items: center; width: 40px; height: 40px; border-radius: var(--rayon-sm); flex-shrink: 0; background: var(--symbole-fond); color: var(--symbole-trait); font-size: 1.3rem; }
   .texte-programme { flex: 1; display: flex; flex-direction: column; }
   .texte-programme span { font-size: var(--taille-sm); color: var(--texte-att); }
   .pied-page { text-align: center; margin-top: var(--espace-7); }
@@ -82,27 +68,26 @@
   .liens-legaux { margin-top: var(--espace-3); font-size: var(--taille-xs); color: var(--texte-att); }
   .liens-legaux a { font-size: var(--taille-xs); }
   .lien-programme + .lien-programme { margin-top: var(--espace-3); }
-  .motif-lexique { background: repeating-linear-gradient(0deg, var(--encre) 0 5px, var(--coton) 5px 7px, var(--braise) 7px 10px, var(--coton) 10px 12px); }
 </style>
-<link rel="stylesheet" href="../css/cadre.css?v=16">
+<link rel="stylesheet" href="../css/cadre.css?v=17">
 </head>
 <body>
 <!-- cadre:entete -->
 <a class="site-saut" href="#contenu">Aller au contenu</a>
 <header class="site-entete">
   <div class="site-barre">
-    <a class="marque site-marque" href="../" aria-label="MinDéWoo, accueil">MinDé<span class="accent">Woo</span></a>
+    <a class="marque site-marque" href="../" aria-label="MinDéWoo, accueil"><span class="symbole" aria-hidden="true"><span class="tons"><i></i><i></i><i></i></span></span><span class="nom">MinDé<span class="accent">Woo</span></span></a>
     <button class="site-menu-btn" type="button" aria-expanded="false" aria-controls="site-nav">Menu</button>
     <nav class="site-nav" id="site-nav" aria-label="Navigation principale">
       <ul class="site-groupes"><li class="site-groupe"><button class="site-groupe-btn" type="button" aria-expanded="false" aria-controls="site-g0">Apprendre</button><ul class="site-liens" id="site-g0"><li><a href="../app/">Choisir une langue</a></li><li><a href="../app/langue.html?langue=dan">Yacouba (dan)</a></li><li><a href="../app/langue.html?langue=toura">Toura</a></li><li><a href="../app/programme.html">Programme</a></li><li><a href="../app/lexique.html" data-cadre-l>Lexique</a></li><li><a href="../app/profil.html">Mon profil</a></li></ul></li><li class="site-groupe"><button class="site-groupe-btn" type="button" aria-expanded="false" aria-controls="site-g1">Découvrir</button><ul class="site-liens" id="site-g1"><li><a href="../app/histoire.html" data-cadre-l>Histoire</a></li><li><a href="../app/carte.html" data-cadre-l>Carte linguistique</a></li><li><a href="../app/librairie.html" data-cadre-l>Librairie</a></li></ul></li><li class="site-groupe"><button class="site-groupe-btn" type="button" aria-expanded="false" aria-controls="site-g2">Pratiquer</button><ul class="site-liens" id="site-g2"><li><a href="../app/conversation.html" data-cadre-l>Conversation guidée</a></li><li><a href="../app/musique.html" data-cadre-l>Atelier musique</a></li><li><a href="../app/cinema.html" data-cadre-l>Atelier cinéma</a></li></ul></li><li class="site-groupe"><button class="site-groupe-btn" type="button" aria-expanded="false" aria-controls="site-g3">Recherche</button><ul class="site-liens" id="site-g3"><li><a href="../fondements.html">Fondements scientifiques</a></li><li><a href="../chercheurs.html">Espace chercheurs</a></li><li><a href="../chercheurs.html#donnees">Données à télécharger</a></li><li><a href="../chercheurs.html#ouvrages">Bibliographie</a></li><li><a href="../charte-ia.html">Charte de l&#x27;IA</a></li></ul></li><li class="site-groupe"><button class="site-groupe-btn" type="button" aria-expanded="false" aria-controls="site-g4">Le projet</button><ul class="site-liens" id="site-g4"><li><a href="../a-propos.html">À propos</a></li><li><a href="../comite-scientifique.html">Comité scientifique</a></li><li><a href="../#contribuer">Contribuer</a></li><li><a href="../comite/">Espace du comité (connexion)</a></li><li><a href="../confidentialite.html">Confidentialité</a></li><li><a href="../mentions-legales.html">Mentions légales</a></li></ul></li></ul>
       <a class="btn btn-primaire site-cta" href="../app/">Apprendre une langue</a>
     </nav>
   </div>
-  <div class="motif-tisse" aria-hidden="true"></div>
+
   <nav class="site-ariane" aria-label="Fil d'Ariane"><ol><li><a href="../">Accueil</a></li><li><span>Apprendre</span></li><li><span aria-current="page">Choisir une langue</span></li></ol></nav>
 </header>
 <span id="contenu" tabindex="-1"></span>
-<script type="module" src="../js/cadre.js?v=16"></script>
+<script type="module" src="../js/cadre.js?v=17"></script>
 <!-- /cadre:entete -->
 
 <div class="entete-app">
@@ -155,14 +140,14 @@
   <div data-installer></div>
 
   <a class="lien-programme" href="programme.html">
-    <span class="motif-programme"></span>
-    <span class="texte-programme"><b>Voir le programme complet</b><span>6 bandes, 54 unités, du premier son à la transmission</span></span>
+    <span class="motif-programme"><span class="tons" aria-hidden="true"><i></i><i></i><i></i></span></span>
+    <span class="texte-programme"><b>Le programme</b><span>6 étapes, 54 unités</span></span>
     <span aria-hidden="true">→</span>
   </a>
 
   <a class="lien-programme" href="lexique.html">
-    <span class="motif-programme motif-lexique"></span>
-    <span class="texte-programme"><b>Lexique validé</b><span>Les mots vérifiés par le comité, avec la voix des locuteurs</span></span>
+    <span class="motif-programme"><span aria-hidden="true">≡</span></span>
+    <span class="texte-programme"><b>Le lexique</b><span>Les mots validés, avec la voix des locuteurs</span></span>
     <span aria-hidden="true">→</span>
   </a>
 
@@ -173,7 +158,7 @@
 </main>
 
 <script type="module">
-  import { lexique, serieJours } from './donnees.js?v=16';
+  import { lexique, serieJours } from './donnees.js?v=17';
   const n = serieJours();
   if (n) { const b = document.getElementById('serie'); b.textContent = `Série de ${n} jour${n > 1 ? 's' : ''}`; b.hidden = false; }
   const tuiles = document.querySelectorAll('.tuile-langue[href*="langue="]');
@@ -188,9 +173,8 @@
   <div class="motif-tisse" aria-hidden="true"></div>
   <div class="site-pied-grille">
     <div class="site-pied-marque">
-      <a class="marque" href="../">MinDé<span class="accent">Woo</span></a>
-      <p>Apprendre, documenter et transmettre les langues mandé-sud de Côte d'Ivoire : yacouba (dan, ISO 639-3 dnj) et toura (neb).</p>
-      <p>Chaque contenu en langue vient d'un locuteur natif et porte le visa du comité scientifique.</p>
+      <a class="marque" href="../" aria-label="MinDéWoo, accueil"><span class="symbole" aria-hidden="true"><span class="tons"><i></i><i></i><i></i></span></span><span class="nom">MinDé<span class="accent">Woo</span></span></a>
+      <p>Les langues mandé-sud de Côte d'Ivoire : yacouba (dan, ISO 639-3 dnj) et toura (neb). Chaque contenu en langue porte le visa du comité scientifique.</p>
     </div>
     <div><p class="site-pied-titre">Apprendre</p><ul><li><a href="../app/">Choisir une langue</a></li><li><a href="../app/langue.html?langue=dan">Yacouba (dan)</a></li><li><a href="../app/langue.html?langue=toura">Toura</a></li><li><a href="../app/programme.html">Programme</a></li><li><a href="../app/lexique.html" data-cadre-l>Lexique</a></li><li><a href="../app/profil.html">Mon profil</a></li></ul></div><div><p class="site-pied-titre">Découvrir</p><ul><li><a href="../app/histoire.html" data-cadre-l>Histoire</a></li><li><a href="../app/carte.html" data-cadre-l>Carte linguistique</a></li><li><a href="../app/librairie.html" data-cadre-l>Librairie</a></li></ul></div><div><p class="site-pied-titre">Pratiquer</p><ul><li><a href="../app/conversation.html" data-cadre-l>Conversation guidée</a></li><li><a href="../app/musique.html" data-cadre-l>Atelier musique</a></li><li><a href="../app/cinema.html" data-cadre-l>Atelier cinéma</a></li></ul></div><div><p class="site-pied-titre">Recherche</p><ul><li><a href="../fondements.html">Fondements scientifiques</a></li><li><a href="../chercheurs.html">Espace chercheurs</a></li><li><a href="../chercheurs.html#donnees">Données à télécharger</a></li><li><a href="../chercheurs.html#ouvrages">Bibliographie</a></li><li><a href="../charte-ia.html">Charte de l&#x27;IA</a></li></ul></div><div><p class="site-pied-titre">Le projet</p><ul><li><a href="../a-propos.html">À propos</a></li><li><a href="../comite-scientifique.html">Comité scientifique</a></li><li><a href="../#contribuer">Contribuer</a></li><li><a href="../comite/">Espace du comité (connexion)</a></li><li><a href="../confidentialite.html">Confidentialité</a></li><li><a href="../mentions-legales.html">Mentions légales</a></li></ul></div>
   </div>

@@ -18,17 +18,17 @@
 <meta property="og:image:alt" content="MinDéWoo : apprendre, documenter et transmettre le yacouba (dan) et le toura">
 <meta name="twitter:card" content="summary_large_image">
 <link rel="manifest" href="manifest.webmanifest">
-<meta name="theme-color" content="#171B2E">
+<meta name="theme-color" content="#1F3868">
 <link rel="icon" type="image/png" href="icones/favicon-48.png">
 <link rel="apple-touch-icon" href="icones/apple-touch-icon.png">
 <meta name="apple-mobile-web-app-title" content="MinDéWoo">
-<script type="module" src="pwa.js?v=16"></script>
+<script type="module" src="pwa.js?v=17"></script>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,500;9..144,600;9..144,700&family=Noto+Sans:wght@400;500;700&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Outfit:wght@400;500;600;700&family=Noto+Sans:wght@400;500;700&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="../css/tokens.css">
 <link rel="stylesheet" href="../css/patterns.css">
-<link rel="stylesheet" href="../css/components.css?v=16">
+<link rel="stylesheet" href="../css/components.css?v=17">
 <style>
   :focus-visible { outline: 3px solid var(--braise); outline-offset: 2px; }
   .entete { display: flex; align-items: center; gap: var(--espace-3); padding: var(--espace-4) var(--espace-5); max-width: 760px; margin: 0 auto; }
@@ -36,29 +36,32 @@
   .entete .marque { flex: 1; text-decoration: none; }
   .scene { max-width: 760px; margin: 0 auto; padding: 0 var(--espace-5) var(--espace-8); }
 
-  .banniere { border-radius: var(--rayon-xl); overflow: hidden; background: var(--surface-elevee); border: 1.5px solid var(--bordure); margin-bottom: var(--espace-6); }
-  .banniere .motif { height: 72px; }
-  .motif-dan { background: repeating-linear-gradient(115deg, var(--encre) 0 16px, var(--coton) 16px 20px, var(--braise) 20px 30px, var(--coton) 30px 34px, var(--encre) 34px 54px, var(--coton) 54px 58px); }
-  .motif-toura { background: repeating-linear-gradient(115deg, var(--encre) 0 20px, var(--coton) 20px 24px, var(--or-parure) 24px 30px, var(--coton) 30px 34px, var(--indigo-tisse) 34px 50px, var(--coton) 50px 54px); }
-  .banniere .corps { padding: var(--espace-5); }
-  .banniere h1 { font-size: var(--taille-3xl); line-height: 1; margin: 0 0 var(--espace-2); }
-  .banniere h1 small { font-size: var(--taille-lg); color: var(--texte-att); font-weight: 500; }
-  .banniere p { margin: 4px 0 0; color: var(--texte-att); font-size: var(--taille-sm); }
-  .chiffres { display: flex; flex-wrap: wrap; gap: var(--espace-5); margin-top: var(--espace-4); }
-  .chiffres div b { display: block; font-family: var(--police-titres); font-size: var(--taille-xl); color: var(--texte); }
+  .banniere { border-radius: var(--rayon-xl); background: var(--bande-ciel); padding: var(--espace-7) var(--espace-6) var(--espace-6); margin: var(--espace-5) 0 var(--espace-6); }
+  .banniere.b-toura { background: var(--bande-creme); }
+  .banniere .motif { display: none; }
+  .banniere h1 { font-size: clamp(2.6rem, 8vw, 4rem); line-height: 0.95; letter-spacing: -0.045em; margin: 0 0 var(--espace-3); }
+  .banniere h1 small { display: block; margin-top: 6px; font-family: var(--police-texte); font-size: var(--taille-base); letter-spacing: 0; color: var(--texte-att); font-weight: 500; }
+  .banniere p { margin: 4px 0 0; color: var(--texte-att); font-size: var(--taille-sm); max-width: 60ch; }
+  .chiffres { display: flex; flex-wrap: wrap; gap: var(--espace-6); margin-top: var(--espace-6); padding-top: var(--espace-5); border-top: 1px solid var(--bordure); }
+  .chiffres div b { display: block; font-family: var(--police-titres); font-size: var(--taille-2xl); font-weight: 600; letter-spacing: -0.03em; color: var(--texte); line-height: 1.1; }
   .chiffres div span { font-size: var(--taille-xs); color: var(--texte-att); }
 
-  h2.titre-groupe { font-size: var(--taille-xs); font-family: var(--police-texte); font-weight: 700; letter-spacing: 0.1em; text-transform: uppercase; color: var(--texte-att); margin: var(--espace-6) 0 var(--espace-3); }
+  h2.titre-groupe { font-family: var(--police-titres); font-size: var(--taille-xl); font-weight: 600; letter-spacing: -0.02em; color: var(--texte); margin: var(--espace-7) 0 var(--espace-4); }
   .modules { display: grid; gap: var(--espace-3); grid-template-columns: repeat(auto-fill, minmax(210px, 1fr)); }
-  .module { position: relative; display: flex; flex-direction: column; gap: 4px; padding: var(--espace-5) var(--espace-5) var(--espace-4) calc(var(--espace-5) + 6px); border-radius: var(--rayon-lg); background: var(--surface-elevee); border: 1.5px solid var(--bordure); text-decoration: none; color: var(--texte); overflow: hidden; transition: transform var(--duree-rapide) var(--easing), border-color var(--duree-rapide) var(--easing); }
-  .module::before { content: ''; position: absolute; left: 0; top: 0; bottom: 0; width: 6px; background: var(--braise); }
-  a.module:hover { transform: translateY(-2px); border-color: var(--braise); }
-  .module b { font-family: var(--police-titres); font-size: var(--taille-lg); }
-  .module span { font-size: var(--taille-sm); color: var(--texte-att); }
-  .module .etat { margin-top: auto; padding-top: var(--espace-3); font-size: var(--taille-xs); font-weight: 700; letter-spacing: 0.05em; text-transform: uppercase; color: var(--braise-texte); }
-  .module.prepa { background: var(--surface); border-style: dashed; }
-  .module.prepa::before { background: var(--bordure); }
-  .module.prepa .etat { color: var(--texte-att); }
+  .module { display: flex; flex-direction: column; justify-content: space-between; gap: var(--espace-5); min-height: 132px; padding: var(--espace-5); border-radius: var(--rayon-lg); background: var(--surface-elevee); border: 1px solid var(--bordure); text-decoration: none; color: var(--texte); transition: transform var(--duree-rapide) var(--easing), border-color var(--duree-rapide) var(--easing); }
+  a.module:hover { transform: translateY(-2px); border-color: var(--texte); }
+  .module b { font-family: var(--police-titres); font-size: 1.3rem; font-weight: 600; letter-spacing: -0.02em; line-height: 1.15; }
+  .module .bas { display: flex; align-items: center; justify-content: space-between; gap: var(--espace-3); }
+  .module .etat { font-size: var(--taille-xs); font-weight: 600; color: var(--texte-att); }
+  .module .fleche { display: grid; place-items: center; flex: none; width: 32px; height: 32px; border-radius: 50%; background: var(--bande-ciel); color: var(--texte); }
+  a.module:hover .fleche { background: var(--primaire); color: var(--sur-primaire); }
+  .module.prepa { background: transparent; border-style: dashed; }
+  .pli-id { border: 1px solid var(--bordure); border-radius: var(--rayon-lg); background: var(--surface-elevee); }
+  .pli-id > summary { display: flex; align-items: center; justify-content: space-between; gap: var(--espace-3); padding: var(--espace-4) var(--espace-5); cursor: pointer; list-style: none; font-family: var(--police-titres); font-size: var(--taille-lg); font-weight: 600; -webkit-tap-highlight-color: transparent; }
+  .pli-id > summary::-webkit-details-marker { display: none; }
+  .pli-id > summary::after { content: '+'; display: grid; place-items: center; width: 30px; height: 30px; border-radius: 50%; background: var(--bande-ciel); font-size: 1.2rem; font-weight: 500; }
+  .pli-id[open] > summary::after { content: '–'; }
+  .pli-id .fiche-id { border: 0; border-top: 1px solid var(--bordure); border-radius: 0; margin: 0; background: transparent; }
   .fiche-id { margin: 0 0 var(--espace-2); background: var(--surface-elevee); border: 1.5px solid var(--bordure); border-radius: var(--rayon-lg); overflow: hidden; }
   .fiche-id .ligne { display: grid; gap: 2px; padding: var(--espace-3) var(--espace-5); border-bottom: 1px dashed var(--bordure); font-size: var(--taille-sm); }
   .fiche-id .ligne:last-child { border-bottom: 0; }
@@ -70,25 +73,25 @@
   .note { margin-top: var(--espace-6); font-size: var(--taille-xs); color: var(--texte-att); text-align: center; }
   .note a { color: var(--texte-att); }
 </style>
-<link rel="stylesheet" href="../css/cadre.css?v=16">
+<link rel="stylesheet" href="../css/cadre.css?v=17">
 </head>
 <body>
 <!-- cadre:entete -->
 <a class="site-saut" href="#contenu">Aller au contenu</a>
 <header class="site-entete">
   <div class="site-barre">
-    <a class="marque site-marque" href="../" aria-label="MinDéWoo, accueil">MinDé<span class="accent">Woo</span></a>
+    <a class="marque site-marque" href="../" aria-label="MinDéWoo, accueil"><span class="symbole" aria-hidden="true"><span class="tons"><i></i><i></i><i></i></span></span><span class="nom">MinDé<span class="accent">Woo</span></span></a>
     <button class="site-menu-btn" type="button" aria-expanded="false" aria-controls="site-nav">Menu</button>
     <nav class="site-nav" id="site-nav" aria-label="Navigation principale">
       <ul class="site-groupes"><li class="site-groupe"><button class="site-groupe-btn" type="button" aria-expanded="false" aria-controls="site-g0">Apprendre</button><ul class="site-liens" id="site-g0"><li><a href="../app/">Choisir une langue</a></li><li><a href="../app/langue.html?langue=dan">Yacouba (dan)</a></li><li><a href="../app/langue.html?langue=toura">Toura</a></li><li><a href="../app/programme.html">Programme</a></li><li><a href="../app/lexique.html" data-cadre-l>Lexique</a></li><li><a href="../app/profil.html">Mon profil</a></li></ul></li><li class="site-groupe"><button class="site-groupe-btn" type="button" aria-expanded="false" aria-controls="site-g1">Découvrir</button><ul class="site-liens" id="site-g1"><li><a href="../app/histoire.html" data-cadre-l>Histoire</a></li><li><a href="../app/carte.html" data-cadre-l>Carte linguistique</a></li><li><a href="../app/librairie.html" data-cadre-l>Librairie</a></li></ul></li><li class="site-groupe"><button class="site-groupe-btn" type="button" aria-expanded="false" aria-controls="site-g2">Pratiquer</button><ul class="site-liens" id="site-g2"><li><a href="../app/conversation.html" data-cadre-l>Conversation guidée</a></li><li><a href="../app/musique.html" data-cadre-l>Atelier musique</a></li><li><a href="../app/cinema.html" data-cadre-l>Atelier cinéma</a></li></ul></li><li class="site-groupe"><button class="site-groupe-btn" type="button" aria-expanded="false" aria-controls="site-g3">Recherche</button><ul class="site-liens" id="site-g3"><li><a href="../fondements.html">Fondements scientifiques</a></li><li><a href="../chercheurs.html">Espace chercheurs</a></li><li><a href="../chercheurs.html#donnees">Données à télécharger</a></li><li><a href="../chercheurs.html#ouvrages">Bibliographie</a></li><li><a href="../charte-ia.html">Charte de l&#x27;IA</a></li></ul></li><li class="site-groupe"><button class="site-groupe-btn" type="button" aria-expanded="false" aria-controls="site-g4">Le projet</button><ul class="site-liens" id="site-g4"><li><a href="../a-propos.html">À propos</a></li><li><a href="../comite-scientifique.html">Comité scientifique</a></li><li><a href="../#contribuer">Contribuer</a></li><li><a href="../comite/">Espace du comité (connexion)</a></li><li><a href="../confidentialite.html">Confidentialité</a></li><li><a href="../mentions-legales.html">Mentions légales</a></li></ul></li></ul>
       <a class="btn btn-primaire site-cta" href="../app/">Apprendre une langue</a>
     </nav>
   </div>
-  <div class="motif-tisse" aria-hidden="true"></div>
+
   <nav class="site-ariane" aria-label="Fil d'Ariane"><ol><li><a href="../">Accueil</a></li><li><a href="../app/langue.html" data-cadre-langue aria-current="page">Langue</a></li></ol></nav>
 </header>
 <span id="contenu" tabindex="-1"></span>
-<script type="module" src="../js/cadre.js?v=16"></script>
+<script type="module" src="../js/cadre.js?v=17"></script>
 <!-- /cadre:entete -->
 
 <main class="scene">
@@ -102,10 +105,10 @@
     </div>
   </section>
 
-  <section aria-labelledby="t-identite">
-    <h2 class="titre-groupe" id="t-identite">Fiche d'identité</h2>
+  <details class="pli-id">
+    <summary id="t-identite">Fiche d'identité de la langue</summary>
     <dl class="fiche-id" id="fiche-id"></dl>
-  </section>
+  </details>
 
   <h2 class="titre-groupe">Apprendre</h2>
   <div class="modules" id="apprendre"></div>
@@ -121,13 +124,14 @@
 </main>
 
 <script type="module">
-  import { referenceScientifique } from '../js/cadre.js?v=16';
-  import { LANGUES, langueChoisie, lexique, contenu, jouable, lireProgres, programme, esc } from './donnees.js?v=16';
+  import { referenceScientifique } from '../js/cadre.js?v=17';
+  import { LANGUES, langueChoisie, lexique, contenu, jouable, lireProgres, programme, esc } from './donnees.js?v=17';
 
   const langue = langueChoisie();
   const L = LANGUES[langue];
   document.title = `MinDéWoo — ${L.nom}`;
   document.getElementById('motif').className = `motif motif-${langue}`;
+  document.querySelector('.banniere').classList.add(`b-${langue}`);
   document.getElementById('nom-langue').innerHTML = langue === 'dan' ? 'Yacouba <small>(dan)</small>' : 'Toura';
 
   const [{ entrees }, histoire, lieux, prog, pragmatique] = await Promise.all([
@@ -148,9 +152,10 @@
     [progres.cauris || 0, 'cauris'],
   ].map(([n, t]) => `<div><b>${n}</b><span>${t}</span></div>`).join('');
 
+  // Seul le titre est affiché ; la description reste lisible au survol et par les lecteurs d'écran.
   const module = ({ href, titre, texte, etat, prepa }) => (prepa
-    ? `<div class="module prepa"><b>${titre}</b><span>${texte}</span><span class="etat">${etat}</span></div>`
-    : `<a class="module" href="${href}"><b>${titre}</b><span>${texte}</span><span class="etat">${etat}</span></a>`);
+    ? `<div class="module prepa" title="${texte}"><b>${titre}</b><span class="bas"><span class="etat">${etat}</span></span></div>`
+    : `<a class="module" href="${href}" title="${texte}" aria-description="${texte}"><b>${titre}</b><span class="bas"><span class="etat">${etat}</span><span class="fleche" aria-hidden="true">→</span></span></a>`);
   const q = `?langue=${langue}`;
 
   document.getElementById('apprendre').innerHTML = [
@@ -207,9 +212,8 @@
   <div class="motif-tisse" aria-hidden="true"></div>
   <div class="site-pied-grille">
     <div class="site-pied-marque">
-      <a class="marque" href="../">MinDé<span class="accent">Woo</span></a>
-      <p>Apprendre, documenter et transmettre les langues mandé-sud de Côte d'Ivoire : yacouba (dan, ISO 639-3 dnj) et toura (neb).</p>
-      <p>Chaque contenu en langue vient d'un locuteur natif et porte le visa du comité scientifique.</p>
+      <a class="marque" href="../" aria-label="MinDéWoo, accueil"><span class="symbole" aria-hidden="true"><span class="tons"><i></i><i></i><i></i></span></span><span class="nom">MinDé<span class="accent">Woo</span></span></a>
+      <p>Les langues mandé-sud de Côte d'Ivoire : yacouba (dan, ISO 639-3 dnj) et toura (neb). Chaque contenu en langue porte le visa du comité scientifique.</p>
     </div>
     <div><p class="site-pied-titre">Apprendre</p><ul><li><a href="../app/">Choisir une langue</a></li><li><a href="../app/langue.html?langue=dan">Yacouba (dan)</a></li><li><a href="../app/langue.html?langue=toura">Toura</a></li><li><a href="../app/programme.html">Programme</a></li><li><a href="../app/lexique.html" data-cadre-l>Lexique</a></li><li><a href="../app/profil.html">Mon profil</a></li></ul></div><div><p class="site-pied-titre">Découvrir</p><ul><li><a href="../app/histoire.html" data-cadre-l>Histoire</a></li><li><a href="../app/carte.html" data-cadre-l>Carte linguistique</a></li><li><a href="../app/librairie.html" data-cadre-l>Librairie</a></li></ul></div><div><p class="site-pied-titre">Pratiquer</p><ul><li><a href="../app/conversation.html" data-cadre-l>Conversation guidée</a></li><li><a href="../app/musique.html" data-cadre-l>Atelier musique</a></li><li><a href="../app/cinema.html" data-cadre-l>Atelier cinéma</a></li></ul></div><div><p class="site-pied-titre">Recherche</p><ul><li><a href="../fondements.html">Fondements scientifiques</a></li><li><a href="../chercheurs.html">Espace chercheurs</a></li><li><a href="../chercheurs.html#donnees">Données à télécharger</a></li><li><a href="../chercheurs.html#ouvrages">Bibliographie</a></li><li><a href="../charte-ia.html">Charte de l&#x27;IA</a></li></ul></div><div><p class="site-pied-titre">Le projet</p><ul><li><a href="../a-propos.html">À propos</a></li><li><a href="../comite-scientifique.html">Comité scientifique</a></li><li><a href="../#contribuer">Contribuer</a></li><li><a href="../comite/">Espace du comité (connexion)</a></li><li><a href="../confidentialite.html">Confidentialité</a></li><li><a href="../mentions-legales.html">Mentions légales</a></li></ul></div>
   </div>
