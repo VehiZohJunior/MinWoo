@@ -9,13 +9,13 @@
 <link rel="icon" type="image/png" href="icones/favicon-48.png">
 <link rel="apple-touch-icon" href="icones/apple-touch-icon.png">
 <meta name="apple-mobile-web-app-title" content="MinDéWoo">
-<script type="module" src="pwa.js?v=11"></script>
+<script type="module" src="pwa.js?v=12"></script>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,500;9..144,600;9..144,700&family=Noto+Sans:wght@400;500;700&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="../css/tokens.css">
 <link rel="stylesheet" href="../css/patterns.css">
-<link rel="stylesheet" href="../css/components.css?v=11">
+<link rel="stylesheet" href="../css/components.css?v=12">
 <style>
   :focus-visible { outline: 3px solid var(--braise); outline-offset: 2px; }
   .entete { display: flex; align-items: center; gap: var(--espace-3); padding: var(--espace-4) var(--espace-5); max-width: 760px; margin: 0 auto; }
@@ -62,6 +62,7 @@
   .proposition-ia { margin-top: var(--espace-3); padding: var(--espace-4); border-radius: var(--rayon-md); background: var(--surface-elevee); border-left: 4px solid var(--or-parure); font-size: var(--taille-sm); line-height: 1.7; max-height: 420px; overflow-y: auto; }
   .proposition-ia .ia-titre { display: block; margin-top: var(--espace-2); font-family: var(--police-titres); font-size: var(--taille-base); }
   .note { font-size: var(--taille-xs); color: var(--texte-att); margin-top: var(--espace-3); }
+  .mention-ia { margin: var(--espace-2) 0 0; padding-top: var(--espace-2); border-top: 1px dashed var(--bordure); font-size: var(--taille-xs); color: var(--texte-att); }
 </style>
 </head>
 <body>
@@ -131,9 +132,9 @@
 </main>
 
 <script type="module">
-  import { LANGUES, langueChoisie, esc, noterActivite } from './donnees.js?v=11';
-  import { boite, fabriquerFilm, FORMATS_FILM, DECORS, COULEURS_PERSO, dureeSansVoix } from './studio-film.js?v=11';
-  import { aideEcriture, creerImage, texteLisible } from './ia.js?v=11';
+  import { LANGUES, langueChoisie, esc, noterActivite } from './donnees.js?v=12';
+  import { boite, fabriquerFilm, FORMATS_FILM, DECORS, COULEURS_PERSO, dureeSansVoix } from './studio-film.js?v=12';
+  import { aideEcriture, creerImage, texteLisible, mentionIa } from './ia.js?v=12';
 
   const langue = langueChoisie();
   const L = LANGUES[langue];
@@ -213,7 +214,7 @@
           <button class="btn btn-secondaire btn-petit" type="button" data-image-ia>Créer l'image</button>
         </div>
         <p class="aide" data-etat-ia style="margin:6px 0 0"></p>
-        ${pl.photo ? `<img class="vignette" data-vignette="${pl.id}" alt="Photo de la scène ${p + 1}">` : ''}
+        ${pl.photo ? `<img class="vignette" data-vignette="${pl.id}" alt="${pl.photoIa ? "Image créée par l'IA" : 'Photo'} de la scène ${p + 1}">${pl.photoIa ? `<p class="mention-ia">Image créée par l'IA</p>` : ''}` : ''}
         ${pl.repliques.map((r, k) => `
           <div class="replique" data-rep="${k}" style="border-left-color:var(${(projet.personnages[r.perso] || {}).couleur || '--bordure'})">
             <div class="grille-2">
@@ -258,7 +259,7 @@
     if (t.closest('[data-ajouter-rep]')) { const pl = planDe(t); const der = pl.repliques[pl.repliques.length - 1]; pl.repliques.push({ id: nouvelId(), perso: der ? (der.perso + 1) % projet.personnages.length : 0, texte: '', traduction: '', voix: false, duree: 0 }); sauver(); dessinerPlans(); return; }
     if (t.closest('[data-retirer-rep]')) { const pl = planDe(t); const k = Number(t.closest('[data-rep]').dataset.rep); boite.effacer(pl.repliques[k].id); pl.repliques.splice(k, 1); sauver(); dessinerPlans(); return; }
     if (t.closest('[data-sans-voix]')) { const r = repDe(t); await boite.effacer(r.id); delete urls[r.id]; r.voix = false; r.duree = 0; sauver(); dessinerPlans(); return; }
-    if (t.closest('[data-sans-photo]')) { const pl = planDe(t); await boite.effacer(pl.id); delete urls[pl.id]; pl.photo = false; sauver(); dessinerPlans(); return; }
+    if (t.closest('[data-sans-photo]')) { const pl = planDe(t); await boite.effacer(pl.id); delete urls[pl.id]; pl.photo = false; pl.photoIa = false; sauver(); dessinerPlans(); return; }
     if (t.closest('[data-image-ia]')) {
       const pl = planDe(t); const bouton = t.closest('[data-image-ia]'); const etat = t.closest('[data-plan]').querySelector('[data-etat-ia]');
       const description = (pl.descriptionImage || pl.lieu || '').trim();
@@ -266,14 +267,14 @@
       bouton.disabled = true; etat.textContent = "L'IA dessine… (environ 10 secondes)";
       try {
         const blob = await creerImage(description);
-        await boite.ecrire(pl.id, blob); delete urls[pl.id]; pl.photo = true; sauver(); dessinerPlans();
+        await boite.ecrire(pl.id, blob); delete urls[pl.id]; pl.photo = true; pl.photoIa = true; sauver(); dessinerPlans();
       } catch (err) { etat.textContent = err.message; bouton.disabled = false; }
       return;
     }
     if (t.closest('[data-photo]')) {
       const pl = planDe(t);
       const choix = Object.assign(document.createElement('input'), { type: 'file', accept: 'image/*' });
-      choix.onchange = async () => { const f = choix.files[0]; if (!f) return; await boite.ecrire(pl.id, f); delete urls[pl.id]; pl.photo = true; sauver(); dessinerPlans(); };
+      choix.onchange = async () => { const f = choix.files[0]; if (!f) return; await boite.ecrire(pl.id, f); delete urls[pl.id]; pl.photo = true; pl.photoIa = false; sauver(); dessinerPlans(); };
       choix.click(); return;
     }
     const bouton = t.closest('[data-enregistrer]');
@@ -334,7 +335,8 @@
       const { blob, type } = await fabriquerFilm({
         canvas: $('toile'), titre: projet.titre.trim(), sousTitre: `Un film en ${L.nom.toLowerCase()}`, plans,
         personnages: projet.personnages, format: projet.format,
-        credits: projet.personnages.filter((p) => p.nom.trim()).map((p) => p.nom.trim()),
+        credits: [...projet.personnages.filter((p) => p.nom.trim()).map((p) => p.nom.trim()),
+          ...(projet.plans.some((pl) => pl.photo && pl.photoIa) ? ["Images d'illustration créées par IA"] : [])],
         surProgres: (x) => { $('progres').style.width = `${Math.round(x * 100)}%`; },
       });
       if (urlFilm) URL.revokeObjectURL(urlFilm);
@@ -356,11 +358,11 @@
     if (!$('resume').value.trim() && !$('titreFilm').value.trim()) { $('iaEtat').textContent = "Écrivez d'abord un titre ou l'histoire en quelques mots."; return; }
     $('iaProposer').disabled = true; $('iaEtat').textContent = "L'IA réfléchit… (quelques secondes)";
     try {
-      const texte = await aideEcriture({
+      const p = await aideEcriture({
         genre: 'scenario', theme: [$('titreFilm').value, $('resume').value].filter(Boolean).join(' — '),
         ambiance: $('iaAmbiance').value, idees: $('iaPersos').value || projet.personnages.map((p) => p.nom).join(', '), langue,
       });
-      $('iaResultat').innerHTML = texteLisible(texte); $('iaResultat').hidden = false;
+      $('iaResultat').innerHTML = texteLisible(p.texte) + mentionIa(p); $('iaResultat').hidden = false;
       $('iaEtat').textContent = "Proposition de l'IA : inspirez-vous-en pour vos scènes et vos sous-titres.";
     } catch (e) { $('iaEtat').textContent = e.message; } finally { $('iaProposer').disabled = false; }
   };

@@ -19,12 +19,21 @@ async function appeler(chemin, donnees) {
   return r;
 }
 
-// genre : 'chanson' ou 'scenario'. Renvoie un texte en français.
+// genre : 'chanson' ou 'scenario'. Renvoie { texte, modele, lignesRetirees } : un texte en français,
+// passé par les contrôles du service (modération avant et après, filtre des langues locales).
 export async function aideEcriture({ genre, theme, ambiance, idees, texte, langue }) {
   const r = await appeler('/ecrire', { genre, theme, ambiance, idees, texte, langue });
   const j = await r.json();
   if (!j.texte) throw new Error("L'IA n'a rien proposé cette fois. Reformulez votre idée et réessayez.");
-  return j.texte;
+  return { texte: j.texte, modele: j.modele || '', lignesRetirees: (j.controles && j.controles.lignesRetirees) || 0 };
+}
+
+// Mention affichée sous chaque proposition : ce qui vient de l'IA est toujours signalé comme tel.
+export function mentionIa({ modele, lignesRetirees }) {
+  const n = lignesRetirees || 0;
+  const retrait = n ? ` ; ${n} ligne${n > 1 ? 's' : ''} écrite${n > 1 ? 's' : ''} dans une langue locale ${n > 1 ? 'ont été retirées' : 'a été retirée'} : l'IA n'écrit jamais nos langues` : '';
+  return `<p class="mention-ia"><b>Proposition de l'IA</b>, en français, à relire et à adapter${modele ? ` · ${String(modele).replace(/[<>&"]/g, '')}` : ''}.
+    Elle a passé les contrôles de sécurité de MinDéWoo${retrait}. <a href="../charte-ia.html">Charte de l'IA</a></p>`;
 }
 
 // Renvoie une image (Blob JPEG, carrée) créée à partir d'une description.

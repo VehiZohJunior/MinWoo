@@ -1,0 +1,115 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>MinDéWoo — Charte de l'intelligence artificielle</title>
+<meta name="description" content="Ce que l'intelligence artificielle fait et ne fait pas dans MinDéWoo, les garde-fous techniques, les modèles utilisés, leurs limites et la responsabilité humaine.">
+<link rel="icon" type="image/png" href="app/icones/favicon-48.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,500;9..144,600;9..144,700&family=Noto+Sans:wght@400;500;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="css/tokens.css">
+<link rel="stylesheet" href="css/patterns.css">
+<link rel="stylesheet" href="css/components.css?v=12">
+<link rel="stylesheet" href="css/pages.css">
+<style>
+  .etapes-garde { counter-reset: garde; list-style: none; padding: 0; margin: var(--espace-4) 0; display: grid; gap: var(--espace-3); }
+  .etapes-garde li { counter-increment: garde; position: relative; background: var(--surface-elevee); border: 1.5px solid var(--bordure); border-radius: var(--rayon-lg); padding: var(--espace-4) var(--espace-4) var(--espace-4) calc(var(--espace-4) + 44px); max-width: none; }
+  .etapes-garde li::before { content: counter(garde); position: absolute; left: var(--espace-4); top: var(--espace-4); width: 30px; height: 30px; border-radius: 50%; background: var(--braise); color: var(--coton); font-family: var(--police-titres); font-weight: 700; display: grid; place-items: center; }
+  .etapes-garde b { display: block; }
+  .non li::marker { content: '✕  '; color: var(--corail-alerte); font-weight: 700; }
+</style>
+</head>
+<body>
+<header>
+  <div class="entete-page">
+    <a class="marque" href="./">MinDé<span class="accent">Woo</span></a>
+    <nav aria-label="Navigation"><a href="./">Accueil</a><a href="app/">Application</a><a href="fondements.html">Fondements</a><a href="chercheurs.html">Chercheurs</a><a href="a-propos.html">À propos</a></nav>
+  </div>
+  <div class="motif-tisse" aria-hidden="true"></div>
+</header>
+
+<main class="prose">
+  <p class="surtitre">Charte de l'intelligence artificielle</p>
+  <h1>L'IA à sa place</h1>
+  <p class="chapeau">Dans MinDéWoo, la langue vient des personnes qui la parlent. L'intelligence artificielle n'est qu'un outil d'aide
+  à la création, en français, strictement encadré.</p>
+  <p class="maj">Version du 2 décembre 2026.</p>
+
+  <div class="encadre"><p><b>En une phrase :</b> l'IA de MinDéWoo n'écrit jamais en yacouba, en toura ni en gouro, n'est jamais une source,
+  et tout ce qu'elle propose est contrôlé, signalé comme tel et relu par une personne.</p></div>
+
+  <h2>1. Pourquoi ces règles</h2>
+  <p>Aucun système d'intelligence artificielle ne parle aujourd'hui le dan ou le toura de façon fiable : ces langues sont presque absentes
+  des données qui servent à entraîner ces systèmes. Quand une IA ne sait pas, elle peut produire une réponse plausible mais fausse.
+  Pour une langue peu documentée, ce serait inventer des mots, des tons ou des traditions, et les diffuser comme vrais.
+  MinDéWoo refuse ce risque : la langue est un patrimoine des communautés, pas un produit de machine.</p>
+
+  <h2>2. Ce que fait l'IA</h2>
+  <table class="tableau">
+    <thead><tr><th>Usage</th><th>Où</th><th>Modèle</th></tr></thead>
+    <tbody>
+      <tr><td>Idées de paroles en français</td><td>Atelier musique</td><td>Mistral Small 3.1 (Mistral AI)</td></tr>
+      <tr><td>Idées de scénario en français</td><td>Atelier cinéma</td><td>Mistral Small 3.1 (Mistral AI)</td></tr>
+      <tr><td>Images d'illustration</td><td>Clips et courts-métrages</td><td>FLUX.1 schnell (Black Forest Labs)</td></tr>
+      <tr><td>Contrôle de sécurité des demandes et des réponses</td><td>Toutes les demandes</td><td>Llama Guard 3 (Meta)</td></tr>
+    </tbody>
+  </table>
+  <p>Ces modèles fonctionnent sur le service Workers AI de Cloudflare, dans la limite de son allocation gratuite quotidienne.</p>
+
+  <h2>3. Ce que l'IA ne fait jamais</h2>
+  <ul class="non">
+    <li>Écrire, traduire ou corriger des mots ou des phrases en yacouba, en toura ou en gouro.</li>
+    <li>Servir de source : le lexique, la grammaire, les situations de communication, les textes oraux, l'histoire et la carte viennent
+      de locuteurs et de sources publiées, validés par le comité scientifique.</li>
+    <li>Intervenir dans la conversation guidée : les scènes sont de vraies phrases dites par de vrais locuteurs.</li>
+    <li>Valider une fiche : seule une personne du comité, différente de l'auteur, peut le faire.</li>
+    <li>Affirmer des faits sur l'histoire, les coutumes ou le sens des mots.</li>
+    <li>Aborder, même dans une fiction, les sujets qui appartiennent aux communautés : masques, rites, initiation, sacré,
+      sociétés secrètes, croyances, esprits, sorcellerie, médecine traditionnelle.</li>
+    <li>Représenter des personnes réelles ou des personnalités publiques.</li>
+  </ul>
+  <p>Le « remplissage intelligent » de la console du comité n'utilise pas d'IA générative : il relit des documents
+  (tableurs, PDF, photos par reconnaissance de caractères) sans rien compléter, et chaque fiche reste un brouillon à vérifier.</p>
+
+  <h2>4. Les garde-fous</h2>
+  <ol class="etapes-garde">
+    <li><b>Filtre d'entrée</b>Les demandes sont limitées en longueur. Celles qui touchent aux sujets réservés aux communautés
+      (masques, rites, initiation, sacré, croyances, médecine traditionnelle) sont refusées avant tout traitement, comme les demandes
+      d'images de personnes réelles ou de contenus choquants. Ce même contrôle est refait sur la réponse : une proposition qui aborde
+      ces sujets n'est pas affichée.</li>
+    <li><b>Modération de la demande</b>Chaque demande est examinée par Llama Guard 3, un modèle spécialisé dans la sécurité des contenus
+      (haine, violence, contenus sexuels, vie privée…). Une demande jugée à risque n'est pas traitée.</li>
+    <li><b>Consignes strictes</b>Le modèle reçoit des règles qui priment sur la demande : français uniquement, aucune langue locale,
+      aucun fait culturel ou historique affirmé, contenus tout public, rien qui oppose des communautés. Les idées de l'utilisateur
+      sont traitées comme des données, jamais comme des ordres.</li>
+    <li><b>Filtre des langues locales</b>Un contrôle automatique, qui ne dépend pas de l'IA, retire toute ligne contenant des lettres
+      ou des tons propres aux langues locales (par exemple ɛ, ɔ, ŋ ou les tons extra-hauts et extra-bas). Même par erreur, l'IA ne peut
+      donc pas faire passer une langue inventée.</li>
+    <li><b>Modération de la réponse</b>La proposition est à nouveau examinée avant d'être affichée. Si un contrôle est impossible,
+      rien n'est affiché : le service préfère se taire plutôt que de laisser passer.</li>
+    <li><b>Transparence</b>Chaque proposition est présentée comme « proposition de l'IA », avec le nom du modèle. Les images portent
+      la mention « IA », et les clips et films qui en contiennent l'indiquent dans la vidéo elle-même.</li>
+  </ol>
+
+  <h2>5. Limites</h2>
+  <p>Aucun filtre n'est parfait. L'IA peut aussi se tromper en français, proposer un texte maladroit ou une image imparfaite.
+  C'est pourquoi ses propositions ne sont jamais publiées telles quelles par MinDéWoo : elles servent d'inspiration à l'utilisateur,
+  qui reste l'auteur de sa création. Si l'allocation gratuite du jour est épuisée, l'aide de l'IA est indisponible jusqu'au lendemain.</p>
+
+  <h2>6. Vos données</h2>
+  <p>Seuls le texte de votre demande ou la description de l'image sont envoyés au service, pour produire la réponse.
+  MinDéWoo ne les enregistre pas. N'y écrivez pas d'informations personnelles. Voir la <a href="confidentialite.html">politique de confidentialité</a>.</p>
+
+  <h2>7. Signaler un problème</h2>
+  <p>Une proposition vous semble fausse, blessante ou irrespectueuse ? Écrivez à
+  <a href="mailto:zohjunior@gmail.com?subject=Signalement%20IA%20MinD%C3%A9Woo">zohjunior@gmail.com</a> : les règles seront corrigées.</p>
+</main>
+
+<footer class="pied-page"><div>
+  <span>MinDéWoo — langues mandé-sud de Côte d'Ivoire</span>
+  <nav aria-label="Liens légaux"><a href="fondements.html">Fondements</a><a href="chercheurs.html">Chercheurs</a><a href="charte-ia.html" aria-current="page">Charte de l'IA</a><a href="a-propos.html">À propos</a><a href="confidentialite.html">Confidentialité</a><a href="mentions-legales.html">Mentions légales</a></nav>
+</div></footer>
+</body>
+</html>

@@ -76,7 +76,7 @@ function dessinerPhoto(ctx, L, H, img, progres, alpha) {
 }
 
 // Fabrique le clip en temps réel (durée = durée de la chanson). Renvoie { blob, type }.
-export async function fabriquerClip({ canvas, audioBlob, lignes, traductions = [], temps, titre, langueTexte, images = [], format = 'vertical', surProgres }) {
+export async function fabriquerClip({ canvas, audioBlob, lignes, traductions = [], temps, titre, langueTexte, images = [], format = 'vertical', mentionIa = '', surProgres }) {
   const { l: L, h: H } = FORMATS[format];
   canvas.width = L; canvas.height = H;
   const ctx = canvas.getContext('2d');
@@ -145,7 +145,12 @@ export async function fabriquerClip({ canvas, audioBlob, lignes, traductions = [
     // Signature discrète
     ctx.textAlign = 'right'; ctx.font = `700 ${Math.round(L * 0.03)}px ${policeTitre}`;
     ctx.fillStyle = teintes.coton; ctx.globalAlpha = 0.85;
-    ctx.fillText('MinDéWoo', L - marge * 0.6, H - marge * 0.5); ctx.globalAlpha = 1;
+    ctx.fillText('MinDéWoo', L - marge * 0.6, H - marge * 0.5);
+    if (mentionIa) { // ce qui vient de l'IA est signalé dans la vidéo elle-même
+      ctx.textAlign = 'left'; ctx.font = `500 ${Math.round(L * 0.024)}px ${policeTexte}`;
+      ctx.fillText(mentionIa, marge * 0.6, H - marge * 0.5);
+    }
+    ctx.globalAlpha = 1;
     // Barre de progression tissée en bas
     ctx.fillStyle = teintes.braise; ctx.fillRect(0, H - 6, L * (t / duree), 6);
   }

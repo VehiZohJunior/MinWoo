@@ -9,13 +9,13 @@
 <link rel="icon" type="image/png" href="icones/favicon-48.png">
 <link rel="apple-touch-icon" href="icones/apple-touch-icon.png">
 <meta name="apple-mobile-web-app-title" content="MinDéWoo">
-<script type="module" src="pwa.js?v=11"></script>
+<script type="module" src="pwa.js?v=12"></script>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,500;9..144,600;9..144,700&family=Noto+Sans:wght@400;500;700&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="../css/tokens.css">
 <link rel="stylesheet" href="../css/patterns.css">
-<link rel="stylesheet" href="../css/components.css?v=11">
+<link rel="stylesheet" href="../css/components.css?v=12">
 <style>
   :focus-visible { outline: 3px solid var(--braise); outline-offset: 2px; }
   .entete { display: flex; align-items: center; gap: var(--espace-3); padding: var(--espace-4) var(--espace-5); max-width: 720px; margin: 0 auto; }
@@ -45,7 +45,10 @@
   .proposition-ia { margin-top: var(--espace-3); padding: var(--espace-4); border-radius: var(--rayon-md); background: var(--surface-elevee); border-left: 4px solid var(--or-parure); font-size: var(--taille-sm); line-height: 1.7; max-height: 360px; overflow-y: auto; }
   .proposition-ia .ia-titre { display: block; margin-top: var(--espace-2); font-family: var(--police-titres); font-size: var(--taille-base); }
   .vignettes-ia { display: grid; grid-template-columns: repeat(auto-fill, minmax(90px, 1fr)); gap: var(--espace-2); margin-top: var(--espace-3); }
-  .vignettes-ia img { width: 100%; aspect-ratio: 1; object-fit: cover; border-radius: var(--rayon-sm); }
+  .vignettes-ia img { width: 100%; aspect-ratio: 1; object-fit: cover; border-radius: var(--rayon-sm); display: block; }
+  .vignette-ia { position: relative; margin: 0; }
+  .vignette-ia figcaption { position: absolute; left: 6px; top: 6px; padding: 1px 7px; border-radius: var(--rayon-full); background: var(--encre); color: var(--coton); font-size: var(--taille-xs); font-weight: 700; }
+  .mention-ia { margin: var(--espace-3) 0 0; padding-top: var(--espace-2); border-top: 1px dashed var(--bordure); font-size: var(--taille-xs); color: var(--texte-att); }
   .btn-petit { padding: 8px 14px; font-size: var(--taille-sm); }
   .note-ia { margin-top: var(--espace-3); font-size: var(--taille-xs); color: var(--texte-att); border-top: 1px dashed var(--bordure); padding-top: var(--espace-3); }
 
@@ -220,10 +223,10 @@
 </main>
 
 <script type="module">
-  import { LANGUES, langueChoisie, lexique, esc, noterActivite } from './donnees.js?v=11';
-  import { RYTHMES, NOTES, creerAccompagnement } from './studio-rythme.js?v=11';
-  import { FORMATS, clipPossible, fabriquerClip } from './studio-clip.js?v=11';
-  import { aideEcriture, creerImage, texteLisible } from './ia.js?v=11';
+  import { LANGUES, langueChoisie, lexique, esc, noterActivite } from './donnees.js?v=12';
+  import { RYTHMES, NOTES, creerAccompagnement } from './studio-rythme.js?v=12';
+  import { FORMATS, clipPossible, fabriquerClip } from './studio-clip.js?v=12';
+  import { aideEcriture, creerImage, texteLisible, mentionIa } from './ia.js?v=12';
 
   const langue = langueChoisie();
   const L = LANGUES[langue];
@@ -402,8 +405,10 @@
     try {
       const blob = await creerImage(description);
       imagesIa.push(await createImageBitmap(blob));
-      const img = document.createElement('img'); img.src = URL.createObjectURL(blob); img.alt = description;
-      $('vignettesIa').append(img);
+      const cadre = document.createElement('figure'); cadre.className = 'vignette-ia';
+      const img = document.createElement('img'); img.src = URL.createObjectURL(blob); img.alt = `Image créée par l'IA : ${description}`;
+      cadre.append(img, Object.assign(document.createElement('figcaption'), { textContent: 'IA' }));
+      $('vignettesIa').append(cadre);
       $('iaImageEtat').textContent = `${imagesIa.length} image${imagesIa.length > 1 ? 's' : ''} prête${imagesIa.length > 1 ? 's' : ''}. Ajoutez-en d'autres ou fabriquez le clip.`;
       $('iaDescription').value = '';
     } catch (e) { $('iaImageEtat').textContent = e.message; } finally { $('iaImage').disabled = false; }
@@ -415,11 +420,12 @@
     if (!$('iaTheme').value.trim()) { $('iaEtat').textContent = "Dites d'abord de quoi parle la chanson."; return; }
     $('iaProposer').disabled = true; $('iaEtat').textContent = "L'IA réfléchit… (quelques secondes)";
     try {
-      propositionIa = await aideEcriture({
+      const p = await aideEcriture({
         genre: 'chanson', theme: $('iaTheme').value, ambiance: $('iaAmbiance').value, idees: $('iaIdees').value,
         texte: $('traduction').value, langue,
       });
-      $('iaResultat').innerHTML = texteLisible(propositionIa); $('iaResultat').hidden = false; $('iaActions').hidden = false;
+      propositionIa = p.texte;
+      $('iaResultat').innerHTML = texteLisible(propositionIa) + mentionIa(p); $('iaResultat').hidden = false; $('iaActions').hidden = false;
       $('iaEtat').textContent = 'Proposition de l\'IA, à adapter librement :';
     } catch (e) { $('iaEtat').textContent = e.message; } finally { $('iaProposer').disabled = false; }
   };
@@ -487,6 +493,7 @@
         canvas: $('toile'), audioBlob: son, lignes, traductions: lignesTraduction(), temps: tempsCales,
         titre: $('titreChanson').value.trim(), langueTexte: `En ${L.nom.toLowerCase()}`,
         images: fond === 'photos' ? photos : fond === 'ia' ? imagesIa : [], format: $('formatClip').value,
+        mentionIa: fond === 'ia' && imagesIa.length ? 'Images créées par IA' : '',
         surProgres: (p) => { $('progres').style.width = `${Math.round(p * 100)}%`; },
       });
       if (urlClip) URL.revokeObjectURL(urlClip);
