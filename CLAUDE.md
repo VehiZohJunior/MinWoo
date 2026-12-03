@@ -36,9 +36,10 @@ Fichiers sources : `css/tokens.css`, `css/patterns.css` (bandeau ciel/crème, da
 - **Titres et marque** : Outfit (Google Fonts, licence OFL), graisse 600, interlettrage serré (-0.02 à -0.045em sur les grands titres).
 - **Texte courant, UI, contenu linguistique** : Noto Sans — choisie pour sa couverture Unicode quasi totale (tons, ɛ/ɔ, ŋ, diacritiques combinés). Outfit ne couvre pas l'API : tout mot en langue s'affiche en Noto Sans (la pile `--police-titres` se replie sur Noto Sans caractère par caractère).
 
-## Motifs (pas de photo, sauf le paysage de l'accueil)
+## Motifs et photos de fond (paysages réels du Tonkpi seulement)
 
 - Exception voulue par le fondateur (2026-12-02) : la dent de Man en fond du héros de l'accueil (images/dent-de-man-*, photo Milequem Diarassouba, CC BY-SA 4.0, Wikimedia Commons : crédit obligatoire dans la légende et les mentions légales). Le héros (et l'en-tête tant qu'il est au-dessus) porte la classe .theme-nuit (css/tokens.css) : affichage « nuit » pour tous, choisi par le fondateur. Dent de Man = 881 m, emblème de Man ; ce n'est PAS le plus haut sommet du Tonkpi (mont Tonkpi ≈ 1 189 m). En-tête transparent au-dessus, voiles --photo-ciel ; sur téléphone la photo passe sous le texte.
+- Fonds photo animés sur TOUTES les pages (demande du fondateur, 2026-12-02, contre la monotonie) : `outils/cadre.py` (FONDS par rubrique, FONDS_PAGES par page) écrit `<div class="fond-page fond-X">` en tête de chaque page sauf l'accueil ; css/cadre.css : photo fixe floutée, dérive lente 60 s (coupée si « réduire les animations »), voiles --fond-voile-haut/milieu/bas + --fond-voile-centre (colonne de lecture) dans css/tokens.css, en-tête --entete-verre. Photos : images/fond-{cascade,foret,passerelle,nimba,biankouma,dent}-{1400,800}.webp (versions 800 gardées hors connexion par app/sw.js). Crédits dans mentions-legales.html#photos (CC BY-SA : obligatoire). Contraste vérifié page par page (clair + sombre) : tout texte ≥ 4,5. Nouvelle photo = licence libre vérifiée + crédit + jamais de masque ni de lieu sacré.
 
 - `.motif-tisse` — conservé comme nom, c'est désormais le **bandeau de marque** : aplat ciel puis crème (haut du pied de page, haut de carte).
 - `.motif-kita` — damier marine/ciel, réservé aux célébrations.
@@ -60,7 +61,7 @@ Fichiers sources : `css/tokens.css`, `css/patterns.css` (bandeau ciel/crème, da
 
 ## À éviter
 
-Photos en fond, mélange de toutes les couleurs kita en même temps hors célébration, clichés "Afrique générique" (silhouettes savane, masques décoratifs, motifs tribaux inventés), dégradés violets, polices par défaut (Inter/Roboto) pour les titres.
+Photos génériques ou hors Tonkpi en fond, mélange de toutes les couleurs kita en même temps hors célébration, clichés "Afrique générique" (silhouettes savane, masques décoratifs, motifs tribaux inventés), dégradés violets, polices par défaut (Inter/Roboto) pour les titres.
 
 ## Écrans construits
 

@@ -10,7 +10,7 @@ from pathlib import Path
 import re
 
 RACINE = Path(__file__).resolve().parent.parent
-VERSION = '25'
+VERSION = '26'
 DATE_SITE = '2 décembre 2026'
 
 # Menu : (titre du groupe, [(libellé, chemin depuis la racine, dépend de la langue choisie)])
@@ -83,6 +83,28 @@ PAGES = {
 }
 
 
+# Fond photographique de chaque page (photos libres, crédits dans mentions-legales.html#photos).
+FONDS = {
+    'Apprendre': 'cascade', 'Découvrir': 'biankouma', 'Pratiquer': 'foret',
+    'Recherche': 'nimba', 'Le projet': 'dent', 'Librairie': 'nimba',
+}
+FONDS_PAGES = {
+    'app/langue.html': 'cascade', 'app/parcours.html': 'cascade', 'app/lexique.html': 'cascade',
+    'app/histoire.html': 'biankouma', 'app/carte.html': 'biankouma', 'app/librairie.html': 'nimba',
+    'app/conversation.html': 'foret', 'app/musique.html': 'foret', 'app/cinema.html': 'foret',
+    'app/parler-ia.html': 'passerelle', 'app/messagerie.html': 'passerelle', '404.html': 'dent',
+}
+
+
+def fond_de(page):
+    if page == 'index.html':
+        return None  # l'accueil a sa propre photo (héros)
+    if page in FONDS_PAGES:
+        return FONDS_PAGES[page]
+    chemin = PAGES.get(page) or []
+    return FONDS.get(chemin[0] if chemin else '', 'cascade')
+
+
 def prefixe(page):
     if page == '404.html':
         return '/MinWoo/'  # la page 404 est servie à n'importe quelle adresse : chemins absolus
@@ -125,8 +147,10 @@ def entete(page):
             else:
                 elems.append(f'<li><span>{escape(e)}</span></li>')
         ariane = f'\n  <nav class="site-ariane" aria-label="Fil d\'Ariane"><ol>{"".join(elems)}</ol></nav>'
+    fond = fond_de(page)
+    calque = f'<div class="fond-page fond-{fond}" aria-hidden="true"></div>\n' if fond else ''
     return f'''<!-- cadre:entete -->
-<a class="site-saut" href="#contenu">Aller au contenu</a>
+{calque}<a class="site-saut" href="#contenu">Aller au contenu</a>
 <header class="site-entete">
   <div class="site-barre">
     <a class="marque site-marque" href="{p or './'}" aria-label="MinDéWoo, accueil">{SYMBOLE}<span class="nom">MinDé<span class="accent">Woo</span></span></a>
