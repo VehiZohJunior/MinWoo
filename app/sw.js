@@ -17,6 +17,7 @@ const FICHIERS_COQUILLE = [
   '../css/tokens.css', '../css/patterns.css', '../css/components.css', '../css/cadre.css', '../js/cadre.js',
   '../content/curriculum/programme.json', '../content/geo/tonkpi.geojson',
   '../images/fond-cascade-800.webp', '../images/fond-foret-800.webp', '../images/fond-passerelle-800.webp', '../images/fond-nimba-800.webp', '../images/fond-biankouma-800.webp',
+  '../images/fond-dent-ciel-800.webp', '../images/fond-lac-800.webp', '../images/fond-bassin-800.webp', '../images/fond-chute-800.webp', '../images/fond-rochers-800.webp', '../images/fond-dent-foret-800.webp', '../images/fond-vue-man-800.webp', '../images/fond-zouan-800.webp',
 ];
 
 self.addEventListener('install', (ev) => {

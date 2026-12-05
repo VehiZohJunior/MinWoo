@@ -198,6 +198,14 @@ body:has(.fond-page) .site-entete { background: var(--entete-verre); -webkit-bac
 .fond-nimba { --fond-photo: url('../images/fond-nimba-1400.webp'); }
 .fond-biankouma { --fond-photo: url('../images/fond-biankouma-1400.webp'); }
 .fond-dent { --fond-photo: url('../images/fond-dent-1400.webp'); }
+.fond-dent-ciel { --fond-photo: url('../images/fond-dent-ciel-1400.webp'); }
+.fond-rochers { --fond-photo: url('../images/fond-rochers-1400.webp'); }
+.fond-chute { --fond-photo: url('../images/fond-chute-1400.webp'); }
+.fond-bassin { --fond-photo: url('../images/fond-bassin-1400.webp'); }
+.fond-dent-foret { --fond-photo: url('../images/fond-dent-foret-1400.webp'); }
+.fond-vue-man { --fond-photo: url('../images/fond-vue-man-1400.webp'); }
+.fond-lac { --fond-photo: url('../images/fond-lac-1400.webp'); }
+.fond-zouan { --fond-photo: url('../images/fond-zouan-1400.webp'); }
 @media (max-width: 800px) {
   .fond-cascade { --fond-photo: url('../images/fond-cascade-800.webp'); }
   .fond-foret { --fond-photo: url('../images/fond-foret-800.webp'); }
@@ -205,4 +213,12 @@ body:has(.fond-page) .site-entete { background: var(--entete-verre); -webkit-bac
   .fond-nimba { --fond-photo: url('../images/fond-nimba-800.webp'); }
   .fond-biankouma { --fond-photo: url('../images/fond-biankouma-800.webp'); }
   .fond-dent { --fond-photo: url('../images/fond-dent-800.webp'); }
+  .fond-dent-ciel { --fond-photo: url('../images/fond-dent-ciel-800.webp'); }
+  .fond-rochers { --fond-photo: url('../images/fond-rochers-800.webp'); }
+  .fond-chute { --fond-photo: url('../images/fond-chute-800.webp'); }
+  .fond-bassin { --fond-photo: url('../images/fond-bassin-800.webp'); }
+  .fond-dent-foret { --fond-photo: url('../images/fond-dent-foret-800.webp'); }
+  .fond-vue-man { --fond-photo: url('../images/fond-vue-man-800.webp'); }
+  .fond-lac { --fond-photo: url('../images/fond-lac-800.webp'); }
+  .fond-zouan { --fond-photo: url('../images/fond-zouan-800.webp'); }
 }

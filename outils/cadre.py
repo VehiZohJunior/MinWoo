@@ -89,10 +89,18 @@ FONDS = {
     'Recherche': 'nimba', 'Le projet': 'dent', 'Librairie': 'nimba',
 }
 FONDS_PAGES = {
-    'app/langue.html': 'cascade', 'app/parcours.html': 'cascade', 'app/lexique.html': 'cascade',
-    'app/histoire.html': 'biankouma', 'app/carte.html': 'biankouma', 'app/librairie.html': 'nimba',
-    'app/conversation.html': 'foret', 'app/musique.html': 'foret', 'app/cinema.html': 'foret',
-    'app/parler-ia.html': 'passerelle', 'app/messagerie.html': 'passerelle', '404.html': 'dent',
+    # Apprendre
+    'app/index.html': 'dent-ciel', 'app/programme.html': 'lac', 'app/profil.html': 'bassin', 'app/langue.html': 'cascade',
+    'app/parcours.html': 'chute', 'app/lexique.html': 'rochers', 'app/alphabet.html': 'bassin',
+    # Découvrir
+    'app/histoire.html': 'dent-foret', 'app/carte.html': 'vue-man', 'app/librairie.html': 'nimba',
+    # Pratiquer
+    'app/conversation.html': 'foret', 'app/musique.html': 'biankouma', 'app/cinema.html': 'zouan',
+    'app/parler-ia.html': 'passerelle', 'app/messagerie.html': 'lac',
+    # Recherche
+    'fondements.html': 'nimba', 'chercheurs.html': 'rochers', 'charte-ia.html': 'chute',
+    # Le projet
+    'a-propos.html': 'dent', 'comite-scientifique.html': 'dent-ciel', '404.html': 'dent',
 }
 
 
