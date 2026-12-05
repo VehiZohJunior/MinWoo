@@ -60,11 +60,13 @@
   --recompense: var(--or-parure);
   --bande-ciel: var(--ciel);    /* grands aplats de section */
   --photo-ciel: #C6ECF4;        /* ciel de la photo d'accueil, entre son ciel (#C0EFF7) et --ciel */
-  --fond-voile-haut: rgba(255,255,255,0.28);  /* voile sur les photos de fond des pages : léger en haut, */
-  --fond-voile-milieu: rgba(255,255,255,0.72); /* plus dense là où se lit le texte */
-  --fond-voile-bas: rgba(255,255,255,0.88);
-  --fond-voile-centre: rgba(255,255,255,0.66); /* colonne de lecture, au centre */
+  --fond-voile-haut: rgba(255,255,255,0.04);  /* voile très léger sur les photos de fond : la photo reste vive, */
+  --fond-voile-milieu: rgba(255,255,255,0.10); /* le texte se lit sur le panneau de verre (--panneau-verre) */
+  --fond-voile-bas: rgba(255,255,255,0.22);
+  --fond-voile-centre: rgba(255,255,255,0);
   --entete-verre: rgba(255,255,255,0.80);     /* en-tête translucide au-dessus de la photo */
+  --panneau-verre: rgba(255,255,255,0.86);    /* panneau de lecture posé sur la photo (contraste du texte secondaire : 4,8 au pire) */
+  --panneau-ombre: 0 18px 50px rgba(15,28,54,0.18);
   --fond-halo: 0 0 2px var(--bg), 0 0 10px var(--bg), 0 0 22px var(--bg); /* halo de lecture du texte posé sur la photo */
   --bande-creme: var(--creme);
   --bande-marine: var(--marine);
@@ -129,11 +131,13 @@
     --bande-marine: #0A152B;
     --ombre-sm: 0 2px 8px rgba(0,0,0,0.3);
     --ombre-md: 0 6px 20px rgba(0,0,0,0.4);
-    --fond-voile-haut: rgba(15,28,54,0.42);
-    --fond-voile-milieu: rgba(15,28,54,0.74);
-    --fond-voile-bas: rgba(15,28,54,0.86);
-  --fond-voile-centre: rgba(15,28,54,0.55);
+    --fond-voile-haut: rgba(15,28,54,0.16);
+    --fond-voile-milieu: rgba(15,28,54,0.28);
+    --fond-voile-bas: rgba(15,28,54,0.42);
+    --fond-voile-centre: rgba(15,28,54,0);
     --entete-verre: rgba(15,28,54,0.80);
+    --panneau-verre: rgba(15,28,54,0.84);
+    --panneau-ombre: 0 18px 50px rgba(0,0,0,0.45);
   }
 }
 :root[data-theme="dark"] {
@@ -155,11 +159,13 @@
   --bande-marine: #0A152B;
   --ombre-sm: 0 2px 8px rgba(0,0,0,0.3);
   --ombre-md: 0 6px 20px rgba(0,0,0,0.4);
-  --fond-voile-haut: rgba(15,28,54,0.42);
-  --fond-voile-milieu: rgba(15,28,54,0.74);
-  --fond-voile-bas: rgba(15,28,54,0.86);
-  --fond-voile-centre: rgba(15,28,54,0.55);
+  --fond-voile-haut: rgba(15,28,54,0.16);
+  --fond-voile-milieu: rgba(15,28,54,0.28);
+  --fond-voile-bas: rgba(15,28,54,0.42);
+  --fond-voile-centre: rgba(15,28,54,0);
   --entete-verre: rgba(15,28,54,0.80);
+  --panneau-verre: rgba(15,28,54,0.84);
+  --panneau-ombre: 0 18px 50px rgba(0,0,0,0.45);
 }
 
 /* --- Respect du confort utilisateur : pas d'animation si demandé --- */
