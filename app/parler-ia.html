@@ -45,8 +45,8 @@
   .message.ia .bulle { background: var(--surface); border-top-left-radius: 4px; }
   .message.moi { align-self: flex-end; flex-direction: row-reverse; }
   .message.moi .bulle { background: var(--pilule-fond); color: var(--pilule-texte); border-top-right-radius: 4px; white-space: pre-wrap; }
-  .avatar { flex: none; display: grid; place-items: center; width: 36px; height: 36px; border-radius: 50%; border: 2px solid transparent;
-    background: linear-gradient(var(--pilule-fond), var(--pilule-fond)) padding-box, linear-gradient(135deg, var(--pilule-bleu), var(--pilule-violet), var(--pilule-rose)) border-box; }
+  .avatar { flex: none; display: grid; place-items: center; width: 36px; height: 36px; border-radius: 50%; border: 2px solid var(--pilule-contour);
+    background: var(--pilule-fond); }
   .avatar .tons { width: 18px; height: 14px; color: var(--ciel); }
   .bulle .ia-titre { display: block; margin-top: var(--espace-2); font-family: var(--police-titres); }
   .mention-ia { margin: var(--espace-2) 0 0; padding-top: var(--espace-2); border-top: 1px dashed var(--bordure); font-size: var(--taille-xs); color: var(--texte-att); }
@@ -59,11 +59,11 @@
 
   .suggestions { display: flex; flex-wrap: wrap; gap: var(--espace-2); padding: 0 var(--espace-5) var(--espace-4); }
   .suggestions button { padding: 8px 14px; border: 1.5px solid var(--bordure); border-radius: var(--rayon-full); background: var(--bg); color: var(--texte); font: inherit; font-size: var(--taille-sm); text-align: left; cursor: pointer; }
-  .suggestions button:hover { border-color: var(--pilule-violet); }
+  .suggestions button:hover { border-color: var(--primaire); }
 
   .ecrire { display: flex; gap: var(--espace-3); align-items: flex-end; padding: var(--espace-4) var(--espace-5); border-top: 1px solid var(--bordure); background: var(--bg); }
   .ecrire textarea { flex: 1; min-height: 48px; max-height: 180px; resize: none; padding: 12px 16px; border: 1.5px solid var(--bordure); border-radius: var(--rayon-lg); background: var(--surface-elevee); color: var(--texte); font: inherit; line-height: 1.5; }
-  .ecrire textarea:focus { border-color: var(--pilule-violet); outline: none; box-shadow: 0 0 0 3px var(--pilule-halo); }
+  .ecrire textarea:focus { border-color: var(--primaire); outline: none; box-shadow: 0 0 0 3px var(--anneau-focus); }
   .ecrire .pilule { padding: 12px 22px; }
   .ecrire .pilule:disabled { opacity: 0.55; cursor: wait; }
   .bas-discussion { display: flex; flex-wrap: wrap; justify-content: space-between; gap: var(--espace-2) var(--espace-4); margin-top: var(--espace-3); font-size: var(--taille-xs); color: var(--texte-att); }
