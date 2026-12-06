@@ -110,7 +110,7 @@ Photos génériques ou hors Tonkpi en fond, mélange de toutes les couleurs kita
 - Côté site : `app/ia.js` (aideEcriture, creerImage, texteLisible), utilisé par l'atelier musique (paroles en français → « Traduction », images du clip) et l'atelier cinéma (scénario, image par scène).
 
 - Formats de sortie : **MP4 / M4A d'abord** (WhatsApp, téléphones, durée correcte), WebM seulement en secours.
-10. **Carte linguistique** (`app/carte.html`) — Leaflet 1.9.4 (cdnjs) + tuiles OpenStreetMap ; contour du Tonkpi et chefs-lieux dans `content/geo/tonkpi.geojson` (OSM, ODbL, attribution obligatoire) ; lieux validés (`lieux.json`).
+10. **Géolinguistique** (ex « Carte linguistique », renommée par le fondateur le 2026-12-06) (`app/carte.html`) — Leaflet 1.9.4 (cdnjs) + tuiles OpenStreetMap ; contour du Tonkpi et chefs-lieux dans `content/geo/tonkpi.geojson` (OSM, ODbL, attribution obligatoire) ; lieux validés (`lieux.json`).
 7. **Lexique validé** (`app/lexique.html`) — mots publiés avec voix, source, auteur et visa du second lecteur.
 6. **Programme** (`app/programme.html`) — carte des 6 bandes et 54 unités, lue depuis `content/curriculum/programme.json`.
 

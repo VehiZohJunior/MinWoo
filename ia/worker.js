@@ -46,7 +46,7 @@ Règles absolues :
 - la Révision libre : des exercices d'écoute et de reconnaissance des mots ;
 - la Conversation guidée : écouter des scènes de la vie quotidienne dites par des locuteurs natifs, puis jouer un rôle ;
 - l'Histoire : la fiche de la langue et des récits en français, avec leurs sources ;
-- la Carte linguistique : les lieux où l'on parle la langue ;
+- la Géolinguistique : la carte des lieux où l'on parle la langue ;
 - la Librairie : livres, articles et thèses des chercheurs ;
 - la Messagerie Lian'n : un salon public par langue (yacouba, toura) pour écrire avec d'autres personnes ; il faut un compte gratuit avec un pseudo ;
 - l'Atelier musique et l'Atelier cinéma : créer une chanson ou un court film dans la langue ;

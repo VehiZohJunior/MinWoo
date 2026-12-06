@@ -24,7 +24,7 @@ MENU = [
     ]),
     ('Découvrir', [
         ('Histoire', 'app/histoire.html', True),
-        ('Carte linguistique', 'app/carte.html', True),
+        ('Géolinguistique', 'app/carte.html', True),
     ]),
     ('Pratiquer', [
         ('Conversation guidée', 'app/conversation.html', True),
@@ -73,7 +73,7 @@ PAGES = {
     'app/parcours.html': [LANGUE, 'Parcours'],
     'app/lexique.html': [LANGUE, 'Lexique'],
     'app/histoire.html': [LANGUE, 'Histoire'],
-    'app/carte.html': [LANGUE, 'Carte linguistique'],
+    'app/carte.html': [LANGUE, 'Géolinguistique'],
     'app/librairie.html': [LANGUE, 'Librairie'],
     'app/conversation.html': [LANGUE, 'Conversation guidée'],
     'app/musique.html': [LANGUE, 'Atelier musique'],
