@@ -22,13 +22,13 @@
 <link rel="icon" type="image/png" href="icones/favicon-48.png">
 <link rel="apple-touch-icon" href="icones/apple-touch-icon.png">
 <meta name="apple-mobile-web-app-title" content="MinDéWoo">
-<script type="module" src="pwa.js?v=29"></script>
+<script type="module" src="pwa.js?v=30"></script>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@400;500;600;700&family=Noto+Sans:wght@400;500;700&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="../css/tokens.css">
 <link rel="stylesheet" href="../css/patterns.css">
-<link rel="stylesheet" href="../css/components.css?v=29">
+<link rel="stylesheet" href="../css/components.css?v=30">
 <style>
   :focus-visible { outline: 3px solid var(--braise); outline-offset: 2px; }
   .scene { max-width: 820px; margin: 0 auto; padding: 0 var(--espace-5) var(--espace-8); }
@@ -111,7 +111,7 @@
     .msg { max-width: 100%; }
   }
 </style>
-<link rel="stylesheet" href="../css/cadre.css?v=29">
+<link rel="stylesheet" href="../css/cadre.css?v=30">
 </head>
 <body>
 
@@ -131,7 +131,7 @@
   <nav class="site-ariane" aria-label="Fil d'Ariane"><ol><li><a href="../">Accueil</a></li><li><span aria-current="page">Messagerie Lian&#x27;n</span></li></ol></nav>
 </header>
 <span id="contenu" tabindex="-1"></span>
-<script type="module" src="../js/cadre.js?v=29"></script>
+<script type="module" src="../js/cadre.js?v=30"></script>
 <!-- /cadre:entete -->
 
 <main class="scene">
@@ -164,7 +164,7 @@
 <script type="module">
   const estLocal = ['localhost', '127.0.0.1'].includes(location.hostname);
   const S = estLocal && new URLSearchParams(location.search).has('apercu')
-    ? await import('./lianne-apercu.js') : await import('./lianne-service.js?v=29');
+    ? await import('./lianne-apercu.js') : await import('./lianne-service.js?v=30');
 
   const SALONS = { dan: 'Yacouba (dan)', toura: 'Toura' };
   const CLE_CACHES = 'mindewoo-lianne-caches';
@@ -500,7 +500,7 @@
   <div class="site-pied-bas">
     <div class="site-pied-bas-ligne">
       <span>© 2026 MinDéWoo · Éditeur : VEHI ZOH</span>
-      <span>Version du site : 6 décembre 2026</span>
+      <span>Version du site : 7 décembre 2026</span>
     </div>
   </div>
 </footer>

@@ -171,8 +171,46 @@ function activerCourriels() {
   const adresse = (v) => v.split('|').join('@');
   document.querySelectorAll('a[data-courriel]').forEach((a) => {
     a.href = 'mailto:' + adresse(a.dataset.courriel) + (a.dataset.sujet ? '?subject=' + a.dataset.sujet : '');
+    // Un lien « mailto: » ne fait rien sur un ordinateur sans application e-mail configurée :
+    // on ouvre plutôt une fenêtre qui propose Gmail, l'application e-mail, ou de copier l'adresse.
+    a.addEventListener('click', (e) => {
+      if (e.ctrlKey || e.metaKey || e.shiftKey || e.button !== 0) return;
+      e.preventDefault();
+      fenetreCourriel(adresse(a.dataset.courriel), a.dataset.sujet || '', a.dataset.consigne || '');
+    });
   });
   document.querySelectorAll('[data-courriel-texte]').forEach((s) => { s.textContent = adresse(s.dataset.courrielTexte); });
+}
+
+function fenetreCourriel(mail, sujet, consigne) {
+  document.querySelector('.fenetre-courriel')?.remove();
+  const d = document.createElement('dialog');
+  d.className = 'fenetre-courriel';
+  d.setAttribute('aria-labelledby', 'fenetre-courriel-titre');
+  const gmail = 'https://mail.google.com/mail/?view=cm&fs=1&to=' + encodeURIComponent(mail) + (sujet ? '&su=' + sujet : '');
+  const appli = 'mailto:' + mail + (sujet ? '?subject=' + sujet : '');
+  d.innerHTML = `<h2 id="fenetre-courriel-titre">Écrire à MinDéWoo</h2>
+    ${consigne ? `<p>${echapper(consigne)}</p>` : ''}
+    <p class="fenetre-courriel-adresse"><span>${echapper(mail)}</span>
+      <button type="button" class="btn btn-secondaire" data-action="copier">Copier l'adresse</button></p>
+    <div class="fenetre-courriel-choix">
+      <a class="btn btn-primaire" href="${echapper(gmail)}" target="_blank" rel="noopener">Écrire avec Gmail</a>
+      <a class="btn btn-secondaire" href="${echapper(appli)}">Ouvrir mon application e-mail</a>
+    </div>
+    <button type="button" class="fenetre-courriel-fermer" data-action="fermer" aria-label="Fermer">×</button>`;
+  d.addEventListener('click', async (e) => {
+    if (e.target === d) { d.close(); return; }
+    const action = e.target.closest('[data-action]')?.dataset.action;
+    if (action === 'fermer') d.close();
+    if (action === 'copier') {
+      const btn = e.target.closest('button');
+      try { await navigator.clipboard.writeText(mail); btn.textContent = 'Adresse copiée'; }
+      catch { getSelection().selectAllChildren(d.querySelector('.fenetre-courriel-adresse span')); btn.textContent = 'Copiez avec Ctrl + C'; }
+    }
+  });
+  d.addEventListener('close', () => d.remove());
+  document.body.append(d);
+  d.showModal();
 }
 
 // Mesure d'audience : Cloudflare Web Analytics (gratuit, sans cookie, sans donnée personnelle).

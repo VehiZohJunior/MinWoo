@@ -165,6 +165,20 @@
 .bandeau-audience-choix .btn { flex: 1 1 140px; padding: 10px 18px; }
 @media print { .bandeau-audience { display: none; } }
 
+/* Fenêtre « Écrire à MinDéWoo » (js/cadre.js) : remplace le lien e-mail qui ne fait rien sans application e-mail */
+.fenetre-courriel { position: fixed; width: min(480px, calc(100% - 2 * var(--espace-4))); padding: var(--espace-6) var(--espace-5) var(--espace-5); border: 1px solid var(--bordure); border-radius: var(--rayon-lg); background: var(--surface-elevee); color: var(--texte); box-shadow: var(--ombre-md); font-size: var(--taille-base); }
+.fenetre-courriel::backdrop { background: var(--voile-fenetre); }
+.fenetre-courriel h2 { margin: 0 0 var(--espace-3); font-family: var(--police-titres); font-size: var(--taille-xl); }
+.fenetre-courriel p { margin: 0 0 var(--espace-4); }
+.fenetre-courriel-adresse { display: flex; flex-wrap: wrap; align-items: center; gap: var(--espace-3); padding: var(--espace-3) var(--espace-4); border-radius: var(--rayon-md); background: var(--surface); }
+.fenetre-courriel-adresse span { flex: 1 1 auto; font-weight: 600; word-break: break-all; user-select: all; }
+.fenetre-courriel-adresse .btn { padding: 8px 14px; font-size: var(--taille-sm); }
+.fenetre-courriel-choix { display: flex; flex-wrap: wrap; gap: var(--espace-3); }
+.fenetre-courriel-choix .btn { flex: 1 1 180px; justify-content: center; text-align: center; }
+.fenetre-courriel-fermer { position: absolute; top: var(--espace-2); right: var(--espace-2); width: 40px; height: 40px; border: 0; border-radius: 50%; background: transparent; color: var(--texte-att); font-size: 1.6rem; line-height: 1; cursor: pointer; }
+.fenetre-courriel-fermer:hover { background: var(--surface); color: var(--texte); }
+.fenetre-courriel-fermer:focus-visible { outline: 2px solid var(--ciel-fort); }
+
 /* ------------------------------------------------------------------ Fond photographique des pages
    Une photo de la région par partie du site (cadre.py : FONDS), voilée pour garder le texte lisible,
    qui dérive très lentement. Immobile si l'utilisateur limite les animations. */

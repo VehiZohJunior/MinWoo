@@ -38,6 +38,7 @@
   --pilule-contour-survol: rgba(255, 255, 255, 0.70);
   --pilule-halo: rgba(255, 255, 255, 0.12);
   --anneau-focus: rgba(143, 195, 214, 0.45); /* ciel-fort translucide : champ actif, onglet choisi */
+  --voile-fenetre: rgba(15, 28, 54, 0.55);   /* fond assombri derrière une fenêtre (Écrire à MinDéWoo) */
   --symbole-fond: var(--marine);    /* le symbole des trois tons (marque) */
   --symbole-trait: var(--ciel);
 
