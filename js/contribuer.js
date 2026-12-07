@@ -115,9 +115,12 @@ form.addEventListener('submit', async (ev) => {
   montrerErreur('');
   if (enCours) { montrerErreur("Arrêtez d'abord l'enregistrement (appuyez sur le micro)."); return; }
   const langue = valeur('langue');
-  const texte = propre($('#texte').value);
+  // Texte en langue puis traduction : un seul champ « texte » (format des règles Firestore inchangé).
+  const enLangue = propre($('#texte').value).slice(0, 2400);
+  const traduction = propre($('#traduction').value).slice(0, 2400);
+  const texte = [enLangue, traduction && `En français : ${traduction}`].filter(Boolean).join('\n\n');
   if (!langue) { montrerErreur('Choisissez votre langue : yacouba ou toura (étape 1).'); return; }
-  if (!voix && !texte) { montrerErreur('Écrivez quelque chose (étape 3) ou enregistrez votre voix (étape 4).'); return; }
+  if (!voix && !texte) { montrerErreur('Écrivez le mot (étape 3) ou enregistrez votre voix (étape 4).'); return; }
   if (!$('#accord').checked) { montrerErreur("Cochez la case d'accord, juste au-dessus du bouton Envoyer."); return; }
   if ($('#site-web').value) return; // robot : on ne fait rien
 
@@ -174,7 +177,7 @@ $('#encore').addEventListener('click', () => {
 // ---------------------------------------------------------------- Explications lues à voix haute (français)
 const LECTURE = [
   'Bienvenue. Vous pouvez donner un mot, une phrase, un proverbe, un conte ou un chant, en yacouba ou en toura.',
-  "Un : touchez votre langue. Deux : si vous voulez, dites ce que vous partagez. Trois : si vous savez écrire, écrivez le mot ou la phrase. Quatre : appuyez sur le gros micro, prononcez-le, puis appuyez encore pour arrêter.",
+  "Un : touchez votre langue. Deux : si vous voulez, dites ce que vous partagez. Trois : si vous savez écrire, écrivez le mot ou la phrase. Quatre : appuyez sur le gros micro, prononcez-le, puis appuyez encore pour arrêter. Cinq : si vous pouvez, écrivez ce qu'il veut dire en français.",
   "Ensuite, si vous voulez, écrivez votre prénom, votre village et votre numéro de téléphone, pour que le comité vous rappelle.",
   "Enfin, cochez la case d'accord, et appuyez sur le bouton : Envoyer au comité. Merci !",
 ].join(' ');
