@@ -5,7 +5,7 @@
 //
 // Sur l'ordinateur de développement (localhost + « ?apercu »), RIEN n'est envoyé à Firebase.
 
-import { creerEnregistreur, enregistrementPossible, REGLAGES } from '../comite/js/enregistreur.js?v=31';
+import { creerEnregistreur, enregistrementPossible, REGLAGES } from '../comite/js/enregistreur.js?v=32';
 
 const APERCU = ['localhost', '127.0.0.1'].includes(location.hostname) && new URLSearchParams(location.search).has('apercu');
 const TAILLE_MAX = 890000; // octets : sous la limite des règles (900 000)
