@@ -117,7 +117,7 @@ form.addEventListener('submit', async (ev) => {
   const langue = valeur('langue');
   const texte = propre($('#texte').value);
   if (!langue) { montrerErreur('Choisissez votre langue : yacouba ou toura (étape 1).'); return; }
-  if (!voix && !texte) { montrerErreur('Enregistrez votre voix (étape 3) ou écrivez quelque chose (étape 4).'); return; }
+  if (!voix && !texte) { montrerErreur('Écrivez quelque chose (étape 3) ou enregistrez votre voix (étape 4).'); return; }
   if (!$('#accord').checked) { montrerErreur("Cochez la case d'accord, juste au-dessus du bouton Envoyer."); return; }
   if ($('#site-web').value) return; // robot : on ne fait rien
 
@@ -174,7 +174,7 @@ $('#encore').addEventListener('click', () => {
 // ---------------------------------------------------------------- Explications lues à voix haute (français)
 const LECTURE = [
   'Bienvenue. Vous pouvez donner un mot, une phrase, un proverbe, un conte ou un chant, en yacouba ou en toura.',
-  "Un : touchez votre langue. Deux : si vous voulez, dites ce que vous partagez. Trois : appuyez sur le gros micro, parlez, puis appuyez encore pour arrêter.",
+  "Un : touchez votre langue. Deux : si vous voulez, dites ce que vous partagez. Trois : si vous savez écrire, écrivez le mot ou la phrase. Quatre : appuyez sur le gros micro, prononcez-le, puis appuyez encore pour arrêter.",
   "Ensuite, si vous voulez, écrivez votre prénom, votre village et votre numéro de téléphone, pour que le comité vous rappelle.",
   "Enfin, cochez la case d'accord, et appuyez sur le bouton : Envoyer au comité. Merci !",
 ].join(' ');
