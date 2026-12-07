@@ -13,6 +13,7 @@ rules_version = '2';
 //     publique de la Messagerie Lian'n ne permet donc pas de se faire passer pour un futur membre.
 //  6. Messagerie Lian'n : salons publics par langue, lisibles et ouverts aux comptes vérifiés seulement ;
 //     un message toutes les 4 secondes au plus ; le comité masque, l'administrateur exclut.
+//  7. Contributions du public : dépôt sans compte (format strict), lecture réservée au comité.
 
 service cloud.firestore {
   match /databases/{database}/documents {
@@ -251,6 +252,39 @@ service cloud.firestore {
         && texte(request.resource.data.motif, 300);
       allow delete: if estAdmin();
       allow update: if false;
+    }
+
+    // ---------------------------------------------------------------- Contributions du public (page contribuer.html)
+    // Sans compte : n'importe qui peut DÉPOSER une contribution (voix et/ou texte), au format strict ci-dessous.
+    // Personne d'autre que les membres du comité ne peut la LIRE (téléphone, voix). Le comité la transforme
+    // en fiche (double validation habituelle) ou l'écarte ; seul l'administrateur peut l'effacer.
+    function contributionValide() {
+      let d = request.resource.data;
+      return d.keys().hasOnly(['langue', 'genre', 'texte', 'nom', 'village', 'telephone', 'consentement', 'statut', 'le', 'audio', 'mime', 'duree'])
+        && d.keys().hasAll(['langue', 'genre', 'texte', 'nom', 'village', 'telephone', 'consentement', 'statut', 'le'])
+        && d.langue in ['dan', 'toura']
+        && d.genre in ['mot', 'phrase', 'proverbe', 'conte', 'chant', 'autre']
+        && texte(d.texte, 5000) && texte(d.nom, 60) && texte(d.village, 80) && texte(d.telephone, 30)
+        && d.consentement == true
+        && d.statut == 'nouvelle'
+        && d.le == request.time
+        && (
+          (!('audio' in d) && !('mime' in d) && !('duree' in d) && d.texte.size() > 0)
+          || (d.audio is bytes && d.audio.size() > 0 && d.audio.size() < 900000
+              && d.mime in ['audio/webm', 'audio/ogg', 'audio/mp4']
+              && d.duree is number && d.duree > 0 && d.duree <= 370)
+        );
+    }
+    match /contributions/{id} {
+      allow create: if contributionValide();
+      allow read: if estMembre();
+      allow update: if estMembre()
+        && request.resource.data.diff(resource.data).affectedKeys().hasOnly(['statut', 'traitePar', 'traiteLe', 'ficheId'])
+        && request.resource.data.statut in ['traitee', 'ecartee']
+        && request.resource.data.traitePar == monEmail()
+        && request.resource.data.traiteLe == request.time
+        && texte(request.resource.data.get('ficheId', ''), 40);
+      allow delete: if estAdmin();
     }
 
     // Tout le reste est fermé.

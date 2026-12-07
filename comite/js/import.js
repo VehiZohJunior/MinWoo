@@ -33,7 +33,7 @@ function charger(url) {
 
 const MAX_LIGNES = 2000;
 const MAX_PAGES_OCR = 30;
-const CLE_PREREMPLISSAGE = 'mindewoo-preremplissage';
+export const CLE_PREREMPLISSAGE = 'mindewoo-preremplissage';
 const METHODES = {
   tableur: 'tableur', word: 'document Word', pdf: 'PDF', 'pdf-scanne': 'PDF scanné (lecture automatique)',
   photo: 'photo (lecture automatique)', voix: 'dictée', texte: 'texte collé',

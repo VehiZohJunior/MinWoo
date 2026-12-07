@@ -10,7 +10,7 @@ from pathlib import Path
 import re
 
 RACINE = Path(__file__).resolve().parent.parent
-VERSION = '30'
+VERSION = '31'
 DATE_SITE = '7 décembre 2026'
 
 # Menu : (titre du groupe, [(libellé, chemin depuis la racine, dépend de la langue choisie)])
@@ -42,7 +42,7 @@ MENU = [
     ('Le projet', [
         ('À propos', 'a-propos.html', False),
         ('Comité scientifique', 'comite-scientifique.html', False),
-        ('Contribuer', '#contribuer', False),
+        ('Contribuer', 'contribuer.html', False),
         ('Espace du comité (connexion)', 'comite/', False),
         ('Confidentialité', 'confidentialite.html', False),
         ('Conditions générales', 'conditions-generales.html', False),
@@ -63,6 +63,7 @@ PAGES = {
     'charte-ia.html': ['Recherche', "Charte de l'IA"],
     'a-propos.html': ['Le projet', 'À propos'],
     'comite-scientifique.html': ['Le projet', 'Comité scientifique'],
+    'contribuer.html': ['Le projet', 'Contribuer'],
     'confidentialite.html': ['Le projet', 'Confidentialité'],
     'conditions-generales.html': ['Le projet', 'Conditions générales'],
     'mentions-legales.html': ['Le projet', 'Mentions légales'],
@@ -100,7 +101,7 @@ FONDS_PAGES = {
     # Recherche
     'fondements.html': 'nimba', 'chercheurs.html': 'rochers', 'charte-ia.html': 'chute',
     # Le projet
-    'a-propos.html': 'dent', 'comite-scientifique.html': 'dent-ciel', '404.html': 'dent',
+    'a-propos.html': 'dent', 'comite-scientifique.html': 'dent-ciel', 'contribuer.html': 'lac', '404.html': 'dent',
 }
 
 

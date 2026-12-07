@@ -4,7 +4,7 @@
 // membres (admin), publication (admin).
 
 import { creerEnregistreur, enregistrementPossible, REGLAGES } from './enregistreur.js';
-import { vueImport, lirePreremplissage, descriptionImportation, lectureAutomatique } from './import.js';
+import { vueImport, lirePreremplissage, descriptionImportation, lectureAutomatique, CLE_PREREMPLISSAGE } from './import.js';
 import {
   LANGUES, CODES_ISO, VARIETES, SOURCES, STATUTS, TRANCHES, PALETTE_LETTRES, PALETTE_TONS,
   esc, nfc, $, $$, options, dateFr, duree, sansVides,
@@ -18,7 +18,8 @@ const MODE_APERCU = estLocal && params.has('apercu');
 const S = MODE_APERCU ? await import('./apercu.js') : await import('./service.js');
 
 // ---------------------------------------------------------------- État et outils
-const etat = { utilisateur: null, membre: null, programme: null, nbAValider: 0 };
+const etat = { utilisateur: null, membre: null, programme: null, nbAValider: 0, nbContributions: 0 };
+const CLE_CONTRIBUTION = 'mindewoo-contribution'; // contribution du public en cours de transformation en fiche
 const vue = document.getElementById('vue');
 const estAdmin = () => etat.membre && etat.membre.role === 'admin';
 const aMoiDeValider = (f) => f.saisiPar !== etat.utilisateur.email && (etat.membre.langues || []).includes(f.langue);
@@ -71,6 +72,7 @@ function dessinerEntete() {
   nav.innerHTML =
     lien('carnet', 'Mon carnet') +
     lien('a-valider', 'À valider', etat.nbAValider ? ` <span class="pastille">${etat.nbAValider}</span>` : '') +
+    lien('contributions', 'Contributions', etat.nbContributions ? ` <span class="pastille">${etat.nbContributions}</span>` : '') +
     lien('fiches', 'Toutes les fiches') +
     lien('importer', 'Remplissage intelligent') +
     (estAdmin() ? lien('membres', 'Membres') + lien('export', 'Publication') : '');
@@ -85,6 +87,10 @@ async function rafraichirCompteur() {
     const proposees = await S.listerFiches({ statut: 'propose' });
     etat.nbAValider = proposees.filter(aMoiDeValider).length;
   } catch { etat.nbAValider = 0; }
+  try {
+    const contributions = await S.listerContributions();
+    etat.nbContributions = contributions.filter(contributionPourMoi).length;
+  } catch { etat.nbContributions = 0; }
   dessinerEntete();
 }
 
@@ -99,6 +105,7 @@ async function router() {
   const [, route, id, action] = location.hash.split('/');
   try {
     if (route === 'a-valider') return await vueAValider();
+    if (route === 'contributions') return await vueContributions();
     if (route === 'fiches') return await vueToutes();
     if (route === 'importer') return await vueImport({ vue, S, etat, notifier, erreur, occupe, aller });
     if (route === 'fiche' && id === 'nouvelle' && TYPES[action]) return await vueEditeur(null, action);
@@ -328,6 +335,102 @@ async function vueToutes() {
   };
   ['#f-type', '#f-langue', '#f-statut', '#f-texte'].forEach((s) => $(s).addEventListener('input', filtrer));
   filtrer();
+}
+
+// ---------------------------------------------------------------- Contributions du public (contribuer.html)
+const GENRES_CONTRIB = { mot: 'Un mot', phrase: 'Une phrase', proverbe: 'Un proverbe', conte: 'Un conte', chant: 'Un chant', autre: 'Autre' };
+const contributionPourMoi = (c) => c.statut === 'nouvelle' && (estAdmin() || (etat.membre.langues || []).includes(c.langue));
+const typeConseille = (genre) => (['proverbe', 'conte', 'chant'].includes(genre) ? 'texteOral'
+  : genre === 'phrase' ? 'situationPragmatique' : 'entreeLexicale');
+const nettoyerTel = (t) => (t || '').replace(/[^\d+]/g, '');
+
+function carteContribution(c) {
+  const nouvelle = c.statut === 'nouvelle';
+  const blob = S.blobContribution(c);
+  const tel = nettoyerTel(c.telephone);
+  const typesPossibles = Object.entries(TYPES).filter(([k]) => !['lieu', 'histoire'].includes(k));
+  return `
+  <article class="contribution${nouvelle ? '' : ' contribution-traitee'}" data-id="${esc(c.id)}">
+    <p class="contribution-tete"><b>${esc(LANGUES[c.langue] || c.langue)}</b> · ${esc(GENRES_CONTRIB[c.genre] || c.genre)} · ${dateFr(c.le)}
+      ${nouvelle ? '' : `<span class="tampon tampon-${c.statut === 'traitee' ? 'valide' : 'rejete'}">${c.statut === 'traitee' ? 'Transformée en fiche' : 'Écartée'}</span>`}</p>
+    <p class="contribution-qui">${esc(c.nom || 'Anonyme')}${c.village ? ` · ${esc(c.village)}` : ''}${tel ? ` · <a href="tel:${esc(tel)}">${esc(c.telephone)}</a>` : ''}</p>
+    ${blob ? `<audio controls preload="none" src="${URL.createObjectURL(blob)}"></audio><p class="aide-champ">Voix : ${duree(c.duree || 0)}</p>` : '<p class="aide-champ">Pas de voix.</p>'}
+    ${c.texte ? `<p class="contribution-texte">${esc(c.texte)}</p>` : ''}
+    ${c.ficheId ? `<p><a href="#/fiche/${esc(c.ficheId)}">Voir la fiche créée →</a></p>` : ''}
+    ${nouvelle ? `
+    <div class="rangee-boutons rangee-serree">
+      <label class="contribution-choix">Créer une fiche de type
+        <select data-type>${typesPossibles.map(([k, t]) => `<option value="${k}"${k === typeConseille(c.genre) ? ' selected' : ''}>${esc(t.nom)}</option>`).join('')}</select></label>
+      <button class="btn btn-primaire" type="button" data-creer>Créer la fiche</button>
+      <button class="btn btn-secondaire" type="button" data-ecarter>Écarter</button>
+    </div>` : ''}
+    ${estAdmin() ? '<button class="lien-discret" type="button" data-supprimer>Supprimer définitivement</button>' : ''}
+  </article>`;
+}
+
+async function vueContributions() {
+  vue.innerHTML = '<section class="page"><p class="chargement">Chargement des contributions…</p></section>';
+  sessionStorage.removeItem(CLE_CONTRIBUTION);
+  const toutes = await S.listerContributions();
+  const miennes = toutes.filter((c) => estAdmin() || (etat.membre.langues || []).includes(c.langue));
+  const nouvelles = miennes.filter((c) => c.statut === 'nouvelle');
+  const traitees = miennes.filter((c) => c.statut !== 'nouvelle');
+  etat.nbContributions = nouvelles.length;
+  dessinerEntete();
+  vue.innerHTML = `
+  <section class="page">
+    <div class="tete-page"><div><p class="surtitre">Venues du public, sans compte</p><h1>Contributions</h1></div></div>
+    <p class="aide">Écoutez chaque contribution. Si elle est utile, <b>créez une fiche</b> : la voix y est copiée,
+    puis la fiche suit la double validation habituelle avant toute publication. Sinon, écartez-la.
+    Le numéro de téléphone sert seulement à rappeler la personne : il n'est jamais publié.</p>
+    <h2 class="titre-section">À traiter (${nouvelles.length})</h2>
+    ${nouvelles.length ? nouvelles.map(carteContribution).join('') : '<p class="vide">Aucune nouvelle contribution.</p>'}
+    ${traitees.length ? `<details class="contributions-anciennes"><summary>Déjà traitées (${traitees.length})</summary>${traitees.map(carteContribution).join('')}</details>` : ''}
+  </section>`;
+  const parId = Object.fromEntries(miennes.map((c) => [c.id, c]));
+  vue.querySelectorAll('.contribution').forEach((carte) => {
+    const c = parId[carte.dataset.id];
+    const creer = $('[data-creer]', carte);
+    if (creer) creer.onclick = () => {
+      const type = $('[data-type]', carte).value;
+      const quand = c.le ? new Date(c.le).toLocaleDateString('fr-FR') : '';
+      const reference = [`Contribution du public${quand ? ` du ${quand}` : ''}`, c.nom, c.village].filter(Boolean).join(', ').slice(0, 300);
+      const contenu = { variete: '' };
+      if (type === 'texteOral') {
+        if (['proverbe', 'conte', 'chant'].includes(c.genre)) contenu.genre = c.genre;
+      }
+      sessionStorage.setItem(CLE_PREREMPLISSAGE, JSON.stringify({ type, langue: c.langue, contenu, source: { type: 'locuteur', reference } }));
+      sessionStorage.setItem(CLE_CONTRIBUTION, JSON.stringify({ id: c.id, type }));
+      aller(`#/fiche/nouvelle/${type}`);
+    };
+    const ecarter = $('[data-ecarter]', carte);
+    if (ecarter) ecarter.onclick = (ev) => {
+      if (!confirm('Écarter cette contribution ? Elle restera visible dans « Déjà traitées ».')) return;
+      occupe(ev.currentTarget, async () => {
+        await S.traiterContribution(c.id, 'ecartee', null, { email: etat.utilisateur.email });
+        notifier('Contribution écartée.', 'succes');
+        vueContributions();
+      });
+    };
+    const suppr = $('[data-supprimer]', carte);
+    if (suppr) suppr.onclick = (ev) => {
+      if (!confirm('Supprimer définitivement cette contribution (voix, texte, téléphone) ? Cette action est irréversible.')) return;
+      occupe(ev.currentTarget, async () => {
+        await S.supprimerContribution(c.id);
+        notifier('Contribution supprimée.', 'succes');
+        vueContributions();
+      });
+    };
+  });
+}
+
+// Bandeau de l'éditeur : la contribution d'origine, à écouter pendant la saisie.
+async function contributionEnCours(type) {
+  try {
+    const d = JSON.parse(sessionStorage.getItem(CLE_CONTRIBUTION) || 'null');
+    if (!d || d.type !== type) return null;
+    return await S.lireContribution(d.id);
+  } catch { return null; }
 }
 
 // ---------------------------------------------------------------- Lecture d'une fiche
@@ -640,7 +743,9 @@ async function vueEditeur(id, typeNouveau) {
   }
   const type = f ? f.type : typeNouveau;
   const t = TYPES[type];
-  const pre = f ? null : lirePreremplissage(type); // texte venu du remplissage intelligent
+  const pre = f ? null : lirePreremplissage(type); // texte venu du remplissage intelligent ou d'une contribution
+  const contribution = f ? null : await contributionEnCours(type);
+  const blobContrib = contribution ? S.blobContribution(contribution) : null;
   const c = f?.contenu || pre?.contenu || {};
   const sourceInitiale = f?.source || pre?.source;
   const importation = c.importation || null;
@@ -658,6 +763,11 @@ async function vueEditeur(id, typeNouveau) {
     ${importation ? `<div class="avis ${lectureAutomatique(importation) ? 'avis-a-revoir' : 'avis-info'}">
       <p class="avis-titre">Fiche préparée par le remplissage intelligent</p>
       <p>Origine : ${esc(descriptionImportation(importation))}. Relisez chaque champ contre le document d'origine${lectureAutomatique(importation) ? ', lettre par lettre et ton par ton : il a été lu automatiquement' : ''}.</p></div>` : ''}
+    ${contribution ? `<div class="avis avis-info contribution-origine">
+      <p class="avis-titre">Contribution du public : ${esc(GENRES_CONTRIB[contribution.genre] || '')}${contribution.nom ? `, ${esc(contribution.nom)}` : ''}${contribution.village ? ` (${esc(contribution.village)})` : ''}</p>
+      ${blobContrib ? `<audio controls src="${URL.createObjectURL(blobContrib)}"></audio>` : ''}
+      ${contribution.texte ? `<p class="contribution-texte">${esc(contribution.texte)}</p>` : ''}
+      <p>Écoutez et saisissez ce qui est dit. ${blobContrib ? 'La voix sera copiée dans la fiche à l\'enregistrement, sous le nom « ' + esc(contribution.nom || 'Contributeur anonyme') + ' ».' : ''}</p></div>` : ''}
     <form id="form-fiche" novalidate>
       <fieldset>
         <legend>Langue</legend>
@@ -775,7 +885,20 @@ async function vueEditeur(id, typeNouveau) {
       } else {
         const nouvel = await S.creerFiche({ type, langue: langueChoisie, contenu, source, statut: 'brouillon' },
           { email: etat.utilisateur.email, nom: etat.membre.nom });
-        notifier('Brouillon enregistré. Ajoutez maintenant les voix.', 'succes');
+        if (contribution) {
+          // La voix du contributeur rejoint la fiche (il a donné son accord sur la page Contribuer).
+          if (blobContrib) {
+            await S.ajouterAudio(nouvel, {
+              blob: blobContrib, mime: contribution.mime, duree: contribution.duree,
+              locuteur: { id: (contribution.nom || 'Contributeur anonyme').slice(0, 60), variete: (contribution.village || 'à préciser').slice(0, 80) },
+              consentement: true, attribution: (contribution.nom || '').slice(0, 120),
+            }, { email: etat.utilisateur.email });
+          }
+          await S.traiterContribution(contribution.id, 'traitee', nouvel, { email: etat.utilisateur.email });
+          sessionStorage.removeItem(CLE_CONTRIBUTION);
+          rafraichirCompteur();
+        }
+        notifier(contribution ? 'Fiche créée à partir de la contribution. Relisez-la, puis proposez-la à la validation.' : 'Brouillon enregistré. Ajoutez maintenant les voix.', 'succes');
         aller(`#/fiche/${nouvel}`);
       }
     });

@@ -160,6 +160,24 @@ export const supprimerAudio = (ficheId, audioId) => deleteDoc(doc(db, 'fiches', 
 export const urlAudio = (a) => URL.createObjectURL(new Blob([a.donnees.toUint8Array()], { type: a.mime }));
 export const octetsAudio = (a) => a.donnees.toUint8Array();
 
+// --- Contributions du public (page contribuer.html, sans compte) ---
+export async function listerContributions() {
+  const s = await getDocs(collection(db, 'contributions'));
+  return s.docs.map(enObjet).map((c) => ({ ...c, le: enDate(c.le), traiteLe: enDate(c.traiteLe) }))
+    .sort((a, b) => (b.le || 0) - (a.le || 0));
+}
+export async function lireContribution(id) {
+  const s = await getDoc(doc(db, 'contributions', id));
+  if (!s.exists()) return null;
+  const c = enObjet(s);
+  return { ...c, le: enDate(c.le) };
+}
+export const blobContribution = (c) => (c && c.audio ? new Blob([c.audio.toUint8Array()], { type: c.mime }) : null);
+export const traiterContribution = (id, statut, ficheId, membre) => updateDoc(doc(db, 'contributions', id), {
+  statut, traitePar: membre.email, traiteLe: serverTimestamp(), ...(ficheId ? { ficheId } : {}),
+});
+export const supprimerContribution = (id) => deleteDoc(doc(db, 'contributions', id));
+
 // Traduit les erreurs Firebase en phrases claires.
 export function messageErreur(e) {
   const code = (e && e.code) || '';

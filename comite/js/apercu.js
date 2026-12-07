@@ -154,6 +154,33 @@ export async function supprimerAudio(ficheId, audioId) {
 export const urlAudio = (a) => URL.createObjectURL(a.blob);
 export const octetsAudio = async (a) => new Uint8Array(await a.blob.arrayBuffer());
 
+// Contributions du public : deux exemples FICTIFS (aucun mot de dan ou de toura), sans voix.
+memoire.contributions = {
+  'contrib-1': { langue: 'dan', genre: 'proverbe', texte: 'ESSAI-CONTRIBUTION (texte fictif) / traduction fictive en français.', nom: 'Contributeur A (aperçu)', village: 'Village fictif', telephone: '00 00 00 00 00', consentement: true, statut: 'nouvelle', le: new Date(Date.now() - 3600000) },
+  'contrib-2': { langue: 'toura', genre: 'mot', texte: 'ESSAI-MOT (fictif)', nom: '', village: '', telephone: '', consentement: true, statut: 'nouvelle', le: new Date(Date.now() - 86400000) },
+};
+// Une seconde de silence (WAV), pour vérifier la copie de la voix dans la fiche.
+(() => {
+  const n = 8000; const b = new ArrayBuffer(44 + n * 2); const v = new DataView(b);
+  const ecrire = (o, t) => [...t].forEach((ch, i) => v.setUint8(o + i, ch.charCodeAt(0)));
+  ecrire(0, 'RIFF'); v.setUint32(4, 36 + n * 2, true); ecrire(8, 'WAVEfmt '); v.setUint32(16, 16, true);
+  v.setUint16(20, 1, true); v.setUint16(22, 1, true); v.setUint32(24, 8000, true); v.setUint32(28, 16000, true);
+  v.setUint16(32, 2, true); v.setUint16(34, 16, true); ecrire(36, 'data'); v.setUint32(40, n * 2, true);
+  Object.assign(memoire.contributions['contrib-1'], { blob: new Blob([b], { type: 'audio/wav' }), mime: 'audio/wav', duree: 1 });
+})();
+export async function listerContributions() {
+  return Object.entries(memoire.contributions).map(([id, c]) => ({ id, ...c })).sort((a, b) => b.le - a.le);
+}
+export async function lireContribution(id) {
+  const c = memoire.contributions[id];
+  return c ? { id, ...c } : null;
+}
+export const blobContribution = (c) => (c && c.blob) || null;
+export async function traiterContribution(id, statut, ficheId, membre) {
+  Object.assign(memoire.contributions[id], { statut, traitePar: membre.email, traiteLe: maintenant(), ...(ficheId ? { ficheId } : {}) });
+}
+export async function supprimerContribution(id) { delete memoire.contributions[id]; }
+
 export function messageErreur(e) {
   return e && e.code === 'permission-denied'
     ? "Action refusée : vos droits ne permettent pas cette opération."

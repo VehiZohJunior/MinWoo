@@ -363,3 +363,16 @@ body.mode-apercu::before {
 .statut-ligne { font-size: var(--taille-xs); color: var(--texte-att); min-width: 160px; }
 .statut-ligne.erreur { color: var(--corail-alerte); }
 .statut-ok { color: var(--texte); font-weight: 700; }
+
+/* ---------- Contributions du public ---------- */
+.contribution { background: var(--surface-elevee); border: 1.5px solid var(--bordure); border-radius: var(--rayon-lg); padding: var(--espace-4); margin: 0 0 var(--espace-4); display: grid; gap: var(--espace-2); }
+.contribution p { margin: 0; }
+.contribution audio, .contribution-origine audio { width: 100%; max-width: 520px; }
+.contribution-tete { display: flex; flex-wrap: wrap; gap: var(--espace-2); align-items: center; }
+.contribution-qui { color: var(--texte-att); }
+.contribution-texte { white-space: pre-wrap; background: var(--surface); padding: var(--espace-3); border-radius: var(--rayon-md); }
+.contribution-choix { display: flex; flex-wrap: wrap; align-items: center; gap: var(--espace-2); font-weight: 500; }
+.contribution-traitee { opacity: 0.8; }
+.contributions-anciennes { margin-top: var(--espace-5); }
+.contributions-anciennes summary { cursor: pointer; font-weight: 600; margin-bottom: var(--espace-3); }
+.contribution-origine { display: grid; gap: var(--espace-2); }
