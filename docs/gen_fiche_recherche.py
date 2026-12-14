@@ -1,4 +1,4 @@
-"""MinDéWoo — génère docs/fiche-recherche.html : la fiche unique de tout le travail scientifique restant
+"""N’DéWoo — génère docs/fiche-recherche.html : la fiche unique de tout le travail scientifique restant
 (données à rechercher, recueillir et saisir dans la console du comité).
 
 Source : content/curriculum/programme.json (unités, pistes, spécificités sourcées des langues).
@@ -137,8 +137,8 @@ PAGE = f'''<!DOCTYPE html>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <meta name="robots" content="noindex">
-<title>MinDéWoo — Fiche de recherche</title>
-<meta name="description" content="Fiche de recherche de MinDéWoo : toutes les données scientifiques à recueillir pour le yacouba (dan) et le toura, et les décisions du comité.">
+<title>N’DéWoo — Fiche de recherche</title>
+<meta name="description" content="Fiche de recherche de N’DéWoo : toutes les données scientifiques à recueillir pour le yacouba (dan) et le toura, et les décisions du comité.">
 <link rel="icon" type="image/png" href="../app/icones/favicon-48.png">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -178,9 +178,9 @@ PAGE = f'''<!DOCTYPE html>
 <body>
 <div class="motif-tisse"></div>
 <main>
-  <p style="font-size:var(--taille-xs);font-weight:700;letter-spacing:0.1em;text-transform:uppercase;color:var(--texte-att)">MinDéWoo · Comité scientifique</p>
+  <p style="font-size:var(--taille-xs);font-weight:700;letter-spacing:0.1em;text-transform:uppercase;color:var(--texte-att)">N’DéWoo · Comité scientifique</p>
   <h1>Fiche de recherche</h1>
-  <p class="chapeau">Tout le travail scientifique qui reste à faire pour remplir MinDéWoo, en un seul document : les décisions à prendre,
+  <p class="chapeau">Tout le travail scientifique qui reste à faire pour remplir N’DéWoo, en un seul document : les décisions à prendre,
   les données à rechercher et à recueillir, et l'endroit où les saisir dans la console du comité.
   Cochez au fur et à mesure (la page s'imprime).</p>
   <p><button class="imprimer" type="button" onclick="window.print()">Imprimer cette fiche</button></p>
@@ -211,7 +211,7 @@ PAGE = f'''<!DOCTYPE html>
   </tbody></table></div>
 
   <h2 id="langues">3. Ce que disent les sources (à vérifier et documenter)</h2>
-  <p class="chapeau">Faits déjà cités dans MinDéWoo d'après les publications. Chacun doit être confirmé par le comité et illustré par des fiches enregistrées.</p>
+  <p class="chapeau">Faits déjà cités dans N’DéWoo d'après les publications. Chacun doit être confirmé par le comité et illustré par des fiches enregistrées.</p>
   {specificites()}
 
   <h2 id="unites">4. Unité par unité : les 54 unités du programme</h2>

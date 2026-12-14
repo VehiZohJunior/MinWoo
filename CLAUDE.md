@@ -12,7 +12,7 @@ Le fondateur a choisi une direction de marque très simple et professionnelle (r
 - **Blanc** — fond principal.
 - Texte : `--encre` #17284A ; texte secondaire `--texte-att` (contraste AA sur blanc, ciel et crème).
 
-**Signe de marque : les trois tons** (`.tons`, trois barres en escalier haut-moyen-bas). Métaphore réelle : en dan et en toura, la hauteur de la voix (le ton) change le sens d'un mot. Le logo = symbole marine carré avec les trois tons en ciel + « MinDéWoo » (nom officiel, casse conservée). Le symbole est écrit par `outils/cadre.py` (constante `SYMBOLE`).
+**Signe de marque : les trois tons** (`.tons`, trois barres en escalier haut-moyen-bas). Métaphore réelle : en dan et en toura, la hauteur de la voix (le ton) change le sens d'un mot. Le logo = symbole marine carré avec les trois tons en ciel + « N’DéWoo » (nom officiel, casse conservée). Le symbole est écrit par `outils/cadre.py` (constante `SYMBOLE`).
 
 **Pliage : seuls les grands titres sont visibles.** Accueil : héros photo, puis contribuer ; PAS de bloc de modules ni de cartes « Choisir une langue », et pas de bouton « Commencer à apprendre » dans l'en-tête de l'accueil (le héros l'a déjà) : retirés le 2026-12-02 à la demande du fondateur (doublons). Pages de contenu (`main.prose`) : `js/cadre.js` transforme chaque `h2` en pli (`details.pli`), avec « Tout déplier », ouverture automatique sur un lien `#ancre`, tout ouvert à l'impression. Bloc « Référence scientifique » : plié aussi. Page d'une langue : tuiles réduites au titre + état (la description reste dans `title`).
 
@@ -82,9 +82,9 @@ Photos génériques ou hors Tonkpi en fond, mélange de toutes les couleurs kita
 - Le HTML est écrit entre les repères <!-- cadre:entete --> / <!-- cadre:pied --> par **outils/cadre.py** : pour changer le menu, modifier ce script puis le relancer (jamais à la main dans les pages). Styles : css/cadre.css ; comportement : js/cadre.js.
 - Bloc « Référence scientifique » (statut, sources, validation, mise à jour, citer cette page) : referenceScientifique() de js/cadre.js, sur langue, programme, lexique, histoire, carte, librairie.
 - **Forme « pilule » (demande du fondateur, 2026-12-02, d'après une capture « Ask AI »)** : classe `.pilule` (css/cadre.css, tokens --pilule-* dans tokens.css) = fond nuit, fin contour blanc translucide (--pilule-contour, plus clair au survol), bords ronds. Le contour dégradé bleu → violet → rose a été retiré le 2026-12-06 : le fondateur le trouvait « amateur / IA ». Ne pas le remettre. Appliquée aux groupes du menu (ordinateur ; liste en accordéon sur téléphone), au bouton d'en-tête, aux boutons de l'accueil (`btn pilule pilule-grande`) et aux liens légaux du pied. Les boutons à l'intérieur de l'application gardent .btn-primaire / .btn-secondaire.
-- **Menu (v25)** : MENU accepte des liens directs `(libellé, chemin, dépend_langue)` à côté des groupes. Ordre : Apprendre, Découvrir (Histoire, Carte), Pratiquer, **Librairie**, **Parler à l'IA MinDéWoo**, Recherche, Le projet. Sur ordinateur (≥ 1000 px) l'en-tête a deux lignes : logo + bouton en haut, pilules dessous (grille, `.site-nav{display:contents}`).
-- **Parler à l'IA MinDéWoo** (app/parler-ia.html, route `/discuter` du worker) : discussion en français seulement, 8 derniers messages envoyés, rien n'est enregistré, 30 messages par jour et par appareil. La consigne REGLE_DISCUSSION décrit exactement les pages du site : la mettre à jour si une page est ajoutée ou retirée, sinon l'IA invente.
-- **Messagerie Lian'n** (app/messagerie.html + app/lianne-service.js ; aperçu sans Firebase : `app/messagerie.html?apercu`, `?apercu=membre`, `?apercu=admin`) : salons publics par langue (`salons/dan|toura/messages`), comptes e-mail VÉRIFIÉS + pseudo (`profils/{uid}`, jamais l'e-mail), un message toutes les 4 s (règles), signalements lus par le comité, comité masque, administrateur exclut (`bannis/{uid}`). Texte seulement (vocal plus tard). Ordre du menu voulu par le fondateur : Librairie, Messagerie Lian'n, Parler à l'IA MinDéWoo.
+- **Menu (v25)** : MENU accepte des liens directs `(libellé, chemin, dépend_langue)` à côté des groupes. Ordre : Apprendre, Découvrir (Histoire, Carte), Pratiquer, **Librairie**, **Parler à l'IA N’DéWoo**, Recherche, Le projet. Sur ordinateur (≥ 1000 px) l'en-tête a deux lignes : logo + bouton en haut, pilules dessous (grille, `.site-nav{display:contents}`).
+- **Parler à l'IA N’DéWoo** (app/parler-ia.html, route `/discuter` du worker) : discussion en français seulement, 8 derniers messages envoyés, rien n'est enregistré, 30 messages par jour et par appareil. La consigne REGLE_DISCUSSION décrit exactement les pages du site : la mettre à jour si une page est ajoutée ou retirée, sinon l'IA invente.
+- **Messagerie Lian'n** (app/messagerie.html + app/lianne-service.js ; aperçu sans Firebase : `app/messagerie.html?apercu`, `?apercu=membre`, `?apercu=admin`) : salons publics par langue (`salons/dan|toura/messages`), comptes e-mail VÉRIFIÉS + pseudo (`profils/{uid}`, jamais l'e-mail), un message toutes les 4 s (règles), signalements lus par le comité, comité masque, administrateur exclut (`bannis/{uid}`). Texte seulement (vocal plus tard). Ordre du menu voulu par le fondateur : Librairie, Messagerie Lian'n, Parler à l'IA N’DéWoo.
 - **Règle e-mail vérifié** : depuis Lian'n (inscription publique), `estMembre()` exige `email_verified` ; la console du comité affiche un écran « Vérifiez votre adresse e-mail » au besoin.
 - **Zéro répétition (demande du fondateur, 2026-12-02)** : chaque information vit à UN seul endroit, les autres pages mettent une phrase + un lien. Endroits uniques :
   fiche de la langue (identité + description) = app/histoire.html (données d'identité : IDENTITE dans app/donnees.js) ; villes = app/carte.html ;
@@ -116,7 +116,7 @@ Photos génériques ou hors Tonkpi en fond, mélange de toutes les couleurs kita
 
 ## Application installable (PWA)
 
-- `app/manifest.webmanifest` (nom MinDéWoo, icônes `app/icones/` générées par `outils/generer_icones.py` à partir du motif du pagne) ; `app/pwa.js` (enregistrement + carte « Installer », iOS : consigne Partager > Sur l'écran d'accueil) ; `app/sw.js` (service hors connexion).
+- `app/manifest.webmanifest` (nom N’DéWoo, icônes `app/icones/` générées par `outils/generer_icones.py` à partir du motif du pagne) ; `app/pwa.js` (enregistrement + carte « Installer », iOS : consigne Partager > Sur l'écran d'accueil) ; `app/sw.js` (service hors connexion).
 - **À chaque mise en ligne qui modifie `app/` ou `css/`, augmenter `VERSION` dans `app/sw.js`** (sinon les téléphones gardent l'ancienne coquille plus longtemps).
 - Stratégies : écrans et contenus = réseau d'abord, copie si hors connexion ; voix = gardées à la première écoute (réponses partielles 206 pour Safari) ; bouton « Garder les voix sur ce téléphone » dans le parcours.
 
@@ -134,7 +134,7 @@ Référence complète : `docs/STRUCTURE-PEDAGOGIQUE.md`. À lire avant de créer
 
 ## Nom officiel
 
-L'application s'appelle **MinDéWoo** (avec l'accent). Le dépôt et le dossier s'appellent encore « MinWoo » : ne les renommer que sur demande du fondateur. Tout nouveau texte visible utilise « MinDéWoo ».
+L'application s'appelle **N’DéWoo** (décision du fondateur, 14 décembre 2026 ; anciens noms : MinWoo, puis MinDéWoo). Toujours écrire N’DéWoo avec l'apostrophe typographique ’ (jamais ' droite : elle casse les chaînes JavaScript) et l'accent sur le é. Le dépôt, le dossier, l'adresse du site (/MinWoo/), le projet Firebase (mindewoo) et le worker (mindewoo-ia) gardent leurs noms techniques : ne les renommer que sur demande du fondateur.
 
 - `fondements.html` : fondements scientifiques (aménagement linguistique, multilinguisme, alphabétisation, immanence / sujet parlant, niveaux d'analyse, anthropologie, territoire, écolinguistique et vitalité, normes FAIR/CARE, IA, ce qui reste à établir). **N'y écrire que ce qui existe réellement dans la plateforme**, et uniquement des références vérifiées en ligne.
 

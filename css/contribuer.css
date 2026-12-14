@@ -1,4 +1,4 @@
-/* MinDéWoo — Page « Contribuer » : grands boutons, peu de mots, la voix d'abord.
+/* N’DéWoo — Page « Contribuer » : grands boutons, peu de mots, la voix d'abord.
    Couleurs : uniquement des variables de css/tokens.css. */
 
 .contribuer .bouton-ecouter { display: inline-flex; align-items: center; gap: var(--espace-2); margin: 0 0 var(--espace-5); }

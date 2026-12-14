@@ -1,6 +1,6 @@
 rules_version = '2';
 
-// MinDéWoo — Règles de sécurité Firestore (projet Firebase « mindewoo »).
+// N’DéWoo — Règles de sécurité Firestore (projet Firebase « mindewoo »).
 // À coller dans : console Firebase > Firestore > Règles > Publier.
 //
 // Principes :

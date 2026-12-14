@@ -1,4 +1,4 @@
-// MinDéWoo — service hors connexion (service worker) de l'application.
+// N’DéWoo — service hors connexion (service worker) de l'application.
 // - Écrans, styles et programme : gardés dès l'installation.
 // - Contenus validés (lexique…) : réseau d'abord, copie gardée si pas de connexion.
 // - Voix : gardées dès la première écoute (ou avec « Garder les voix sur ce téléphone »).

@@ -1,4 +1,4 @@
-// MinDéWoo — Console du comité scientifique.
+// N’DéWoo — Console du comité scientifique.
 // Écrans : connexion, carnet, à valider, toutes les fiches, fiche (lecture + voix + validation),
 // choix du type puis éditeur (7 types, voir types.js), remplissage intelligent (import.js),
 // membres (admin), publication (admin).
@@ -131,7 +131,7 @@ function vueConnexion() {
       <div class="carte-connexion-corps">
         <p class="surtitre">Comité scientifique</p>
         <h1>Entrer dans le carnet d'enquête</h1>
-        <p class="aide">Accès réservé aux membres inscrits par l'administrateur de MinDéWoo.</p>
+        <p class="aide">Accès réservé aux membres inscrits par l'administrateur de N’DéWoo.</p>
         <form id="form-connexion" novalidate>
           <label for="c-email">Adresse e-mail</label>
           <input id="c-email" type="email" autocomplete="username" required>
@@ -243,7 +243,7 @@ async function vueSansAcces() {
       <p class="surtitre">Accès non ouvert</p>
       <h1>Compte pas encore inscrit</h1>
       <p class="aide">Vous êtes bien connecté (${esc(etat.utilisateur.email)}), mais ce compte n'est pas inscrit
-      au comité ou a été suspendu. Demandez à l'administrateur de MinDéWoo de vous ajouter.</p>
+      au comité ou a été suspendu. Demandez à l'administrateur de N’DéWoo de vous ajouter.</p>
       <button class="btn btn-secondaire" id="n-sortir" type="button">Se déconnecter</button>
     </div></div>
   </section>`;
@@ -637,7 +637,7 @@ function monterEnregistreur(zone, fiche, apres) {
         </select>
         <p class="aide-champ">Un enregistrement par énoncé permet la conversation guidée sur le site.</p>` : ''}
         <label class="case-consentement"><input type="checkbox" id="l-consent">
-          <span>Le locuteur a donné son <b>accord éclairé</b> pour que sa voix soit diffusée publiquement sur MinDéWoo,
+          <span>Le locuteur a donné son <b>accord éclairé</b> pour que sa voix soit diffusée publiquement sur N’DéWoo,
           après validation du comité. <span class="requis">obligatoire</span></span></label>
       </fieldset>
       <div class="studio">
@@ -721,7 +721,7 @@ function vueChoixType() {
   <section class="page">
     <a class="retour" href="#/carnet">← Annuler</a>
     <h1>Quelle fiche voulez-vous créer ?</h1>
-    <p class="aide">Chaque type correspond à une partie de la structure linguistique de MinDéWoo.</p>
+    <p class="aide">Chaque type correspond à une partie de la structure linguistique de N’DéWoo.</p>
     <div class="grille-types">${Object.entries(TYPES).map(([cle, t], i) => `
       <a class="carte-type" href="#/fiche/nouvelle/${cle}">
         <span class="carte-type-num" aria-hidden="true">${i + 1}</span>

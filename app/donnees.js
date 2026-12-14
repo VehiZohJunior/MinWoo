@@ -1,4 +1,4 @@
-// MinDéWoo — Lecture des contenus VALIDÉS par le comité scientifique (site public).
+// N’DéWoo — Lecture des contenus VALIDÉS par le comité scientifique (site public).
 // Ces fichiers sont produits par outils/integrer-publication.js à partir de la console du comité :
 // aucune donnée de langue n'est jamais écrite à la main ni inventée ici.
 

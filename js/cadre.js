@@ -1,4 +1,4 @@
-// MinDéWoo — Cadre commun du site public (menu, fil d'Ariane, bloc « Référence scientifique »).
+// N’DéWoo — Cadre commun du site public (menu, fil d'Ariane, bloc « Référence scientifique »).
 // L'en-tête et le pied de page sont écrits dans chaque page par outils/cadre.py ; ce module les rend interactifs.
 
 const NOMS_LANGUE = { dan: 'Yacouba (dan)', toura: 'Toura' };
@@ -89,7 +89,7 @@ export function referenceScientifique(o) {
   const main = document.querySelector('main');
   if (!main) return;
   const url = location.href.split('#')[0];
-  const citation = `Comité scientifique de MinDéWoo. ${new Date().getFullYear()}. « ${o.titre} ». MinDéWoo : langues mandé-sud de Côte d'Ivoire. ${url} (consulté le ${dateFr(new Date())}).`;
+  const citation = `Comité scientifique de N’DéWoo. ${new Date().getFullYear()}. « ${o.titre} ». N’DéWoo : langues mandé-sud de Côte d'Ivoire. ${url} (consulté le ${dateFr(new Date())}).`;
   let bloc = document.getElementById('site-ref');
   if (!bloc) { bloc = document.createElement('aside'); bloc.id = 'site-ref'; bloc.className = 'site-ref'; main.append(bloc); }
   bloc.setAttribute('aria-labelledby', 'site-ref-titre');
@@ -189,7 +189,7 @@ function fenetreCourriel(mail, sujet, consigne) {
   d.setAttribute('aria-labelledby', 'fenetre-courriel-titre');
   const gmail = 'https://mail.google.com/mail/?view=cm&fs=1&to=' + encodeURIComponent(mail) + (sujet ? '&su=' + sujet : '');
   const appli = 'mailto:' + mail + (sujet ? '?subject=' + sujet : '');
-  d.innerHTML = `<h2 id="fenetre-courriel-titre">Écrire à MinDéWoo</h2>
+  d.innerHTML = `<h2 id="fenetre-courriel-titre">Écrire à N’DéWoo</h2>
     ${consigne ? `<p>${echapper(consigne)}</p>` : ''}
     <p class="fenetre-courriel-adresse"><span>${echapper(mail)}</span>
       <button type="button" class="btn btn-secondaire" data-action="copier">Copier l'adresse</button></p>
@@ -238,7 +238,7 @@ function bandeauAudience() {
   const b = document.createElement('section');
   b.className = 'bandeau-audience';
   b.setAttribute('aria-label', "Mesure d'audience");
-  b.innerHTML = `<p><b>Compter les visites, sans vous suivre.</b> Avec votre accord, MinDéWoo compte les pages vues
+  b.innerHTML = `<p><b>Compter les visites, sans vous suivre.</b> Avec votre accord, N’DéWoo compte les pages vues
     avec Cloudflare Web Analytics : sans cookie et sans donnée personnelle. <a href="${politique}">En savoir plus</a></p>
     <div class="bandeau-audience-choix"><button type="button" class="btn btn-secondaire" data-choix="non">Refuser</button>
     <button type="button" class="btn btn-secondaire" data-choix="oui">Accepter</button></div>`;

@@ -1,4 +1,4 @@
-// MinDéWoo — Dictée en français pour la console du comité.
+// N’DéWoo — Dictée en français pour la console du comité.
 // Utilise la reconnaissance vocale intégrée au navigateur (Chrome, Edge, Safari) : gratuite, mais elle a
 // besoin d'Internet et la voix est transcrite par le service du navigateur (Google pour Chrome).
 // Uniquement pour les champs en FRANÇAIS : aucune dictée ne reconnaît encore le dan ni le toura.

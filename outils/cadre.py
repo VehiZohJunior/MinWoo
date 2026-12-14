@@ -1,4 +1,4 @@
-"""Écrit l'en-tête (menu + fil d'Ariane) et le pied de page communs dans toutes les pages publiques de MinDéWoo.
+"""Écrit l'en-tête (menu + fil d'Ariane) et le pied de page communs dans toutes les pages publiques de N’DéWoo.
 
 Usage (depuis la racine du dépôt) :  python outils/cadre.py
 - Chaque page contient les repères <!-- cadre:entete --> ... <!-- /cadre:entete --> et <!-- cadre:pied --> ... <!-- /cadre:pied -->.
@@ -33,7 +33,7 @@ MENU = [
     ]),
     ('Librairie', 'app/librairie.html', True),
     ("Messagerie Lian'n", 'app/messagerie.html', False),
-    ("Parler à l'IA MinDéWoo", 'app/parler-ia.html', False),
+    ("Parler à l'IA N’DéWoo", 'app/parler-ia.html', False),
     ('Recherche', [
         ('Fondements scientifiques', 'fondements.html', False),
         ('Espace chercheurs', 'chercheurs.html', False),
@@ -79,7 +79,7 @@ PAGES = {
     'app/conversation.html': [LANGUE, 'Conversation guidée'],
     'app/musique.html': [LANGUE, 'Atelier musique'],
     'app/cinema.html': [LANGUE, 'Atelier cinéma'],
-    'app/parler-ia.html': ["Parler à l'IA MinDéWoo"],
+    'app/parler-ia.html': ["Parler à l'IA N’DéWoo"],
     'app/messagerie.html': ["Messagerie Lian'n"],
 }
 
@@ -162,7 +162,7 @@ def entete(page):
 {calque}<a class="site-saut" href="#contenu">Aller au contenu</a>
 <header class="site-entete">
   <div class="site-barre">
-    <a class="marque site-marque" href="{p or './'}" aria-label="MinDéWoo, accueil">{SYMBOLE}<span class="nom">MinDé<span class="accent">Woo</span></span></a>
+    <a class="marque site-marque" href="{p or './'}" aria-label="N’DéWoo, accueil">{SYMBOLE}<span class="nom">N’Dé<span class="accent">Woo</span></span></a>
     <button class="site-menu-btn" type="button" aria-expanded="false" aria-controls="site-nav">Menu</button>
     <nav class="site-nav" id="site-nav" aria-label="Navigation principale">
       <ul class="site-groupes">{''.join(groupes)}</ul>
@@ -183,7 +183,7 @@ def pied(page):
   <div class="motif-tisse" aria-hidden="true"></div>
   <div class="site-pied-grille">
     <div class="site-pied-marque">
-      <a class="marque" href="{p or './'}" aria-label="MinDéWoo, accueil">{SYMBOLE}<span class="nom">MinDé<span class="accent">Woo</span></span></a>
+      <a class="marque" href="{p or './'}" aria-label="N’DéWoo, accueil">{SYMBOLE}<span class="nom">N’Dé<span class="accent">Woo</span></span></a>
       <p>Les langues mandé-sud de Côte d'Ivoire : yacouba (dan, ISO 639-3 dnj) et toura (neb). Chaque contenu en langue porte le visa du comité scientifique.</p>
     </div>
     <ul class="site-pied-liens" aria-label="Informations légales">
@@ -195,7 +195,7 @@ def pied(page):
   </div>
   <div class="site-pied-bas">
     <div class="site-pied-bas-ligne">
-      <span>© 2026 MinDéWoo · Éditeur : VEHI ZOH</span>
+      <span>© 2026 N’DéWoo · Éditeur : VEHI ZOH</span>
       <span>Version du site : {DATE_SITE}</span>
     </div>
   </div>

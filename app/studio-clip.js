@@ -1,5 +1,5 @@
-// MinDéWoo — Fabrication d'un clip vidéo dans le navigateur (canvas + MediaRecorder), sans serveur.
-// Fond : photos de l'utilisateur (lent zoom, fondu) ou pagne tissé animé aux couleurs MinDéWoo.
+// N’DéWoo — Fabrication d'un clip vidéo dans le navigateur (canvas + MediaRecorder), sans serveur.
+// Fond : photos de l'utilisateur (lent zoom, fondu) ou pagne tissé animé aux couleurs N’DéWoo.
 // Texte : titre au début, puis la ligne de paroles en cours (et sa traduction), au rythme de la chanson.
 
 export const FORMATS = {
@@ -145,7 +145,7 @@ export async function fabriquerClip({ canvas, audioBlob, lignes, traductions = [
     // Signature discrète
     ctx.textAlign = 'right'; ctx.font = `700 ${Math.round(L * 0.03)}px ${policeTitre}`;
     ctx.fillStyle = teintes.coton; ctx.globalAlpha = 0.85;
-    ctx.fillText('MinDéWoo', L - marge * 0.6, H - marge * 0.5);
+    ctx.fillText('N’DéWoo', L - marge * 0.6, H - marge * 0.5);
     if (mentionIa) { // ce qui vient de l'IA est signalé dans la vidéo elle-même
       ctx.textAlign = 'left'; ctx.font = `500 ${Math.round(L * 0.024)}px ${policeTexte}`;
       ctx.fillText(mentionIa, marge * 0.6, H - marge * 0.5);

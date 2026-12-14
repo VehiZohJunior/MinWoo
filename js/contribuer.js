@@ -1,4 +1,4 @@
-// MinDéWoo — Contribution directe, sans compte ni e-mail.
+// N’DéWoo — Contribution directe, sans compte ni e-mail.
 // La contribution (voix et/ou texte) va dans la collection Firestore « contributions » :
 // seuls les membres du comité peuvent la lire (voir comite/firestore.rules). Le comité la
 // transforme en fiche, puis la double validation habituelle décide de la publication.

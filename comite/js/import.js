@@ -1,4 +1,4 @@
-// MinDéWoo — Remplissage intelligent (console du comité).
+// N’DéWoo — Remplissage intelligent (console du comité).
 // Transforme un document (tableur, Word, PDF, photo, dictée, texte collé) en BROUILLONS de fiches.
 // Principes, pour rester scientifiquement irréprochable :
 //  1. Rien n'est inventé : l'outil relit le document, sans IA générative. Il ne complète aucun champ.
@@ -336,7 +336,7 @@ export async function vueImport(ctx) {
     <a class="retour" href="#/carnet">← Mon carnet</a>
     <p class="surtitre">Remplissage intelligent</p>
     <h1>Remplir des fiches à partir de vos documents</h1>
-    <p class="aide">Un tableau Excel, un document Word, un PDF, une photo de vos notes ou votre voix : MinDéWoo lit le document
+    <p class="aide">Un tableau Excel, un document Word, un PDF, une photo de vos notes ou votre voix : N’DéWoo lit le document
     et prépare des <b>brouillons</b> de fiches. Rien n'est inventé ni publié : chaque fiche reste un brouillon que vous relisez,
     complétez (tons, voix), puis faites valider par un second membre.</p>
 

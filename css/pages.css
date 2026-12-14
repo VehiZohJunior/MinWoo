@@ -1,4 +1,4 @@
-/* MinDéWoo — Pages de contenu (À propos, Confidentialité, Mentions légales). Tokens uniquement. */
+/* N’DéWoo — Pages de contenu (À propos, Confidentialité, Mentions légales). Tokens uniquement. */
 :focus-visible { outline: 3px solid var(--braise); outline-offset: 3px; }
 body { margin: 0; background: var(--bg); color: var(--texte); font-family: var(--police-texte); line-height: 1.65; }
 .entete-page { display: flex; align-items: center; justify-content: space-between; gap: var(--espace-4); max-width: 820px; margin: 0 auto; padding: var(--espace-3) var(--espace-5); }

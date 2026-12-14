@@ -1,4 +1,4 @@
-/* MinDéWoo — Design tokens (charte « Ciel, crème et marine », 2 décembre 2026)
+/* N’DéWoo — Design tokens (charte « Ciel, crème et marine », 2 décembre 2026)
    Quatre couleurs, posées en grands aplats : ciel, crème, marine, blanc.
    Signature : les trois tons (haut, moyen, bas) — en dan et en toura, le ton change le sens d'un mot.
    Les anciens noms (encre, braise, coton…) sont gardés pour ne casser aucune page : seules leurs valeurs changent.
@@ -38,7 +38,7 @@
   --pilule-contour-survol: rgba(255, 255, 255, 0.70);
   --pilule-halo: rgba(255, 255, 255, 0.12);
   --anneau-focus: rgba(143, 195, 214, 0.45); /* ciel-fort translucide : champ actif, onglet choisi */
-  --voile-fenetre: rgba(15, 28, 54, 0.55);   /* fond assombri derrière une fenêtre (Écrire à MinDéWoo) */
+  --voile-fenetre: rgba(15, 28, 54, 0.55);   /* fond assombri derrière une fenêtre (Écrire à N’DéWoo) */
   --symbole-fond: var(--marine);    /* le symbole des trois tons (marque) */
   --symbole-trait: var(--ciel);
 

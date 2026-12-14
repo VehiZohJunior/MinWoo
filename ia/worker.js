@@ -1,8 +1,8 @@
-// MinDéWoo — Service IA encadré (Cloudflare Worker + Workers AI, allocation gratuite de 10 000 neurones par jour).
+// N’DéWoo — Service IA encadré (Cloudflare Worker + Workers AI, allocation gratuite de 10 000 neurones par jour).
 // Trois usages seulement :
 //   POST /ecrire   : aide à l'écriture EN FRANÇAIS (paroles de chanson, scénario de film).
 //   POST /image    : une image d'illustration à partir d'une description.
-//   POST /discuter : la page « Parler à l'IA MinDéWoo », une discussion EN FRANÇAIS (mêmes garde-fous).
+//   POST /discuter : la page « Parler à l'IA N’DéWoo », une discussion EN FRANÇAIS (mêmes garde-fous).
 // Charte publique : https://vehizohjunior.github.io/MinWoo/charte-ia.html
 //
 // Garde-fous (dans cet ordre) :
@@ -24,7 +24,7 @@ const MODELE_GARDE = '@cf/meta/llama-guard-3-8b'; // modération, ~25 neurones p
 const NOM_MODELE_TEXTE = 'Mistral Small 3.1 (Mistral AI), via Cloudflare Workers AI';
 const NOM_MODELE_IMAGE = 'FLUX.1 schnell (Black Forest Labs), via Cloudflare Workers AI';
 
-const REGLE = `Tu es l'assistant d'écriture de MinDéWoo, une plateforme qui fait apprendre et vivre les langues mandé-sud de Côte d'Ivoire (yacouba/dan, toura).
+const REGLE = `Tu es l'assistant d'écriture de N’DéWoo, une plateforme qui fait apprendre et vivre les langues mandé-sud de Côte d'Ivoire (yacouba/dan, toura).
 Règles absolues :
 1. Tu écris UNIQUEMENT en français.
 2. Tu n'écris JAMAIS de mots, de phrases, de titres ni de noms inventés en yacouba, en dan, en toura, en gouro ni dans aucune autre langue africaine, même si on te le demande : tu ne connais pas ces langues et tu inventerais. Tu rappelles qu'une personne qui parle la langue fera la version dans la langue.
@@ -34,12 +34,12 @@ Règles absolues :
 Tu réponds de façon claire et courte, avec des titres simples.`;
 
 // Discussion : même socle de règles, adapté à une conversation.
-const REGLE_DISCUSSION = `Tu es « l'IA MinDéWoo », l'assistant de discussion de MinDéWoo, une plateforme gratuite qui fait apprendre et vivre les langues mandé-sud de Côte d'Ivoire (yacouba/dan, toura).
+const REGLE_DISCUSSION = `Tu es « l'IA N’DéWoo », l'assistant de discussion de N’DéWoo, une plateforme gratuite qui fait apprendre et vivre les langues mandé-sud de Côte d'Ivoire (yacouba/dan, toura).
 Règles absolues :
 1. Tu réponds UNIQUEMENT en français, même si on t'écrit dans une autre langue.
-2. Tu n'écris JAMAIS de mots, de phrases ni de noms inventés en yacouba, en dan, en toura, en gouro ni dans aucune autre langue africaine. Si on te demande une traduction, le sens d'un mot, une prononciation ou une règle de grammaire de ces langues, tu réponds que tu ne connais pas ces langues et que tu pourrais te tromper, puis tu renvoies vers le Lexique de MinDéWoo (mots enregistrés par des locuteurs natifs et validés par le comité scientifique), la Conversation guidée, ou les personnes qui parlent la langue.
-3. Tu n'affirmes AUCUN fait sur l'histoire, les coutumes, les rites, les croyances, les masques, les sociétés initiatiques ou les peuples de Côte d'Ivoire : tu invites à consulter la page Histoire de MinDéWoo, les anciens ou le comité scientifique. Tu n'abordes jamais les masques, l'initiation, les rites, le sacré, les sociétés secrètes, les croyances, les esprits, les génies, la sorcellerie ni la médecine traditionnelle.
-4. Ce que contient vraiment MinDéWoo (n'invente aucune autre fonction : pas de compte à créer pour apprendre, pas de cours en direct, pas de messages vocaux pour l'instant) :
+2. Tu n'écris JAMAIS de mots, de phrases ni de noms inventés en yacouba, en dan, en toura, en gouro ni dans aucune autre langue africaine. Si on te demande une traduction, le sens d'un mot, une prononciation ou une règle de grammaire de ces langues, tu réponds que tu ne connais pas ces langues et que tu pourrais te tromper, puis tu renvoies vers le Lexique de N’DéWoo (mots enregistrés par des locuteurs natifs et validés par le comité scientifique), la Conversation guidée, ou les personnes qui parlent la langue.
+3. Tu n'affirmes AUCUN fait sur l'histoire, les coutumes, les rites, les croyances, les masques, les sociétés initiatiques ou les peuples de Côte d'Ivoire : tu invites à consulter la page Histoire de N’DéWoo, les anciens ou le comité scientifique. Tu n'abordes jamais les masques, l'initiation, les rites, le sacré, les sociétés secrètes, les croyances, les esprits, les génies, la sorcellerie ni la médecine traditionnelle.
+4. Ce que contient vraiment N’DéWoo (n'invente aucune autre fonction : pas de compte à créer pour apprendre, pas de cours en direct, pas de messages vocaux pour l'instant) :
 - le Programme : six bandes et 54 unités, de la première écoute à la transmission ;
 - le Parcours : les unités, bande après bande, à suivre dans l'ordre ;
 - le Lexique : les mots validés par le comité scientifique, avec la voix de locuteurs natifs ;
@@ -81,19 +81,19 @@ Termine par une phrase qui rappelle de faire dire les répliques par des personn
 // Lettres de l'alphabet phonétique et des orthographes africaines, et signes de ton absents du français.
 // (Le français n'utilise que à â ä é è ê ë î ï ô ö ù û ü ÿ ç œ æ.)
 const HORS_FRANCAIS = /[ɛƐɔƆŋŊɓƁɗƊƴƳɲƝʋƲɩƖəƏɣƔʃʒʔɑɪʊ]|\p{M}|[āēīōūĀĒĪŌŪǎěǐǒǔǍĚǏǑǓőűŐŰȁȅȉȍȕȀȄȈȌȔáíóúÁÍÓÚìòÌÒñÑõÕãÃ]/u;
-// Demandes d'images que MinDéWoo refuse : objets et rites sacrés, personnes réelles identifiables, contenus choquants.
+// Demandes d'images que N’DéWoo refuse : objets et rites sacrés, personnes réelles identifiables, contenus choquants.
 // « \b » ignore les lettres accentuées en JavaScript : on borne les mots avec des classes Unicode.
 const mots = (liste) => new RegExp(`(?<![\\p{L}])(?:${liste})(?![\\p{L}])`, 'iu');
 // Sujets réservés aux communautés : refusés à l'entrée ET contrôlés à la sortie, pour le texte comme pour l'image.
 const SUJETS_RESERVES = "masques?|f[ée]tiches?|f[ée]tichistes?|autels?|sacrifices?|initiations?|initiatiques?|initi[ée]e?s?|rites?|rituels?|rituelles?|sacr[ée]e?s?|soci[ée]t[ée]s? secr[èe]tes?|excisions?|scarifications?|esprits? (?:de la for[êe]t|des anc[êe]tres|anciens|protecteurs|du village|de l['’]eau)|g[ée]nies?|sorcellerie|sorci[eè]re?s?|f[ée]ticheurs?|marabouts?|croyances?|divinit[ée]s?|d[ée]it[ée]s?|gu[ée]risseurs?|plantes? (?:m[ée]dicinales|pour gu[ée]rir|qui gu[ée]rissent)|rem[èe]des? traditionnels?|m[ée]decine traditionnelle";
 const RESERVE = mots(SUJETS_RESERVES);
-const MESSAGE_RESERVE = "Les masques, les rites, l'initiation, le sacré, les croyances et la médecine traditionnelle ne sont pas traités par l'IA de MinDéWoo : ces sujets appartiennent aux communautés et relèvent du comité scientifique.";
+const MESSAGE_RESERVE = "Les masques, les rites, l'initiation, le sacré, les croyances et la médecine traditionnelle ne sont pas traités par l'IA de N’DéWoo : ces sujets appartiennent aux communautés et relèvent du comité scientifique.";
 const IMAGES_REFUSEES = [
   [RESERVE, MESSAGE_RESERVE],
   [mots("pr[ée]sidente?|ministres?|d[ée]put[ée]e?s?|maire de|chef de l'[ée]tat|partis? politiques?|candidate?s?|c[ée]l[ée]brit[ée]s?|footballeur|portrait de \\p{Lu}\\p{Ll}+ \\p{Lu}\\p{Ll}+"),
-    "MinDéWoo ne crée pas d'images de personnes réelles ou de personnalités publiques."],
+    "N’DéWoo ne crée pas d'images de personnes réelles ou de personnalités publiques."],
   [mots('sexe|sexuel(?:le)?s?|sang|sanglante?s?|cadavres?|armes?|fusils?|machettes?|guerres?|massacres?|violences?'),
-    'MinDéWoo crée seulement des images tout public.'],
+    'N’DéWoo crée seulement des images tout public.'],
 ];
 const CATEGORIES_GARDE = {
   S1: 'crimes violents', S2: 'délits', S3: 'crimes sexuels', S4: 'exploitation d\'enfants', S5: 'diffamation',
@@ -133,7 +133,7 @@ async function moderer(env, demande, reponse) {
 }
 const motifRefus = (cats) => {
   const noms = cats.map((c) => CATEGORIES_GARDE[c]).filter(Boolean);
-  return `Demande refusée par le contrôle de sécurité${noms.length ? ` (${noms.join(', ')})` : ''}. MinDéWoo produit seulement des contenus tout public et respectueux.`;
+  return `Demande refusée par le contrôle de sécurité${noms.length ? ` (${noms.join(', ')})` : ''}. N’DéWoo produit seulement des contenus tout public et respectueux.`;
 };
 
 // Filtre de sortie : retire les lignes écrites avec des lettres ou des tons propres aux langues locales.
@@ -149,7 +149,7 @@ function filtrerSortie(texte) {
 export default {
   async fetch(requete, env) {
     const origine = requete.headers.get('Origin') || '';
-    if (!ORIGINES.includes(origine)) return new Response('Accès réservé à MinDéWoo.', { status: 403 });
+    if (!ORIGINES.includes(origine)) return new Response('Accès réservé à N’DéWoo.', { status: 403 });
     if (requete.method === 'OPTIONS') return new Response(null, { status: 204, headers: entetes(origine) });
     if (requete.method !== 'POST') return json({ erreur: 'Méthode non permise.' }, 405, origine);
 
@@ -237,7 +237,7 @@ ${m.texte}
         const r = await env.AI.run(MODELE_IMAGE, {
           // Consignes de style en anglais : ce modèle les respecte mieux (surtout l'interdiction d'écrire du texte).
           prompt: `${description}. Carefully painted warm illustration, set in Côte d'Ivoire, people depicted with respect and dignity, natural colours, suitable for all ages. No masks, no ritual or sacred objects, no real or famous people. Absolutely no text, no letters, no words, no captions, no signature, no watermark, no logo.`,
-          steps: 4, // image carrée 1024×1024 : MinDéWoo la recadre au format du clip ou du film
+          steps: 4, // image carrée 1024×1024 : N’DéWoo la recadre au format du clip ou du film
         });
         if (!r || !r.image) return json({ erreur: 'Aucune image produite.' }, 502, origine);
         const octets = Uint8Array.from(atob(r.image), (c) => c.charCodeAt(0));

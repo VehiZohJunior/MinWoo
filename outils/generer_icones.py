@@ -1,4 +1,4 @@
-"""MinDéWoo — génère les icônes de l'application installable (PWA) à partir du motif du pagne.
+"""N’DéWoo — génère les icônes de l'application installable (PWA) à partir du motif du pagne.
 
 Couleurs = celles de css/tokens.css (encre, indigo tissé, bleu délavé, coton, braise, or de parure).
 Aucune photo : uniquement des bandes tissées dessinées.

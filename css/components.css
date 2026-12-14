@@ -82,7 +82,7 @@ a { color: inherit; }
 .marque .symbole .tons { width: 0.92em; height: 0.72em; }
 .marque .nom { white-space: nowrap; }
 
-/* --- Carte « Installer MinDéWoo » (application installable) --- */
+/* --- Carte « Installer N’DéWoo » (application installable) --- */
 .carte-installer {
   display: flex; align-items: center; gap: var(--espace-4); width: 100%; margin-top: var(--espace-5);
   padding: var(--espace-4) var(--espace-5); border-radius: var(--rayon-lg); text-align: left;

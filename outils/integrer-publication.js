@@ -1,4 +1,4 @@
-// MinDéWoo — Intègre un fichier de publication (téléchargé depuis la console du comité,
+// N’DéWoo — Intègre un fichier de publication (téléchargé depuis la console du comité,
 // onglet « Publication ») dans le site public.
 //
 // Utilisation : node outils/integrer-publication.js "chemin/vers/mindewoo-publication-AAAA-MM-JJ.json"
@@ -18,7 +18,7 @@ if (!source) {
 }
 const paquet = JSON.parse(fs.readFileSync(source, 'utf8'));
 if (paquet.format !== 'mindewoo-publication' || ![1, 2].includes(paquet.version)) {
-  console.error("Ce fichier n'est pas un fichier de publication MinDéWoo.");
+  console.error("Ce fichier n'est pas un fichier de publication N’DéWoo.");
   process.exit(1);
 }
 
@@ -82,7 +82,7 @@ for (const [langue, dossier] of Object.entries(LANGUES_DOSSIERS)) {
     const cle = TITRES[type];
     const contenu = {
       langue, type, misAJour: paquet.exporteLe,
-      note: 'Contenu validé par le comité scientifique de MinDéWoo (double validation). Ne pas modifier à la main : utiliser la console du comité.',
+      note: 'Contenu validé par le comité scientifique de N’DéWoo (double validation). Ne pas modifier à la main : utiliser la console du comité.',
       entrees: duType.sort((a, b) => String(a[cle] || '').localeCompare(String(b[cle] || ''))),
     };
     fs.writeFileSync(chemin, `${JSON.stringify(contenu, null, 2)}\n`);

@@ -1,4 +1,4 @@
-// MinDéWoo — Atelier cinéma : stockage local des voix et photos, et fabrication du film (canvas + MediaRecorder).
+// N’DéWoo — Atelier cinéma : stockage local des voix et photos, et fabrication du film (canvas + MediaRecorder).
 // Rien n'est envoyé : voix et photos restent dans le navigateur (IndexedDB), le film est fabriqué sur l'appareil.
 
 // ---------------------------------------------------------------- Boîte locale (IndexedDB) pour les fichiers
@@ -125,7 +125,7 @@ export async function fabriquerFilm({ canvas, titre, sousTitre, plans, personnag
       const a = Math.min(1, (temps - (total - FIN)) / 0.8); ctx.globalAlpha = a;
       texteCentre('Fin', H * 0.3, Math.round(Math.min(L, H) * 0.08), policeTitre, coul('--coton'));
       credits.forEach((c, i) => texteCentre(c, H * 0.45 + i * Math.min(L, H) * 0.055, Math.round(Math.min(L, H) * 0.034), policeTexte, coul('--ivoire-cauris'), 500));
-      texteCentre('Réalisé avec MinDéWoo', H * 0.9, Math.round(Math.min(L, H) * 0.03), policeTitre, coul('--or-parure'));
+      texteCentre('Réalisé avec N’DéWoo', H * 0.9, Math.round(Math.min(L, H) * 0.03), policeTitre, coul('--or-parure'));
       ctx.globalAlpha = 1;
       return;
     }

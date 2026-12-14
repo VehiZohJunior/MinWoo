@@ -1,4 +1,4 @@
-/* MinDéWoo — Cadre commun du site public : en-tête et menu, fil d'Ariane, pied de page, bloc « Référence scientifique ».
+/* N’DéWoo — Cadre commun du site public : en-tête et menu, fil d'Ariane, pied de page, bloc « Référence scientifique ».
    Le HTML de l'en-tête et du pied de page est écrit dans chaque page par outils/cadre.py (ne pas le modifier à la main).
    Tokens uniquement. */
 
@@ -165,7 +165,7 @@
 .bandeau-audience-choix .btn { flex: 1 1 140px; padding: 10px 18px; }
 @media print { .bandeau-audience { display: none; } }
 
-/* Fenêtre « Écrire à MinDéWoo » (js/cadre.js) : remplace le lien e-mail qui ne fait rien sans application e-mail */
+/* Fenêtre « Écrire à N’DéWoo » (js/cadre.js) : remplace le lien e-mail qui ne fait rien sans application e-mail */
 .fenetre-courriel { position: fixed; width: min(480px, calc(100% - 2 * var(--espace-4))); padding: var(--espace-6) var(--espace-5) var(--espace-5); border: 1px solid var(--bordure); border-radius: var(--rayon-lg); background: var(--surface-elevee); color: var(--texte); box-shadow: var(--ombre-md); font-size: var(--taille-base); }
 .fenetre-courriel::backdrop { background: var(--voile-fenetre); }
 .fenetre-courriel h2 { margin: 0 0 var(--espace-3); font-family: var(--police-titres); font-size: var(--taille-xl); }

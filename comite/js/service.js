@@ -1,4 +1,4 @@
-// MinDéWoo — Comité scientifique : accès aux données (Firebase Authentication + Firestore).
+// N’DéWoo — Comité scientifique : accès aux données (Firebase Authentication + Firestore).
 // Toutes les protections réelles sont dans les règles Firestore (../firestore.rules) :
 // ce fichier ne fait que les respecter.
 

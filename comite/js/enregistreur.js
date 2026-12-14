@@ -1,4 +1,4 @@
-// MinDéWoo — Enregistreur vocal du comité.
+// N’DéWoo — Enregistreur vocal du comité.
 // Son brut (sans réduction de bruit ni contrôle de gain automatiques) pour ne pas déformer
 // les tons, compressé en Opus.
 

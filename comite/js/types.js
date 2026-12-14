@@ -1,4 +1,4 @@
-// MinDéWoo — Les 7 types de fiches du comité, conformes à content/schema/modele-de-donnees.schema.json.
+// N’DéWoo — Les 7 types de fiches du comité, conformes à content/schema/modele-de-donnees.schema.json.
 // Chaque type fournit : son formulaire, la lecture du formulaire, l'affichage, les champs à remplir
 // avant de proposer, les points de contrôle du second lecteur et la forme exportée vers le site.
 

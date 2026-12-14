@@ -1,8 +1,8 @@
-// MinDéWoo — application installable : enregistrement du service hors connexion et aide à l'installation.
+// N’DéWoo — application installable : enregistrement du service hors connexion et aide à l'installation.
 //
 // Deux façons d'installer :
 //  1. « Installer » (Chrome) : Chrome fabrique une vraie appli en passant par Google Play. Rapide en
-//     général, mais peut rester bloqué selon le téléphone ou la connexion : ce n'est pas MinDéWoo qui décide.
+//     général, mais peut rester bloqué selon le téléphone ou la connexion : ce n'est pas N’DéWoo qui décide.
 //  2. « Ajouter à l'écran d'accueil » : instantané, marche avec toute connexion (et même hors connexion),
 //     car rien n'est téléchargé : le téléphone pose simplement l'icône. Toujours proposé en secours.
 
@@ -52,7 +52,7 @@ function dessiner(zone) {
   zone.innerHTML = `
     <div class="carte-installer carte-installer-ouverte">
       <div class="installer-tete">${icone}
-        <span><b>Installer MinDéWoo sur ce téléphone</b><span>Instantané, avec toute connexion. Ensuite, l'application marche même sans réseau.</span></span>
+        <span><b>Installer N’DéWoo sur ce téléphone</b><span>Instantané, avec toute connexion. Ensuite, l'application marche même sans réseau.</span></span>
       </div>
       ${consignes()}
       ${invitation ? '<button class="btn btn-secondaire installer-auto" type="button">Ou : installation automatique par Chrome</button><p class="installer-note" hidden></p>' : ''}
@@ -86,7 +86,7 @@ function montrer() {
 window.addEventListener('beforeinstallprompt', (e) => { e.preventDefault(); invitation = e; montrer(); });
 window.addEventListener('appinstalled', () => {
   const z = document.querySelector('[data-installer]');
-  if (z) z.innerHTML = '<div class="carte-installer">' + icone + '<span><b>MinDéWoo est installée</b><span>Retrouvez l\'icône sur l\'écran d\'accueil.</span></span></div>';
+  if (z) z.innerHTML = '<div class="carte-installer">' + icone + '<span><b>N’DéWoo est installée</b><span>Retrouvez l\'icône sur l\'écran d\'accueil.</span></span></div>';
 });
 if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', montrer); else montrer();
 

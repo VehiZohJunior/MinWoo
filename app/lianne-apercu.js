@@ -1,4 +1,4 @@
-// MinDéWoo — Messagerie Lian'n : mode APERÇU (localhost uniquement, ?apercu), sans Firebase.
+// N’DéWoo — Messagerie Lian'n : mode APERÇU (localhost uniquement, ?apercu), sans Firebase.
 // Données fictives marquées « ESSAI », en français : jamais de faux mots en langue locale.
 // ?apercu=membre pour voir les outils du comité, ?apercu=admin pour ceux de l'administrateur.
 

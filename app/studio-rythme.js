@@ -1,4 +1,4 @@
-// MinDéWoo — Accompagnement rythmique créé dans le navigateur (Web Audio), sans IA et sans fichier.
+// N’DéWoo — Accompagnement rythmique créé dans le navigateur (Web Audio), sans IA et sans fichier.
 // Instruments synthétisés : tambour grave, tambour aigu, cloche, hochet, et une note tenue (bourdon)
 // pour aider à trouver la hauteur du chant.
 

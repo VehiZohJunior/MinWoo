@@ -1,4 +1,4 @@
-// MinDéWoo — Appels au service IA (Worker Cloudflare « mindewoo-ia », allocation gratuite quotidienne).
+// N’DéWoo — Appels au service IA (Worker Cloudflare « mindewoo-ia », allocation gratuite quotidienne).
 // L'IA aide seulement en FRANÇAIS et pour des images : elle n'écrit jamais dans les langues locales.
 
 export const IA_URL = 'https://mindewoo-ia.classos-api.workers.dev';
@@ -28,7 +28,7 @@ export async function aideEcriture({ genre, theme, ambiance, idees, texte, langu
   return { texte: j.texte, modele: j.modele || '', lignesRetirees: (j.controles && j.controles.lignesRetirees) || 0 };
 }
 
-// Discussion « Parler à l'IA MinDéWoo » : messages = [{ role: 'user' | 'assistant', texte }].
+// Discussion « Parler à l'IA N’DéWoo » : messages = [{ role: 'user' | 'assistant', texte }].
 // Renvoie { texte, modele, lignesRetirees } : une réponse en français, passée par les mêmes contrôles.
 export async function discuter(messages) {
   const r = await appeler('/discuter', { messages });
@@ -42,7 +42,7 @@ export function mentionIa({ modele, lignesRetirees }) {
   const n = lignesRetirees || 0;
   const retrait = n ? ` ; ${n} ligne${n > 1 ? 's' : ''} écrite${n > 1 ? 's' : ''} dans une langue locale ${n > 1 ? 'ont été retirées' : 'a été retirée'} : l'IA n'écrit jamais nos langues` : '';
   return `<p class="mention-ia"><b>Proposition de l'IA</b>, en français, à relire et à adapter${modele ? ` · ${String(modele).replace(/[<>&"]/g, '')}` : ''}.
-    Elle a passé les contrôles de sécurité de MinDéWoo${retrait}. <a href="../charte-ia.html">Charte de l'IA</a></p>`;
+    Elle a passé les contrôles de sécurité de N’DéWoo${retrait}. <a href="../charte-ia.html">Charte de l'IA</a></p>`;
 }
 
 // Renvoie une image (Blob JPEG, carrée) créée à partir d'une description.

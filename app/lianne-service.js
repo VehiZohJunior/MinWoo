@@ -1,4 +1,4 @@
-// MinDéWoo — Messagerie Lian'n : accès aux données (Firebase Authentication + Firestore, forfait gratuit).
+// N’DéWoo — Messagerie Lian'n : accès aux données (Firebase Authentication + Firestore, forfait gratuit).
 // La vraie sécurité est dans comite/firestore.rules (section « Messagerie Lian'n ») : ce fichier la respecte.
 // L'adresse e-mail ne sert qu'à se connecter : elle n'est jamais écrite dans la base ni montrée aux autres.
 

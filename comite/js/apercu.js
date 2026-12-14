@@ -1,4 +1,4 @@
-// MinDéWoo — Mode APERÇU de la console du comité (uniquement sur l'ordinateur de développement,
+// N’DéWoo — Mode APERÇU de la console du comité (uniquement sur l'ordinateur de développement,
 // adresse localhost + « ?apercu »). Mêmes fonctions que service.js, mais en mémoire :
 // rien n'est envoyé à Firebase. Les contenus sont volontairement FICTIFS et marqués comme tels :
 // aucun mot de dan ou de toura n'est inventé ici.

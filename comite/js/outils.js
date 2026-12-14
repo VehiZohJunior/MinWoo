@@ -1,4 +1,4 @@
-// MinDéWoo — Console du comité : libellés et petits outils partagés.
+// N’DéWoo — Console du comité : libellés et petits outils partagés.
 
 export const LANGUES = { dan: 'Yacouba (dan)', toura: 'Toura', gouro: 'Gouro' };
 export const CODES_ISO = { dan: 'dnj', toura: 'neb', gouro: 'goa' };
