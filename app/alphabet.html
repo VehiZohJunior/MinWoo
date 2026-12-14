@@ -1,0 +1,319 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>N’DéWoo — Alphabet</title>
+<meta name="description" content="Les lettres du yacouba (dan) et du toura, les consonnes, les voyelles, les syllabes et les sons, avec la voix des locuteurs validée par le comité scientifique de N’DéWoo.">
+<link rel="canonical" href="https://vehizohjunior.github.io/MinWoo/app/alphabet.html">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="N’DéWoo">
+<meta property="og:locale" content="fr_FR">
+<meta property="og:title" content="N’DéWoo — Alphabet">
+<meta property="og:description" content="Les lettres du yacouba (dan) et du toura, les consonnes, les voyelles, les syllabes et les sons, avec la voix des locuteurs validée par le comité scientifique de N’DéWoo.">
+<meta property="og:url" content="https://vehizohjunior.github.io/MinWoo/app/alphabet.html">
+<meta property="og:image" content="https://vehizohjunior.github.io/MinWoo/app/icones/partage.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="N’DéWoo : apprendre, documenter et transmettre le yacouba (dan) et le toura">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="manifest" href="manifest.webmanifest">
+<meta name="theme-color" content="#1F3868">
+<link rel="icon" type="image/png" href="icones/favicon-48.png">
+<link rel="apple-touch-icon" href="icones/apple-touch-icon.png">
+<meta name="apple-mobile-web-app-title" content="N’DéWoo">
+<script type="module" src="pwa.js?v=33"></script>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Outfit:wght@400;500;600;700&family=Noto+Sans:wght@400;500;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../css/tokens.css">
+<link rel="stylesheet" href="../css/patterns.css">
+<link rel="stylesheet" href="../css/components.css?v=33">
+<style>
+  :focus-visible { outline: 3px solid var(--braise); outline-offset: 2px; }
+  .scene { max-width: 900px; margin: 0 auto; padding: 0 var(--espace-5) var(--espace-8); }
+  .scene h1 { font-size: var(--taille-2xl); margin: var(--espace-3) 0 var(--espace-2); }
+  .chapeau { color: var(--texte-att); margin: 0 0 var(--espace-4); }
+  h2 { font-size: var(--taille-xl); margin: var(--espace-7) 0 var(--espace-2); scroll-margin-top: 150px; }
+  h3 { font-size: var(--taille-lg); margin: var(--espace-5) 0 var(--espace-3); }
+  .intro { color: var(--texte-att); margin: 0 0 var(--espace-4); }
+
+  .choix-langue, .sommaire { display: flex; flex-wrap: wrap; gap: var(--espace-2); margin: 0 0 var(--espace-3); padding: 0; list-style: none; }
+  .choix-langue a, .sommaire a { display: inline-block; padding: 8px 16px; border-radius: var(--rayon-full); border: 1.5px solid var(--bordure);
+    background: var(--surface-elevee); color: var(--texte); text-decoration: none; font-weight: 500; }
+  .choix-langue a[aria-current="page"] { background: var(--primaire); border-color: var(--primaire); color: var(--sur-primaire); }
+  .sommaire a { font-size: var(--taille-sm); }
+  .choix-langue a:hover, .sommaire a:hover { border-color: var(--primaire); }
+
+  .grille { display: grid; grid-template-columns: repeat(auto-fill, minmax(76px, 1fr)); gap: var(--espace-2); }
+  .grille.large { grid-template-columns: repeat(auto-fill, minmax(150px, 1fr)); }
+  .tuile { position: relative; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 2px;
+    min-height: 76px; padding: var(--espace-2); border: 1.5px solid transparent; border-radius: var(--rayon-md);
+    background: var(--tuile-fond); color: var(--texte); font: inherit; cursor: pointer; text-align: center;
+    transition: transform var(--duree-rapide) var(--easing); }
+  .langue-dan { --tuile-fond: var(--bande-ciel); }
+  .langue-toura { --tuile-fond: var(--bande-creme); }
+  .tuile:hover { border-color: var(--primaire); }
+  .tuile:active { transform: scale(0.96); }
+  .tuile.joue { border-color: var(--primaire); box-shadow: 0 0 0 3px var(--primaire) inset; }
+  .tuile .glyphe { font-family: var(--police-texte); font-size: 1.9rem; line-height: 1.1; font-weight: 500; }
+  .tuile .api { font-family: var(--police-texte); font-size: var(--taille-sm); color: var(--texte-att); }
+  .tuile .exemple { font-size: var(--taille-xs); color: var(--texte-att); }
+  .tuile .etat { font-size: 0.7rem; color: var(--texte-att); }
+  .tuile .haut-parleur { position: absolute; top: 5px; right: 7px; width: 14px; height: 14px; color: var(--texte); opacity: 0.75; }
+  .tuile img { width: 44px; height: 44px; }
+  .tuile.nouvelle { border: 1.5px dashed var(--texte-att); }
+  .mention { display: block; font-size: 0.7rem; font-weight: 700; color: var(--texte-att); }
+
+  .legende { margin: var(--espace-3) 0 0; font-size: var(--taille-xs); color: var(--texte-att); }
+  .vide { background: var(--surface); border-radius: var(--rayon-lg); padding: var(--espace-5); color: var(--texte-att); text-align: center; }
+
+  .tableau { width: 100%; border-collapse: collapse; background: var(--surface-elevee); border-radius: var(--rayon-lg); overflow: hidden; }
+  .tableau th, .tableau td { padding: 10px 14px; text-align: left; border-bottom: 1px dashed var(--bordure); }
+  .tableau th { font-size: var(--taille-xs); letter-spacing: 0.06em; text-transform: uppercase; color: var(--texte-att); }
+  .tableau td.l { font-family: var(--police-texte); font-size: 1.25rem; font-weight: 500; }
+  .tableau td.a { font-family: var(--police-texte); font-size: 1.1rem; }
+  .tableau .afaire { font-size: var(--taille-sm); color: var(--texte-att); }
+
+  .message { position: fixed; left: 50%; bottom: var(--espace-5); transform: translateX(-50%); max-width: min(92vw, 560px);
+    padding: var(--espace-3) var(--espace-4); border-radius: var(--rayon-md); background: var(--bande-marine); color: var(--blanc);
+    font-size: var(--taille-sm); box-shadow: var(--ombre-md); z-index: 30; }
+  .message[hidden] { display: none; }
+</style>
+<link rel="stylesheet" href="../css/cadre.css?v=33">
+</head>
+<body>
+<!-- cadre:entete -->
+<div class="fond-page fond-bassin" aria-hidden="true"></div>
+<a class="site-saut" href="#contenu">Aller au contenu</a>
+<header class="site-entete">
+  <div class="site-barre">
+    <a class="marque site-marque" href="../" aria-label="N’DéWoo, accueil"><span class="symbole" aria-hidden="true"><span class="tons"><i></i><i></i><i></i></span></span><span class="nom">N’Dé<span class="accent">Woo</span></span></a>
+    <button class="site-menu-btn" type="button" aria-expanded="false" aria-controls="site-nav">Menu</button>
+    <nav class="site-nav" id="site-nav" aria-label="Navigation principale">
+      <ul class="site-groupes"><li class="site-groupe"><button class="site-groupe-btn pilule" type="button" aria-expanded="false" aria-controls="site-g0">Apprendre</button><ul class="site-liens" id="site-g0"><li><a href="../app/">Choisir une langue</a></li><li><a href="../app/alphabet.html" data-cadre-l>Alphabet</a></li><li><a href="../app/programme.html">Programme</a></li><li><a href="../app/lexique.html" data-cadre-l>Lexique</a></li><li><a href="../app/profil.html">Mon profil</a></li></ul></li><li class="site-groupe"><button class="site-groupe-btn pilule" type="button" aria-expanded="false" aria-controls="site-g1">Découvrir</button><ul class="site-liens" id="site-g1"><li><a href="../app/histoire.html" data-cadre-l>Histoire</a></li><li><a href="../app/carte.html" data-cadre-l>Géolinguistique</a></li></ul></li><li class="site-groupe"><button class="site-groupe-btn pilule" type="button" aria-expanded="false" aria-controls="site-g2">Pratiquer</button><ul class="site-liens" id="site-g2"><li><a href="../app/conversation.html" data-cadre-l>Conversation guidée</a></li><li><a href="../app/musique.html" data-cadre-l>Atelier musique</a></li><li><a href="../app/cinema.html" data-cadre-l>Atelier cinéma</a></li></ul></li><li class="site-groupe"><a class="site-groupe-btn site-direct pilule" href="../app/librairie.html" data-cadre-l>Librairie</a></li><li class="site-groupe"><a class="site-groupe-btn site-direct pilule" href="../app/messagerie.html">Messagerie Lian&#x27;n</a></li><li class="site-groupe"><a class="site-groupe-btn site-direct pilule" href="../app/parler-ia.html">Parler à l&#x27;IA N’DéWoo</a></li><li class="site-groupe"><button class="site-groupe-btn pilule" type="button" aria-expanded="false" aria-controls="site-g6">Recherche</button><ul class="site-liens" id="site-g6"><li><a href="../fondements.html">Fondements scientifiques</a></li><li><a href="../chercheurs.html">Espace chercheurs</a></li><li><a href="../charte-ia.html">Charte de l&#x27;IA</a></li></ul></li><li class="site-groupe"><button class="site-groupe-btn pilule" type="button" aria-expanded="false" aria-controls="site-g7">Le projet</button><ul class="site-liens" id="site-g7"><li><a href="../a-propos.html">À propos</a></li><li><a href="../comite-scientifique.html">Comité scientifique</a></li><li><a href="../contribuer.html">Contribuer</a></li><li><a href="../comite/">Espace du comité (connexion)</a></li><li><a href="../confidentialite.html">Confidentialité</a></li><li><a href="../conditions-generales.html">Conditions générales</a></li><li><a href="../mentions-legales.html">Mentions légales</a></li></ul></li></ul>
+      <a class="btn pilule site-cta" href="../app/">Commencer à apprendre</a>
+    </nav>
+  </div>
+
+  <nav class="site-ariane" aria-label="Fil d'Ariane"><ol><li><a href="../">Accueil</a></li><li><a href="../app/langue.html" data-cadre-langue>Langue</a></li><li><span aria-current="page">Alphabet</span></li></ol></nav>
+</header>
+<span id="contenu" tabindex="-1"></span>
+<script type="module" src="../js/cadre.js?v=33"></script>
+<!-- /cadre:entete -->
+
+<main class="scene" id="page">
+  <h1 id="titre">Alphabet</h1>
+  <p class="chapeau">Touchez une lettre pour l'entendre. Chaque son est enregistré par un locuteur, puis vérifié par le comité scientifique.</p>
+
+  <ul class="choix-langue" aria-label="Langue">
+    <li><a href="?langue=dan" data-l="dan">Yacouba (dan)</a></li>
+    <li><a href="?langue=toura" data-l="toura">Toura</a></li>
+  </ul>
+  <nav aria-label="Parties de la page">
+    <ul class="sommaire">
+      <li><a href="#alphabet">Alphabet</a></li>
+      <li><a href="#consonnes">Consonnes</a></li>
+      <li><a href="#voyelles">Voyelles</a></li>
+      <li><a href="#syllabes">Syllabes</a></li>
+      <li><a href="#sons">Sons</a></li>
+      <li><a href="#phonetique">Phonétique</a></li>
+    </ul>
+  </nav>
+
+  <section aria-labelledby="alphabet">
+    <h2 id="alphabet">Alphabet</h2>
+    <div class="grille" id="g-alphabet"></div>
+    <div id="nouvelles"></div>
+  </section>
+
+  <section aria-labelledby="consonnes">
+    <h2 id="consonnes">Consonnes</h2>
+    <p class="intro">Les lettres qui notent une consonne, avec leur valeur en alphabet phonétique international (API).</p>
+    <div class="grille" id="g-consonnes"></div>
+  </section>
+
+  <section aria-labelledby="voyelles">
+    <h2 id="voyelles">Voyelles</h2>
+    <p class="intro">Les lettres qui notent une voyelle, avec leur valeur en API.</p>
+    <div class="grille" id="g-voyelles"></div>
+  </section>
+
+  <section aria-labelledby="syllabes">
+    <h2 id="syllabes">Syllabes</h2>
+    <div id="g-syllabes"></div>
+  </section>
+
+  <section aria-labelledby="sons">
+    <h2 id="sons">Sons</h2>
+    <h3>Sons voyelles</h3>
+    <div id="g-sons-voyelles"></div>
+    <h3>Sons consonnes</h3>
+    <div id="g-sons-consonnes"></div>
+  </section>
+
+  <section aria-labelledby="phonetique">
+    <h2 id="phonetique">Phonétique</h2>
+    <p class="intro">La transcription de chaque son en alphabet phonétique international.</p>
+    <table class="tableau">
+      <thead><tr><th scope="col">Écrit</th><th scope="col">Transcription API</th><th scope="col">Nature</th></tr></thead>
+      <tbody id="t-phonetique"></tbody>
+    </table>
+    <p class="legende" id="source-phon"></p>
+  </section>
+
+  <p class="message" id="message" role="status" aria-live="polite" hidden></p>
+</main>
+
+<script type="module">
+  import { referenceScientifique } from '../js/cadre.js?v=33';
+  import { LANGUES, langueChoisie, contenu, urlVoix, esc } from './donnees.js?v=33';
+  import { ALPHABETS, cleLettre } from './alphabets.js?v=33';
+
+  const langue = langueChoisie();
+  const L = LANGUES[langue];
+  const A = ALPHABETS[langue];
+  const iso = L.iso;
+  const nomLangue = langue === 'dan' ? 'yacouba (dan)' : 'toura';
+  document.title = `N’DéWoo — Alphabet du ${nomLangue}`;
+  document.getElementById('titre').textContent = `Alphabet du ${nomLangue}`;
+  document.getElementById('page').classList.add(`langue-${langue}`);
+  document.querySelectorAll('.choix-langue a').forEach((a) => { if (a.dataset.l === langue) a.setAttribute('aria-current', 'page'); });
+
+  // Fiches « Lettre, son ou syllabe » validées par le comité, avec leur voix.
+  const { entrees } = await contenu(langue, 'alphabet.json');
+  const avecVoix = entrees.filter((e) => (e.enregistrements || []).length);
+  const voixDe = (nature, cle) => avecVoix.find((e) => e.nature === nature && cleLettre(e.forme) === cleLettre(cle));
+
+  // ---------- Lecture du son
+  const msg = document.getElementById('message');
+  let minuterie; let lecture; let tuileActive;
+  function annoncer(texte) {
+    msg.textContent = texte; msg.hidden = false;
+    clearTimeout(minuterie); minuterie = setTimeout(() => { msg.hidden = true; }, 4500);
+  }
+  function jouer(tuile, fiche, nom) {
+    if (lecture) { lecture.pause(); tuileActive?.classList.remove('joue'); }
+    if (!fiche) {
+      annoncer(`Le son de « ${nom} » sera ajouté dès qu'un locuteur l'aura enregistré et que le comité l'aura validé.`);
+      return;
+    }
+    lecture = new Audio(urlVoix(langue, fiche.enregistrements[0]));
+    tuileActive = tuile; tuile.classList.add('joue');
+    const fin = () => tuile.classList.remove('joue');
+    lecture.addEventListener('ended', fin); lecture.addEventListener('pause', fin);
+    lecture.play().catch(() => { fin(); annoncer('Le son ne peut pas être lu sur cet appareil pour le moment.'); });
+  }
+
+  const HP = '<svg class="haut-parleur" viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M3 9v6h4l5 4V5L7 9H3zm13.5 3a4.5 4.5 0 0 0-2.5-4v8a4.5 4.5 0 0 0 2.5-4z"/></svg>';
+  // Une tuile : la lettre (ou le son), et selon la partie, sa valeur API ou son mot d'exemple.
+  function tuile({ texte, api, exemple, fiche, nom }) {
+    const b = document.createElement('button');
+    b.type = 'button'; b.className = 'tuile';
+    b.innerHTML = `${fiche ? HP : ''}<span class="glyphe" lang="${iso}">${esc(texte)}</span>`
+      + (api !== undefined ? `<span class="api">${api ? `/${esc(api)}/` : 'API à établir'}</span>` : '')
+      + (exemple ? `<span class="exemple">${exemple}</span>` : '')
+      + (fiche ? '' : '<span class="etat">son à venir</span>');
+    b.setAttribute('aria-label', `${nom || texte}${fiche ? ', écouter' : ', son à venir'}`);
+    b.addEventListener('click', () => jouer(b, fiche, nom || texte));
+    return b;
+  }
+  const remplir = (id, tuiles) => { const g = document.getElementById(id); g.replaceChildren(...tuiles); };
+
+  // ---------- 1. Alphabet : rien que les lettres
+  remplir('g-alphabet', A.lettres.map((l) => tuile({ texte: l.lettre, fiche: voixDe('lettre', l.lettre) })));
+
+  // Nouvelles lettres proposées par l'auteur (dessins), en attente du comité.
+  if (A.nouvelles.length) {
+    const bloc = document.getElementById('nouvelles');
+    bloc.innerHTML = `<h3>Nouvelles lettres proposées</h3>
+      <p class="intro">Proposition de l'auteur, en attente du comité scientifique.</p><div class="grille" id="g-nouvelles"></div>`;
+    remplir('g-nouvelles', A.nouvelles.map((n) => {
+      const fiche = voixDe('lettre', n.id);
+      const b = document.createElement('button');
+      b.type = 'button'; b.className = 'tuile nouvelle';
+      b.innerHTML = `${fiche ? HP : ''}<img src="../images/alphabet/${esc(n.image)}" alt="${esc(n.nom)}">
+        <span class="mention">Proposition de l'auteur, en attente du comité</span>${fiche ? '' : '<span class="etat">son à venir</span>'}`;
+      b.setAttribute('aria-label', `${n.nom}, proposition de l'auteur en attente du comité${fiche ? ', écouter' : ', son à venir'}`);
+      b.addEventListener('click', () => jouer(b, fiche, n.nom));
+      return b;
+    }));
+  }
+
+  // ---------- 2 et 3. Consonnes et voyelles, avec leur valeur API
+  for (const [nature, id] of [['consonne', 'g-consonnes'], ['voyelle', 'g-voyelles']]) {
+    remplir(id, A.lettres.filter((l) => l.nature === nature)
+      .map((l) => tuile({ texte: l.lettre, api: l.api, fiche: voixDe('lettre', l.lettre) })));
+  }
+
+  // ---------- 4 et 5. Syllabes et sons : uniquement ce que le comité a validé
+  const exempleDe = (e) => (e.motExemple
+    ? `<span lang="${iso}">${esc(e.motExemple)}</span>${e.sensExemple ? ` « ${esc(e.sensExemple)} »` : ''}` : '');
+  function liste(id, fiches, vide) {
+    const zone = document.getElementById(id);
+    if (!fiches.length) { zone.innerHTML = `<div class="vide">${vide}</div>`; return; }
+    zone.innerHTML = '<div class="grille large"></div>';
+    zone.firstElementChild.replaceChildren(...fiches.map((e) => tuile({
+      texte: e.forme, api: e.api || '', exemple: exempleDe(e), fiche: (e.enregistrements || []).length ? e : null,
+    })));
+  }
+  const parForme = (a, b) => cleLettre(a.forme).localeCompare(cleLettre(b.forme));
+  liste('g-syllabes', entrees.filter((e) => e.nature === 'syllabe').sort(parForme),
+    'Le comité scientifique prépare les syllabes. Elles apparaîtront ici avec leur voix, dès leur validation.');
+  liste('g-sons-voyelles', entrees.filter((e) => e.nature === 'son' && e.classe === 'voyelle').sort(parForme),
+    'Les sons voyelles apparaîtront ici avec leur voix, dès leur validation par le comité.');
+  liste('g-sons-consonnes', entrees.filter((e) => e.nature === 'son' && e.classe === 'consonne').sort(parForme),
+    'Les sons consonnes apparaîtront ici avec leur voix, dès leur validation par le comité.');
+
+  // ---------- 6. Phonétique : la transcription de chaque son
+  const NATURES = { voyelle: 'Voyelle', consonne: 'Consonne' };
+  const lignes = [
+    ...A.lettres.map((l) => [l.lettre, l.api, NATURES[l.nature]]),
+    ...entrees.filter((e) => e.nature !== 'lettre' && e.api).sort(parForme)
+      .map((e) => [e.forme, e.api, e.nature === 'syllabe' ? 'Syllabe' : `Son ${e.classe === 'voyelle' ? 'voyelle' : 'consonne'}`]),
+  ];
+  document.getElementById('t-phonetique').innerHTML = lignes.map(([ecrit, api, nature]) => `<tr>
+    <td class="l" lang="${iso}">${esc(ecrit)}</td>
+    <td class="a">${api ? `/${esc(api)}/` : '<span class="afaire">À établir par le comité</span>'}</td>
+    <td>${esc(nature)}</td></tr>`).join('');
+  document.getElementById('source-phon').innerHTML = `Lettres et valeurs : <a href="${A.lien}" target="_blank" rel="noopener">${esc(A.source)}</a>,
+    llacan.cnrs.fr/phono. Syllabes et sons : fiches validées par le comité scientifique.`;
+
+  const nbVoix = avecVoix.length;
+  referenceScientifique({
+    titre: `Alphabet du ${nomLangue}`,
+    statut: nbVoix ? `Lettres sourcées ; ${nbVoix} son${nbVoix > 1 ? 's' : ''} validé${nbVoix > 1 ? 's' : ''} par le comité` : 'Lettres sourcées ; sons en préparation par le comité',
+    valide: nbVoix > 0,
+    sources: [
+      `${esc(A.source)} : <a href="${A.lien}" target="_blank" rel="noopener">llacan.cnrs.fr/phono</a>.`,
+      'R. L. Hartell (dir.), 1993, <i>Alphabets de langues africaines</i>, Dakar, UNESCO et Société internationale de linguistique.',
+      "Voix : locuteurs ayant donné leur accord, visa d'un second membre du comité scientifique.",
+    ],
+    maj: '5 décembre 2026',
+  });
+</script>
+<!-- cadre:pied -->
+<footer class="site-pied">
+  <div class="motif-tisse" aria-hidden="true"></div>
+  <div class="site-pied-grille">
+    <div class="site-pied-marque">
+      <a class="marque" href="../" aria-label="N’DéWoo, accueil"><span class="symbole" aria-hidden="true"><span class="tons"><i></i><i></i><i></i></span></span><span class="nom">N’Dé<span class="accent">Woo</span></span></a>
+      <p>Les langues mandé-sud de Côte d'Ivoire : yacouba (dan, ISO 639-3 dnj) et toura (neb). Chaque contenu en langue porte le visa du comité scientifique.</p>
+    </div>
+    <ul class="site-pied-liens" aria-label="Informations légales">
+      <li><a class="pilule" href="../confidentialite.html">Confidentialité</a></li>
+      <li><a class="pilule" href="../conditions-generales.html">Conditions générales</a></li>
+      <li><a class="pilule" href="../mentions-legales.html">Mentions légales</a></li>
+      <li hidden data-reglage-audience-li><button class="pilule" type="button" data-reglage-audience hidden>Mesure d'audience</button></li>
+    </ul>
+  </div>
+  <div class="site-pied-bas">
+    <div class="site-pied-bas-ligne">
+      <span>© 2026 N’DéWoo · Éditeur : VEHI ZOH</span>
+      <span>Version du site : 14 décembre 2026</span>
+    </div>
+  </div>
+</footer>
+<!-- /cadre:pied -->
+</body>
+</html>

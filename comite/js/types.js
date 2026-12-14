@@ -1,4 +1,4 @@
-// N’DéWoo — Les 7 types de fiches du comité, conformes à content/schema/modele-de-donnees.schema.json.
+// N’DéWoo — Les 8 types de fiches du comité, conformes à content/schema/modele-de-donnees.schema.json.
 // Chaque type fournit : son formulaire, la lecture du formulaire, l'affichage, les champs à remplir
 // avant de proposer, les points de contrôle du second lecteur et la forme exportée vers le site.
 
@@ -476,5 +476,59 @@ const histoire = {
   fichier: 'histoire.json',
 };
 
-export const TYPES = { entreeLexicale, pointDeGrammaire, situationPragmatique, texteOral, fichePhonologique, lieu, histoire };
+// ---------------------------------------------------------------- 8. Lettre, son ou syllabe (page Alphabet du site)
+export const NATURES_SON = { lettre: "Lettre de l'alphabet", son: 'Son', syllabe: 'Syllabe' };
+export const CLASSES_SON = { voyelle: 'Voyelle', consonne: 'Consonne' };
+
+const sonAlphabet = {
+  nom: 'Lettre, son ou syllabe',
+  aide: 'Pour la page Alphabet : une lettre, un son ou une syllabe, sa transcription API et la voix qui le prononce.',
+  titre: (c) => c.forme,
+  resume: (c) => [NATURES_SON[c.nature], CLASSES_SON[c.classe], c.api && `/${c.api}/`].filter(Boolean).join(' · '),
+  formulaire: (c) => `
+    <fieldset>
+      <legend>Ce qui est prononcé</legend>
+      <div class="grille-2">
+        <div><label>Nature<select data-c="nature">${options(NATURES_SON, c.nature || 'lettre')}</select></label></div>
+        <div><label>Voyelle ou consonne<select data-c="classe">${options(CLASSES_SON, c.classe, '— (syllabe)')}</select></label></div>
+      </div>
+      <label for="e-forme">Écrit ${OBL}</label>
+      <input id="e-forme" data-c="forme" data-principal class="champ-langue" maxlength="20" value="${esc(c.forme)}" placeholder="ex. : bh, gb, ɛ" spellcheck="false">
+      <p class="aide-champ">Pour une lettre, écrivez-la exactement comme dans l'alphabet du site, en minuscules : la voix s'y rattache automatiquement.
+      Pour une nouvelle lettre proposée (dessin), écrivez son code, par exemple nl-1.</p>
+      <label>Transcription API ${PROP}<input data-c="api" class="champ-langue" maxlength="60" value="${esc(c.api)}" placeholder="sans barres obliques" spellcheck="false"></label>
+      <div class="grille-2">
+        <div><label>Mot d'exemple (facultatif)<input data-c="motExemple" class="champ-langue" maxlength="120" value="${esc(c.motExemple)}" spellcheck="false"></label></div>
+        <div><label>Sens du mot d'exemple, en français<input data-c="sensExemple" maxlength="120" value="${esc(c.sensExemple)}"></label></div>
+      </div>
+      <label>Remarque (facultatif)<textarea data-c="description" rows="3" maxlength="2000">${esc(c.description)}</textarea></label>
+      <p class="aide-champ">La voix prononce seulement ce son (puis, s'il est indiqué, le mot d'exemple). Enregistrez-la après avoir gardé la fiche.</p>
+    </fieldset>`,
+  lire: (f) => ({
+    nature: champ(f, 'nature'), classe: champ(f, 'classe'), forme: champ(f, 'forme'), api: champ(f, 'api'),
+    motExemple: champ(f, 'motExemple'), sensExemple: champ(f, 'sensExemple'), description: champ(f, 'description'),
+  }),
+  incomplet: (c) => (!c.forme ? "L'écrit (lettre, son ou syllabe) est obligatoire."
+    : c.motExemple && !c.sensExemple ? "Indiquez le sens du mot d'exemple." : ''),
+  manques: (c) => [!c.api && 'la transcription API', c.nature !== 'syllabe' && !c.classe && 'voyelle ou consonne'].filter(Boolean),
+  affichage: (c, lang) => `
+    <h1 class="forme-langue fiche-forme" lang="${lang}">${esc(c.forme)}</h1>
+    <dl class="fiche-phon">
+      ${ligne('Nature', NATURES_SON[c.nature])}${ligne('Voyelle ou consonne', CLASSES_SON[c.classe])}
+      <div><dt>API</dt><dd class="forme-langue">${c.api ? `/${esc(c.api)}/` : '—'}</dd></div>
+      ${c.motExemple ? `<div><dt>Mot d'exemple</dt><dd><span class="forme-langue" lang="${lang}">${esc(c.motExemple)}</span>${c.sensExemple ? ` « ${esc(c.sensExemple)} »` : ''}</dd></div>` : ''}
+    </dl>
+    ${paragraphe('Remarque', c.description)}`,
+  controles: [
+    "L'écrit correspond exactement à la lettre de l'alphabet (ou au son, à la syllabe) ; la transcription API est juste.",
+    "La voix prononce clairement ce son ; le mot d'exemple et son sens sont exacts.",
+  ],
+  exporter: (c) => ({
+    forme: c.forme, nature: c.nature, classe: c.classe, api: c.api,
+    motExemple: c.motExemple, sensExemple: c.sensExemple, description: c.description,
+  }),
+  fichier: 'alphabet.json',
+};
+
+export const TYPES = { entreeLexicale, pointDeGrammaire, situationPragmatique, texteOral, fichePhonologique, lieu, histoire, sonAlphabet };
 export const MODELES = { sens: () => blocSens(), exemple: () => blocExemple(), enonce: () => blocEnonce(), role: () => blocRole(), paire: () => blocPaire() };

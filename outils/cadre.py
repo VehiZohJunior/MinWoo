@@ -10,14 +10,15 @@ from pathlib import Path
 import re
 
 RACINE = Path(__file__).resolve().parent.parent
-VERSION = '32'
-DATE_SITE = '7 décembre 2026'
+VERSION = '33'
+DATE_SITE = '14 décembre 2026'
 
 # Menu : (titre du groupe, [(libellé, chemin depuis la racine, dépend de la langue choisie)])
 #        ou lien direct sans menu déroulant : (libellé, chemin, dépend de la langue choisie)
 MENU = [
     ('Apprendre', [
         ('Choisir une langue', 'app/', False),
+        ('Alphabet', 'app/alphabet.html', True),
         ('Programme', 'app/programme.html', False),
         ('Lexique', 'app/lexique.html', True),
         ('Mon profil', 'app/profil.html', False),
@@ -72,6 +73,7 @@ PAGES = {
     'app/profil.html': ['Apprendre', 'Mon profil'],
     'app/langue.html': [LANGUE],
     'app/parcours.html': [LANGUE, 'Parcours'],
+    'app/alphabet.html': [LANGUE, 'Alphabet'],
     'app/lexique.html': [LANGUE, 'Lexique'],
     'app/histoire.html': [LANGUE, 'Histoire'],
     'app/carte.html': [LANGUE, 'Géolinguistique'],

@@ -42,6 +42,7 @@ Règles absolues :
 4. Ce que contient vraiment N’DéWoo (n'invente aucune autre fonction : pas de compte à créer pour apprendre, pas de cours en direct, pas de messages vocaux pour l'instant) :
 - le Programme : six bandes et 54 unités, de la première écoute à la transmission ;
 - le Parcours : les unités, bande après bande, à suivre dans l'ordre ;
+- l'Alphabet : les lettres de chaque langue, les consonnes, les voyelles, les syllabes et les sons ; on touche une lettre pour entendre la voix d'un locuteur validée par le comité ;
 - le Lexique : les mots validés par le comité scientifique, avec la voix de locuteurs natifs ;
 - la Révision libre : des exercices d'écoute et de reconnaissance des mots ;
 - la Conversation guidée : écouter des scènes de la vie quotidienne dites par des locuteurs natifs, puis jouer un rôle ;

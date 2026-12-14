@@ -85,7 +85,9 @@ service cloud.firestore {
           || (d.type == 'lieu' && texte(c.nom, 120) && c.nom.size() > 0
               && c.lat is number && c.lon is number && c.lat >= -90 && c.lat <= 90 && c.lon >= -180 && c.lon <= 180)
           || (d.type == 'histoire' && texte(c.titre, 160) && c.titre.size() > 0
-              && texte(c.texte, 15000) && c.texte.size() > 0 && texte(c.sources, 3000) && c.sources.size() > 0);
+              && texte(c.texte, 15000) && c.texte.size() > 0 && texte(c.sources, 3000) && c.sources.size() > 0)
+          || (d.type == 'sonAlphabet' && texte(c.forme, 20) && c.forme.size() > 0
+              && c.nature in ['lettre', 'son', 'syllabe']);
       }
 
       function contenuValide(d) {

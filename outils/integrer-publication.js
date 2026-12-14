@@ -4,7 +4,7 @@
 // Utilisation : node outils/integrer-publication.js "chemin/vers/mindewoo-publication-AAAA-MM-JJ.json"
 //
 // Écrit, pour chaque langue : content/<langue>/audio/* et un fichier par type de fiche :
-// lexique.json, grammaire.json, pragmatique.json, textes-oraux.json, phonologie.json.
+// lexique.json, grammaire.json, pragmatique.json, textes-oraux.json, phonologie.json, lieux.json, histoire.json, alphabet.json.
 // Le fichier de publication contient TOUTES les fiches validées : il remplace donc le contenu
 // précédent (les voix qui ne sont plus référencées sont retirées).
 
@@ -27,9 +27,9 @@ const LANGUES_DOSSIERS = { dan: 'yacouba', toura: 'toura', gouro: 'gouro' };
 const FICHIERS = {
   entreeLexicale: 'lexique.json', pointDeGrammaire: 'grammaire.json', situationPragmatique: 'pragmatique.json',
   texteOral: 'textes-oraux.json', fichePhonologique: 'phonologie.json',
-  lieu: 'lieux.json', histoire: 'histoire.json',
+  lieu: 'lieux.json', histoire: 'histoire.json', sonAlphabet: 'alphabet.json',
 };
-const TITRES = { entreeLexicale: 'forme', pointDeGrammaire: 'titre', situationPragmatique: 'situation', texteOral: 'titre', fichePhonologique: 'unite', lieu: 'nom', histoire: 'titre' };
+const TITRES = { entreeLexicale: 'forme', pointDeGrammaire: 'titre', situationPragmatique: 'situation', texteOral: 'titre', fichePhonologique: 'unite', lieu: 'nom', histoire: 'titre', sonAlphabet: 'forme' };
 for (const f of paquet.fiches) f.type = f.type || 'entreeLexicale'; // version 1 : entrées lexicales seulement
 const sur = (nom) => /^[A-Za-z0-9_-]+-\d+\.(webm|ogg|m4a)$/.test(nom);
 
